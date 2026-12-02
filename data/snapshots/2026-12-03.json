@@ -1,0 +1,571 @@
+[
+  {
+    "repository": {
+      "rank": 11,
+      "full_name": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "language": "TypeScript",
+      "total_stars": 15659,
+      "forks": 1854,
+      "stars_today": 399,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 510
+    },
+    "details": {
+      "topics": [],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-01-16T17:17:17Z",
+      "updated_at": "2026-12-02T21:43:56Z",
+      "pushed_at": "2026-12-01T18:35:50Z",
+      "open_issues": 19,
+      "homepage": "https://stitch.withgoogle.com/docs/mcp/setup",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# Stitch Design Skills\n\nA collection of agent skills and plugins for [Google Stitch](https://stitch.withgoogle.com), following the [Agent Skills](https://agentskills.io) open standard. Compatible with coding agents including Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and OpenCode.\n\n## Prerequisites\n\nThese skills require the **Stitch MCP** server (`https://stitch.googleapis.com/mcp`).\n\n1. **Create a Stitch API key** at [stitch.withgoogle.com](https://stitch.withgoogle.com) (**Settings → API Keys**), or see the [Stitch MCP Setup Instructions](https://stitch.withgoogle.com/docs/mcp/setup/) for OAuth / Google Cloud authentication.\n2. **Add the `stitch` MCP server** for your agent below *(store API keys in your global/user config or environment variables — never commit keys to git)*:\n\n<details>\n<summary><strong>Antigravity</strong> — <code>~/.gemini/config/mcp_config.json</code></summary>\n\nAdd to `~/.gemini/config/mcp_config.json` (global), then verify under **Customizations → Installed → MCP Servers** (or `/mcp` in the CLI):\n\n```json\n{\n  \"mcpServers\": {\n    \"stitch\": {\n      \"serverUrl\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"YOUR_STITCH_API_KEY\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>Claude Code</strong> — <code>claude mcp add</code></summary>\n\n```bash\nclaude mcp add --transport http stitch https://stitch.googleapis.com/mcp \\\n  --header \"X-Goog-Api-Key: YOUR_STITCH_API_KEY\" \\\n  --scope user\n```\n\nVerify with `claude mcp list` or `/mcp` inside a session.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong> — <code>~/.codex/config.toml</code></summary>\n\nExport `STITCH_API_KEY` in your shell, then add to `~/.codex/config.toml`:\n\n```toml\n[mcp_servers.stitch]\nurl = \"https://stitch.googleapis.com/mcp\"\n\n[mcp_servers.stitch.env_http_headers]\nX-Goog-Api-Key = \"STITCH_API_KEY\"\n```\n\n*(Alternatively, use `[mcp_servers.stitch.http_headers]` with a literal key value.)*\n\n</details>\n\n<details>\n<summary><strong>Cursor</strong> — <code>~/.cursor/mcp.json</code></summary>\n\nAdd to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project, using `${env:STITCH_API_KEY}` to avoid committing secrets):\n\n```json\n{\n  \"mcpServers\": {\n    \"stitch\": {\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"${env:STITCH_API_KEY}\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>OpenCode</strong> — <code>opencode.json</code></summary>\n\nExport `STITCH_API_KEY` in your shell, then add to `~/.config/opencode/opencode.json` (global) or project `opencode.json`:\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"stitch\": {\n      \"type\": \"remote\",\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"enabled\": true,\n      \"oauth\": false,\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"{env:STITCH_API_KEY}\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>VS Code / GitHub Copilot</strong> — <code>.vscode/mcp.json</code> (or user <code>mcp.json</code>)</summary>\n\n```json\n{\n  \"servers\": {\n    \"stitch\": {\n      \"type\": \"http\",\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"${input:stitch_api_key}\"\n      }\n    }\n  },\n  \"inputs\": [\n    {\n      \"type\": \"promptString\",\n      \"id\": \"stitch_api_key\",\n      \"description\": \"Google Stitch API Key\",\n      \"password\": true\n    }\n  ]\n}\n```\n\n</details>\n\n> **Docs navigation:** If a link on [stitch.withgoogle.com/docs](https://stitch.withgoogle.com/docs/) redirects incorrectly, open the target path under the same host (e.g. `https://stitch.withgoogle.com/docs/learn/device-types/`).\n\n## Quick Start\n\n### 1. Ask Your Agent to Install (Easiest)\n\nPaste this prompt into your coding agent (Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, etc.):\n\n```text\nInstall all Stitch Design Skills from https://github.com/google-labs-code/stitch-skills for this coding agent (globally). Read the repository's README.md and use the recommended installation method for my platform, then check whether the Stitch MCP server is configured and guide me if any setup is still needed.\n```\n\n> [!TIP]\n> Swap `(globally)` for `(in this workspace only)` if you want project-scoped installation, or ask for a specific plugin bundle (`stitch-design`, `stitch-build`, or `stitch-utilities`).\n\n### 2. Install via CLI\n\nThis repository packages 16 skills into 3 skill-only plugins (`stitch-design`, `stitch-build`, `stitch-utilities`). Choose whichever cross-platform installer fits your agent:\n\n**Option A — Install skills (`npx skills`, broadest platform support)**  \nWorks across Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and other Agent Skills–compatible clients:\n\n```bash\n# Install all 16 Stitch skills (auto-detects your installed agents)\nnpx skills add google-labs-code/stitch-skills --skill '*'\n\n# Target a specific agent globally (-g) or for the current workspace (omit -g)\nnpx skills add google-labs-code/stitch-skills --skill '*' -a <agent> -g\n\n# Or install skills selectively via an interactive prompt\nnpx skills add google-labs-code/stitch-skills\n```\n\n**Option B — Install plugin bundles (`npx plugins`, user scope)**  \nInstalls `stitch-design`, `stitch-build`, and `stitch-utilities` as plugins for `claude-code`, `cursor`, `codex`, `github-copilot`, `vscode`, `grok`, and `kimi`:\n\n```bash\n# Auto-detect installed targets (installs to user scope)\nnpx plugins add google-labs-code/stitch-skills\n\n# Or target a specific client explicitly\nnpx plugins add google-labs-code/stitch-skills --target claude-code\nnpx plugins add google-labs-code/stitch-skills --target cursor\nnpx plugins add google-labs-code/stitch-skills --target codex\n```\n\n> [!IMPORTANT]\n> Stitch Design Skills often have inter-dependencies (for example, `stitch::code-to-design` chains `stitch::extract-static-html`, `stitch::extract-design-md`, and `stitch::upload-to-stitch`). If you install selectively, include all required dependencies.\n\n| Platform | Skills CLI (`npx skills -a`) | Plugins CLI (`npx plugins -t`) | Native / Manual Option |\n| :--- | :--- | :--- | :--- |\n| **Antigravity** | `antigravity` / `antigravity-cli` | — | Local `agy plugin install` / `plugins/` |\n| **Claude Code** | `claude-code` | `claude-code` | — |\n| **Codex** | `codex` | `codex` | Codex Plugin Marketplace (CLI or UI) |\n| **Cursor** | `cursor` | `cursor` | — |\n| **GitHub Copilot / VS Code** | `github-copilot` | `github-copilot` / `vscode` | — |\n| **OpenCode** | `opencode` *(see naming note)* | — | Copy into `.opencode/skills/` + `opencode.json` |\n\n### 3. Platform-Specific & Manual Setup\n\nExpand your platform below for native plugin/skill commands or platform-specific caveats:\n\n<details>\n<summary><strong>Antigravity</strong> — toggleable plugin bundles (<code>agy plugin</code> or manual)</summary>\n\n> [!NOTE]\n> `npx plugins` does not support Antigravity yet. Use `npx skills add google-labs-code/stitch-skills --skill '*' -a antigravity -g` (or `-a antigravity-cli` for the CLI) above for a one-command install, or install the three plugin bundles below so you can toggle them under **Customizations → Installed**.\n\nClone the repository and install each plugin directory via the Antigravity CLI (syncs automatically with the Antigravity App):\n\n```bash\ngit clone https://github.com/google-labs-code/stitch-skills.git\n\nagy plugin install ./stitch-skills/plugins/stitch-design\nagy plugin install ./stitch-skills/plugins/stitch-build\nagy plugin install ./stitch-skills/plugins/stitch-utilities\n```\n\nOr copy (or symlink) the plugin directories into `~/.gemini/config/plugins/` (global) or `<your-project>/.agents/plugins/` (workspace):\n\n```bash\nmkdir -p ~/.gemini/config/plugins\ncp -R stitch-skills/plugins/stitch-design \\\n      stitch-skills/plugins/stitch-build \\\n      stitch-skills/plugins/stitch-utilities \\\n      ~/.gemini/config/plugins/\n```\n\nAlternatively, register the cloned `plugins/` directory without copying by adding it to `~/.gemini/config/plugins.json` (global) or `.agents/plugins.json` (workspace):\n\n```json\n{\n  \"entries\": [\n    { \"path\": \"/absolute/path/to/stitch-skills/plugins\" }\n  ]\n}\n```\n\nSkills load automatically on the next turn. See the [Antigravity Plugins docs](https://antigravity.google/docs/plugins) for details.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong> — native plugin marketplace (CLI or UI)</summary>\n\nIn addition to `npx plugins add google-labs-code/stitch-skills --target codex`, you can register the Stitch Skills marketplace directly in Codex and install any combination of **`stitch-design`**, **`stitch-build`**, and **`stitch-utilities`**.\n\n**Via CLI:**\n\n```bash\ncodex plugin marketplace add google-labs-code/stitch-skills --ref main \\\n  --sparse .agents/plugins \\\n  --sparse plugins/stitch-design \\\n  --sparse plugins/stitch-build \\\n  --sparse plugins/stitch-utilities\n```\n\n> [!TIP]\n> The `--sparse` flags are optional — they limit the checkout to only the listed paths for a faster clone. Omit them to pull the entire repository.\n\n**Via the Codex UI:**\n\nNavigate to **Settings → Plugin Marketplaces → Add** and fill in:\n\n| Field | Value |\n| :--- | :--- |\n| **Source** | `https://github.com/google-labs-code/stitch-skills` |\n| **Git ref** | `main` |\n| **Sparse paths** | *(optional)* `.agents/plugins`, `plugins/stitch-design`, `plugins/stitch-build`, `plugins/stitch-utilities` |\n\n</details>\n\n<details>\n<summary><strong>OpenCode</strong> — manual skill copy &amp; naming note</summary>\n\nOpenCode does **not** use `npx plugins` or the Codex/Claude marketplace layout. Although `npx skills ... -a opencode` is supported, **8 of the 16 skills use `stitch::…` names** that require manual renaming for OpenCode.\n\nCopy the skill folders you need into `.opencode/skills/` (OpenCode also discovers `.claude/skills/` and `.agents/skills/`; see [OpenCode skills docs](https://opencode.ai/docs/skills/)):\n\n```bash\nmkdir -p .opencode/skills\ncp -R plugins/stitch-design/skills/generate-design .opencode/skills/generate-design\n# repeat for other skills under plugins/*/skills/\n```\n\n> **Naming:** OpenCode requires skill `name` frontmatter to be lowercase kebab-case and match the directory name. Skills that use `stitch::…` names need their `name` field and folder aligned before OpenCode will load them. Extra frontmatter such as `allowed-tools` is ignored.\n\nTool names inside skill instructions may differ from OpenCode builtins (`webfetch` / `bash` instead of `web_fetch` / `run_command`). Prefer the OpenCode tool names when adapting a skill for OpenCode. For Stitch MCP setup in `opencode.json`, see [Prerequisites](#prerequisites).\n\n</details>\n\nFor all CLI options and detected targets, run `npx skills --help`, `npx plugins --help`, or `npx plugins targets`.\n\n## Available Plugins\n\n### Design (`stitch-design`)\n\nCore design workflows for creating, managing, and optimizing designs within Stitch.\n\n| Skill | Description | Prompt Example |\n|---|---|---|\n| [stitch::code-to-design](plugins/stitch-design/skills/code-to-design/) | Convert frontend code (React, Vue, etc.) to a Stitch Design via HTML extraction + design system + upload | *\"Upload the frontend code at `/path/to/dashboard` into a Stitch project named 'Dashboard-Migration-2026'.\"* |\n| [stitch::generate-design](plugins/stitch-design/skills/generate-design/) | Generate new screens from text or images, edit existing screens, and create design variants | · *\"Make a browse tab for a mobile app for romance and date night ideas.\"*<br>· *\"Edit the login screen to add a 'Remember Me' checkbox and change the button color to blue.\"*<br>· *\"Generate 3 design variants of the home screen with dark mode and high-density layouts.\"* |\n| [stitch::manage-design-system](plugins/stitch-design/skills/manage-design-system/) | Manage design systems in Stitch — upload DESIGN.md and apply themes to screens | *\"Upload our design system from `.stitch/DESIGN.md` and apply it to all screens.\"* |\n| [stitch::extract-design-md](plugins/stitch-design/skil"
+    },
+    "brief": {
+      "summary": "Google Stitch 的 Agent Skills 技能库",
+      "problem": "让编码助手通过 MCP 使用 Stitch 的设计能力",
+      "highlights": [
+        "可以安装 16 个技能到多种编码助手",
+        "可以用 code-to-design 把代码转成设计",
+        "可以按设计、构建、工具三类插件安装"
+      ],
+      "target_users": [
+        "前端开发者",
+        "UI 设计师",
+        "AI 编程用户"
+      ],
+      "why_trending": "今日新增 399 Star，本周首次收录",
+      "caveat": "需配置 Stitch MCP 和 API Key",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "google-labs-code/stitch-skills",
+      "score": 80,
+      "category": "AI Agent / Skills",
+      "reason": "Agent Skills库，兼容编码代理",
+      "generated_by_ai": true,
+      "velocity_score": 82,
+      "freshness_score": 40,
+      "ranking_score": 66.5
+    }
+  },
+  {
+    "repository": {
+      "rank": 8,
+      "full_name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "total_stars": 94733,
+      "forks": 8893,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "连续上榜",
+      "star_gain": 807
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editor",
+        "animation",
+        "claude-code",
+        "ffmpeg",
+        "gsap",
+        "html",
+        "html-to-video",
+        "mcp",
+        "motion-graphics",
+        "puppeteer",
+        "remotion-alternative",
+        "rendering",
+        "typescript",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-03-10T01:51:06Z",
+      "updated_at": "2026-12-02T21:41:56Z",
+      "pushed_at": "2026-12-02T21:41:29Z",
+      "open_issues": 322,
+      "homepage": "https://hyperframes.studio",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo/dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/logo/light.svg\">\n    <img alt=\"HyperFrames\" src=\"docs/logo/light.svg\" width=\"300\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://skills.sh/heygen-com/hyperframes\"><img src=\"https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fheygen-com%2Fhyperframes\" alt=\"Skills downloads\"></a>\n  <a href=\"https://www.star-history.com/heygen-com/hyperframes\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank&theme=dark\"><img alt=\"GitHub top repository global rank\" src=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank\" height=\"36\"></picture></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/v/hyperframes.svg?style=flat\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/dm/hyperframes.svg?style=flat\" alt=\"npm downloads\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-blue.svg\" alt=\"License\"></a>\n  <a href=\"https://nodejs.org\"><img src=\"https://img.shields.io/badge/node-%3E%3D22.19-brightgreen\" alt=\"Node.js\"></a>\n  <a href=\"https://discord.gg/fzbdWyjphr\"><img src=\"https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\"><b>The open-source AI video editor: create, edit, remake.</b></p>\n\n<p align=\"center\">Write HTML. Render video. Built for agents.</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.studio/studio/download?utm_source=github&utm_medium=readme&src=github-readme\">Download the app</a> ·\n  <a href=\"https://hyperframes.heygen.com/quickstart?utm_source=github&utm_medium=readme\">Quickstart</a> ·\n  <a href=\"https://hyperframes.heygen.com/examples?utm_source=github&utm_medium=readme\">Showcase</a> ·\n  <a href=\"https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme\">Catalog</a> ·\n  <a href=\"https://hyperframes.heygen.com/introduction?utm_source=github&utm_medium=readme\">Docs</a> ·\n  <a href=\"https://discord.gg/fzbdWyjphr\">Discord</a> ·\n  <a href=\"https://x.com/HyperFrames_\">X</a> ·\n  <a href=\"https://www.youtube.com/@HyperFrames_Official\">YouTube</a>\n</p>\n\n<p align=\"center\"><a href=\"https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4\"><picture><source type=\"image/avif\" srcset=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp\" width=\"800\" alt=\"HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that\"></picture></a></p>\n\nHyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.\n\nUnderneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.\n\n## Three ways to use it\n\n|                                    | Best for                                                                                                                                                     | Start                                                                                                                                                                                                      |\n| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **HyperFrames Studio app**         | Anyone, no code. Describe a video or drop in your footage, then edit by typing or pointing. Use the built-in agent on Pro, or your own Claude Code or Codex. | [Download for Mac, Windows or Linux](https://hyperframes.studio/studio/download?src=github-readme) (free plan)                                                                                             |\n| **Your coding agent**              | Claude Code, Codex, Cursor, Gemini CLI and other agents.                                                                                                     | `npx skills add heygen-com/hyperframes`                                                                                                                                                                    |\n| **Claude, ChatGPT or Grok** (beta) | Making a video in a chat, nothing to install. ChatGPT: Business, Enterprise and Edu workspaces.                                                              | Connect [HyperFrames by HeyGen](https://hyperframes.heygen.com/guides/mcp?utm_source=github&utm_medium=readme), listed in [Claude's connector directory](https://claude.com/connectors/hyperframes-heygen) |\n\nThe [HyperFrames Studio app](https://hyperframes.studio/studio?utm_source=github&utm_medium=readme) has a free plan. [Pro](https://hyperframes.studio/pricing?utm_source=github&utm_medium=readme) ($25 a month) adds top video, image, voice and music models (HeyGen Video 1, Seedance 2.5, Lyria 3 Pro and more) and 25,000 credits a month.\n\n## Made with HyperFrames\n\n<table>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2113670541274144802\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/script-based-editing-v1.webp\" width=\"195\" alt=\"Editing a talking-head video by editing its script in HyperFrames Studio\"></a><br><b>Script-based editing</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/liu8in/status/2123562606535565629\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/edit-your-own-footage-v1.webp\" width=\"195\" alt=\"A creator's own phone footage edited into a finished social video with HyperFrames\"></a><br><b>Edit your own footage</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2112960682526490691\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/captions-v1.webp\" width=\"195\" alt=\"Animated captions added to a talking-head video with HyperFrames\"></a><br><b>Captions on your video</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2110784695634178256\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remake-any-video-v1.webp\" width=\"195\" alt=\"A video rebuilt as an editable HyperFrames project, then changed\"></a><br><b>Remake any video</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/website-to-launch-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/launch-from-website-v1.webp\" width=\"195\" alt=\"Product launch video built from a company's website with HyperFrames\"></a><br><b>Launch video from your website</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/WaterrrMiao/status/2114585876160455057\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/faceless-explainer-v1.webp\" width=\"195\" alt=\"Faceless YouTube explainer made with HyperFrames\"></a><br><b>Faceless explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/flat-cartoon-explainer-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/flat-cartoon-explainer-v1.webp\" width=\"195\" alt=\"Flat cartoon explainer video about the Sun made with HyperFrames\"></a><br><b>Flat cartoon explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/real-ui-newspaper-1969-v2.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/real-ui-newspaper-v1.webp\" width=\"195\" alt=\"Motion graphics built from a real 1969 newspaper front page with HyperFrames\"></a><br><b>Real-UI motion graphics</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/cartoon-frameys-launch-one-take-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-one-take-trailer-v1.webp\" width=\"195\" alt=\"3D one-take launch trailer made with HyperFrames\"></a><br><b>3D one-take trailer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/3d-type-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-type-v1.webp\" width=\"195\" alt=\"Kinetic 3D typography made with HyperFrames\"></a><br><b>3D type</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/remotion-to-hyperframes-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remotion-ported-voxels-v1.webp\" width=\"195\" alt=\"A Remotion project with 3D voxels, ported to HyperFrames\"></a><br><b>Remotion project, ported</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/generative-replica-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/generative-motion-v1.webp\" width=\"195\" alt=\"Generative motion design made with HyperFrames\"></a><br><b>Generative motion</b></td></tr>\n</table>\n\nClick any clip to watch it with sound.\n\n## What you can make\n\n| Video                                                                                                                     | How                                                                                                                                                   |\n| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Branded UGC videos for TikTok and Instagram from your own phone clips: captions, music, text hooks, fast client revisions | The Studio app: drop in your footage, then edit by typing or pointing                                                                                 |\n| Video podcast episodes: line up a multi-camera recording, cut to whoever is talking, clean up the sound, add captions     | The Studio app's podcast edit                                                                                                                         |\n| Product demos, tutorials, launch videos and feature announcements, from your website or a screen recording                | Paste your URL into the Studio app, or ask your agent                                                                                                 |\n| Explainer and faceless YouTube episodes from your topic, script or voiceover                                              | Ask for one; [`/style-sampling`](skills/style-sampling) for five proven series styles                                                                 |\n| Remake a video you love, then make it yours                                                                               | [`/reverse-any-video`](skills/reverse-any-video)                                                                                    "
+    },
+    "brief": {
+      "summary": "开源AI视频编辑器，写HTML即可渲染出MP4视频。",
+      "problem": "让AI代理和普通用户都能改视频，不必学复杂剪辑软件。",
+      "highlights": [
+        "可以用文字描述生成可逐帧修改的视频项目",
+        "可以把手机素材剪成带字幕的社交视频",
+        "可以让Claude Code等代理直接渲染MP4"
+      ],
+      "target_users": [
+        "视频创作者",
+        "前端开发者",
+        "AI代理用户"
+      ],
+      "why_trending": "近9.5万Star，连续上榜，代理做视频热度高",
+      "caveat": "部分模型和额度需Pro订阅",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "heygen-com/hyperframes",
+      "score": 95,
+      "category": "视频剪辑",
+      "reason": "开源AI视频编辑器，HTML渲染MP4",
+      "generated_by_ai": true,
+      "velocity_score": 88,
+      "freshness_score": 40,
+      "ranking_score": 75.5
+    }
+  },
+  {
+    "repository": {
+      "rank": 16,
+      "full_name": "omnimux-ai/omnimux-client",
+      "url": "https://github.com/omnimux-ai/omnimux-client",
+      "description": "Open-source local AI video studio & editor for e-commerce product videos, UGC ads & AI agent workflows (macOS/Windows). 开源本地 AI 电商带货与 UGC 短视频工作台，集成数字人资产库、灵感拆解、无限多模态画布与多轨剪辑。",
+      "language": "JavaScript",
+      "total_stars": 169,
+      "forks": 5,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ad-creative",
+        "agent-skills",
+        "ai-agents",
+        "ai-marketing",
+        "ai-video",
+        "ai-video-generator",
+        "content-creation",
+        "deepseek-harness",
+        "digital-human",
+        "dsh-plugin",
+        "ecommerce",
+        "electron",
+        "ffmpeg",
+        "short-video",
+        "ugc",
+        "ugc-video",
+        "video-automation",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-11-13T08:08:11Z",
+      "updated_at": "2026-12-02T11:22:49Z",
+      "pushed_at": "2026-12-02T21:32:49Z",
+      "open_issues": 4,
+      "homepage": "https://omnimux.ai",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/readme/omnimux-wordmark-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/readme/omnimux-wordmark-light.svg\">\n    <img src=\"docs/readme/omnimux-wordmark-light.svg\" width=\"260\" alt=\"OmniMux\">\n  </picture>\n</p>\n\n<h1 align=\"center\">OmniMux — Open-Source Local AI Video Studio &amp; Editor for E-Commerce &amp; UGC Ads</h1>\n\n<p align=\"center\">\n  <sub>Local-first AI video generator, multimodal workflow canvas, digital human asset library, and multi-track video editor built on DeepSeek Harness — co-edited by you and your AI Agent on macOS &amp; Windows.</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://omnimux.ai\"><img src=\"https://img.shields.io/badge/Website-omnimux.ai-4D6BFE?style=flat\" alt=\"Website\"></a>\n  <a href=\"#quick-start\"><img src=\"https://img.shields.io/badge/Download-macOS%20%7C%20Windows-2EA44F?style=flat\" alt=\"Download for macOS and Windows\"></a>\n  <a href=\"https://github.com/omnimux-ai/omnimux-client/actions/workflows/ci.yml\"><img src=\"https://github.com/omnimux-ai/omnimux-client/actions/workflows/ci.yml/badge.svg\" alt=\"CI Status\"></a>\n  <a href=\"https://github.com/omnimux-ai/omnimux-client/releases/latest\"><img src=\"https://img.shields.io/github/v/release/omnimux-ai/omnimux-client?style=flat&label=release&color=4D6BFE\" alt=\"Latest Release\"></a>\n  <a href=\"https://github.com/omnimux-ai/omnimux-client/commits/main\"><img src=\"https://img.shields.io/github/last-commit/omnimux-ai/omnimux-client?style=flat\" alt=\"Last Commit\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Commercial-blue?style=flat\" alt=\"License\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://discord.gg/uNPBDz3WNC\"><img src=\"https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat&logo=discord&logoColor=white\" alt=\"Discord\"></a>\n  <a href=\"https://x.com/OmniMuxai\"><img src=\"https://img.shields.io/badge/X-@OmniMuxai-000000?style=flat&logo=x&logoColor=white\" alt=\"X\"></a>\n  <a href=\"#community\"><img src=\"https://img.shields.io/badge/WeChat-Community%20Group-07C160?style=flat&logo=wechat&logoColor=white\" alt=\"WeChat\"></a>\n  <a href=\"https://github.com/omnimux-ai/omnimux-client/discussions\"><img src=\"https://img.shields.io/badge/GitHub-Discussions-0969DA?style=flat&logo=github&logoColor=white\" alt=\"Discussions\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\">Quick Start</a> |\n  <a href=\"#showcase\">Showcase</a> |\n  <a href=\"#cloud-assets\">Cloud Assets</a> |\n  <a href=\"#capabilities\">Interface &amp; Capabilities</a> |\n  <a href=\"#ecosystem\">Skills &amp; Ecosystem</a> |\n  <a href=\"#models\">Models</a> |\n  <a href=\"#architecture\">Architecture</a> |\n  <a href=\"#status\">Status</a> |\n  <a href=\"#community\">Community</a>\n</p>\n\n<p align=\"center\">\n  <strong>English</strong> | <a href=\"docs/README.zh-CN.md\">简体中文</a>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/readme/ui/omnimux-workbench-hero.jpg\" width=\"100%\" alt=\"OmniMux Desktop Workbench — Agent chat, quick-start commerce workflows, and template explorer\">\n</p>\n<p align=\"center\">\n  <sub>OmniMux Desktop Workbench: Agent chat, quick-start commerce entry points, and Explore templates in one local-first app.</sub>\n</p>\n\n---\n\n**OmniMux** is an open-source AI video editor and AI video generator built for **e-commerce product videos, UGC video ads, and short-form video** across TikTok, Reels, and Shorts. Instead of scattered prompts, inconsistent characters/products, and cloud-locked web tools, it unifies your **Product Library, 6,380+ Built-in Cloud & Local Assets, Inspiration Teardown, Infinite Multimodal Canvas, and Multi-Track Clip Studio** into one local-first desktop app on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), where creators and AI Agents edit the exact same live workspace.\n\n- 🛍️ **Stop re-briefing your product every prompt** — Paste an e-commerce or SaaS landing page to extract selling points and local media refs, save reusable characters/scenes/styles, and mention `@Product` in any chat or canvas.\n- ☁️ **6,380+ built-in cloud assets & digital humans out of the box** — Browse 350+ multi-filter digital humans, 3,390+ real-world scenes, 940 product props, 700+ first-3-second viral hooks, 150+ visual style packs, and 610+ voiceover/BGM tracks inside the Asset Center — audition live, save locally in one click, or attach straight into chat and workflows.\n- 🔍 **Turn viral short-form & reference videos into briefs** — Capture posts via the Chrome companion, preserve original copy & translations, break down hooks clip-by-clip, and send selected segments straight into a new session.\n- 🧩 **Co-edit AI video workflows, lip-sync & timelines with your Agent** — Wire image, video generation, lip-sync, voiceover, and music nodes on a DAG canvas, then refine pacing in the built-in multi-track video editor and export MP4 locally.\n- 🔑 **Zero-CLI desktop app with local-first storage & BYOK** — Native macOS and Windows installers bundle the runtime and plugins. Use the unified OmniMux route or bring your own API keys (BYOK) locally.\n\n---\n\n<a id=\"quick-start\"></a>\n\n## ⚡ Download & Quick Start\n\n### 1. Install the Desktop App (No Node.js or CLI required)\n\n| Platform | Direct Download | Installation |\n| --- | --- | --- |\n| **macOS (Apple Silicon)** | [Download `OmniMux-arm64.dmg`](https://dl.omnimux.ai/releases/latest/OmniMux-arm64.dmg) | Open DMG and drag **OmniMux** into `Applications` |\n| **macOS (Intel)** | [Download `OmniMux-x64.dmg`](https://dl.omnimux.ai/releases/latest/OmniMux-x64.dmg) | Open DMG and drag **OmniMux** into `Applications` |\n| **Windows (x64)** | [Download `OmniMux-Setup.exe`](https://dl.omnimux.ai/releases/latest/OmniMux-Setup.exe) | Run the installer and follow the setup wizard |\n\n> **Zero-setup runtime & data isolation:** The desktop installers bundle a pinned upstream [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) runtime (`0.2.3-alpha.2`) — no prior DSH or Node.js installation is required. OmniMux stores its profiles, sessions, products, and assets locally under `~/.omnimux` and never reads or modifies your existing `~/.dsh` directory.\n>\n> All release builds and checksums are also published on [GitHub Releases](https://github.com/omnimux-ai/omnimux-client/releases). Visit [omnimux.ai](https://omnimux.ai) for release highlights.\n\n### 2. Produce Your First Product Video in 3 Minutes\n\nSign in to the OmniMux official route or configure your own model endpoints in **Settings**, then run this loop:\n\n1. **Add a product**: Open **Products → + Add Product**, paste any product landing page URL to extract selling points and media paths, and save.\n2. **Generate with `@Product`**: Open a new chat and run a brief:\n\n```text\nUsing the core selling points from @Product/Your-Product-Name, plan a 15-second vertical product video:\n1. Draft the opening 3-second hook and shot-by-shot storyboard;\n2. Build the image and video generation nodes on the Workflow Canvas;\n3. Send the generated clips into Clip Studio so I can fine-tune captions and pacing and export an MP4.\n```\n\n3. **Hand off between UI and AI**: Swap reference frames or rerun a single node directly on the canvas; in Clip Studio, trim manually or click **AI Edit** to pass your active playhead and selection back into chat.\n\n> ⭐ **Useful for your workflow?** [Star OmniMux on GitHub](https://github.com/omnimux-ai/omnimux-client) — it takes 2 seconds and helps more creators and developers find the project.\n\n---\n\n<a id=\"showcase\"></a>\n\n## 🎬 Content Commerce Showcase\n\nReal vertical e-commerce video formats built around product briefs, reusable visual assets, and multimodal workflow templates inside OmniMux:\n\n### Product Commercials & Visual Hooks\n\n<table width=\"100%\">\n  <tr>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/pet-food-commercial.jpg\">\n        <img src=\"docs/readme/showcase/pet-food-commercial.gif\" width=\"220\" alt=\"3D VFX Pet Food Product Commercial\">\n      </picture><br>\n      <strong>3D VFX Product Spot</strong><br>\n      <sub>Dynamic kibble pour transitioning into a warm studio packshot with consistent packaging</sub>\n    </td>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/apparel-tryon.jpg\">\n        <img src=\"docs/readme/showcase/apparel-tryon.gif\" width=\"220\" alt=\"Apparel Flat-Lay to Runway Try-On\">\n      </picture><br>\n      <strong>Apparel Runway Try-On</strong><br>\n      <sub>Turn a flat-lay garment photo into multi-angle street lookbook motion</sub>\n    </td>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/energy-drink-ad.jpg\">\n        <img src=\"docs/readme/showcase/energy-drink-ad.gif\" width=\"220\" alt=\"Neon Beverage Macro Commercial\">\n      </picture><br>\n      <strong>Beverage Macro Commercial</strong><br>\n      <sub>High-contrast condensation macro and kinetic neon lighting for CPG launches</sub>\n    </td>\n  </tr>\n</table>\n\n### UGC Talking-Head & Product Reviews\n\n<table width=\"100%\">\n  <tr>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/probiotics-ugc.jpg\">\n        <img src=\"docs/readme/showcase/probiotics-ugc.gif\" width=\"220\" alt=\"Creator Kitchen Selfie Product Review\">\n      </picture><br>\n      <strong>Creator Selfie Review</strong><br>\n      <sub>First-person kitchen supplement pitch with authentic daylight framing and pack close-up</sub>\n    </td>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/beauty-lipgloss-ugc.jpg\">\n        <img src=\"docs/readme/showcase/beauty-lipgloss-ugc.gif\" width=\"220\" alt=\"Beauty Lip Gloss Swatch and Demo\">\n      </picture><br>\n      <strong>Beauty Swatch &amp; Demo</strong><br>\n      <sub>On-skin application, wand reveal, and close-up finish proof for cosmetics</sub>\n    </td>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/skincare-serum-ugc.jpg\">\n        <img src=\"docs/readme/showcase/skincare-serum-ugc.gif\" width=\"220\" alt=\"Skincare Serum Dropper Talking-Head Review\">\n      </picture><br>\n      <strong>Skincare Talking-Head</strong><br>\n      <sub>Window-light serum demonstration keeping bottle branding clear throughout the cut</sub>\n    </td>\n  </tr>\n</table>\n\n### Promo Hooks & Product Walkthroughs\n\n<table width=\"100%\">\n  <tr>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/headphones-promo.jpg\">\n        <img src=\"docs/readme/showcase/headphones-promo.gif\" width=\"220\" alt=\"Headphones Street Drop-Test Promo Hook\">\n      </picture><br>\n      <strong>Durability &amp; Promo Hook</strong><br>\n      <sub>Scroll-stopping street drop-test opening paired with a seasonal campaign callout</sub>\n    </td>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/totebag-street-hook.jpg\">\n        <img src=\"docs/readme/showcase/totebag-street-hook.gif\" width=\"220\" alt=\"Tote Bag Street Crowd Viral Hook\">\n      </picture><br>\n      <strong>Viral Street Chase Hook</strong><br>\n      <sub>High-energy urban POV opener spotlighting everyday carry accessories</sub>\n    </td>\n    <td width=\"33%\" align=\"center\" valign=\"top\">\n      <picture>\n        <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/showcase/travel-app-demo.jpg\">\n        <img src=\"docs/readme/showcase/travel-app-demo.gif\" width=\"220\" alt=\"Interactive App and SaaS Product Walkthroug"
+    },
+    "brief": {
+      "summary": "开源本地AI视频工作台，面向电商与UGC广告",
+      "problem": "分散提示词、角色不一致和云端锁定，让短视频制作低效",
+      "highlights": [
+        "可以粘贴商品页提取卖点并复用@Product",
+        "可以在画布上编排生成、口型与配音节点",
+        "可以多轨剪辑并本地导出MP4"
+      ],
+      "target_users": [
+        "电商短视频创作者",
+        "UGC广告制作者",
+        "AI视频工作流开发者"
+      ],
+      "why_trending": "本周首次收录，169星，近期持续更新，值得关注",
+      "caveat": "AGPL-3.0，商用分发需确认合规要求",
+      "category": "AI 视频",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "omnimux-ai/omnimux-client",
+      "score": 90,
+      "category": "AI 视频",
+      "reason": "本地AI视频工作室，集成数字人",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 85,
+      "ranking_score": 57.8
+    }
+  },
+  {
+    "repository": {
+      "rank": 2,
+      "full_name": "srlegrand/Aztek",
+      "url": "https://github.com/srlegrand/Aztek",
+      "description": "Modelling, UVs, rigging and animation that behaves like familiar 3D software. Rust core, Qt shell, Vulkan viewport, Python.",
+      "language": "Rust",
+      "total_stars": 40,
+      "forks": 12,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "3d",
+        "animation",
+        "dcc",
+        "modeling",
+        "qt",
+        "rigging",
+        "rust",
+        "vulkan"
+      ],
+      "license_name": "MIT-0",
+      "created_at": "2026-11-05T11:08:23Z",
+      "updated_at": "2026-12-02T15:32:15Z",
+      "pushed_at": "2026-12-02T21:45:23Z",
+      "open_issues": 49,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\"><img src=\"docs/splash.png\" alt=\"Aztek\"></p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/srlegrand/Aztek/releases\"><img src=\"https://img.shields.io/badge/Download-Windows%20%7C%20Linux%20%7C%20macOS-white?style=for-the-badge\" alt=\"Download\"></a>\n  <a href=\"https://github.com/srlegrand/Aztek/fork\"><img src=\"https://img.shields.io/badge/Fork%20it%20on%20GitHub-white?style=for-the-badge&logo=github&logoColor=black\" alt=\"Fork it on GitHub\"></a>\n  <a href=\"#copy-it-anywhere\"><img src=\"https://img.shields.io/badge/Copy%20it%20anywhere-white?style=for-the-badge\" alt=\"Copy it anywhere\"></a>\n  <a href=\"#fix-it-yourself\"><img src=\"https://img.shields.io/badge/Fix%20it%20yourself-white?style=for-the-badge\" alt=\"Fix it yourself\"></a>\n  <a href=\"https://srlegrand.github.io/Aztek/\"><img src=\"https://img.shields.io/badge/Website-white?style=for-the-badge\" alt=\"Website\"></a>\n  <a href=\"https://discord.gg/XDEgpWDVKa\"><img src=\"https://img.shields.io/badge/Join%20the%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Join the Discord\"></a>\n</p>\n\n## Build Linux\n\n    git clone https://github.com/srlegrand/Aztek.git\n    cd Aztek\n    ./build.sh --deps --run\n\n## Build Windows\n\n    git clone https://github.com/srlegrand/Aztek.git\n    cd Aztek\n    .\\build.bat -Run\n\nFrom PowerShell, with Visual Studio 2022.\n\n## Build Mac\n\n    git clone https://github.com/srlegrand/Aztek.git\n    cd Aztek\n    ./build-macos.sh --run\n\nOn a new Mac, `git clone` asks to install Xcode's command line tools first: install them, then run it again. The\nscript installs whatever else is missing (Homebrew, which asks for your password, CMake, Ninja, MoltenVK and Rust).\n\nWhat you build yourself runs straight away: Windows and macOS only check programs that were downloaded. Prebuilt\npackages are under [Install](#install), and [Running unsigned builds](#running-unsigned-builds) says how to open them.\n\n<details>\n<summary>Build details for Linux, macOS and Windows</summary>\n\n**Linux.** `--deps` installs the build tools (apt, dnf or pacman) and only needs running once; `--run` starts Aztek\nafterwards; `--install` puts the app in `~/.local/share/aztek` with a launcher in `~/.local/bin`, a menu entry and an\nicon; `--debug` builds into `build-debug/`. Rust comes from [rustup](https://rustup.rs). An active conda environment is\nfine: the script ignores conda's libraries.\n\nEvery build is self-contained and follows the VFX Reference Platform CY2027: Python 3.13, Qt and PySide6 6.8, C++20.\nThe first one fetches Qt 6.8.3 from Qt's own kit with\n[aqtinstall](https://github.com/miurahr/aqtinstall) into `build/qt`, and a relocatable Python 3.13 from\n[python-build-standalone](https://github.com/astral-sh/python-build-standalone) into `build/python` with\n`tools/python/fetch-python.sh`, checked against its SHA-256. It then installs PySide6 and shiboken6 6.8.3, the release\nbuilt for that Qt, into that Python, builds against all three and stages the result in `build/Aztek`. 6.8.3's Linux\nwheels need glibc 2.28, so the same versions build on Rocky 8. Nothing comes from the system's Qt or Python; later builds reuse the fetched ones, and\n`tools/bundle/versions.sh` holds the versions.\n\nRun what was built with `build/Aztek/AppRun`, not `build/aztek`: AppRun points the program at its own Qt and Python.\nA build folder that was once configured against the system's Qt is configured again against the fetched one; to\nstart completely afresh, `rm -rf build build-debug` and run the script again. For a crash, `./build.sh --debug` keeps\nits symbols in `build-debug/Aztek`, and `gdb -ex run -ex bt --args sh build-debug/Aztek/AppRun` prints a backtrace\nwith Aztek's own functions named.\n\n**macOS.** The script installs what is missing before it builds: Xcode's command line tools, [Homebrew](https://brew.sh)\n(added to `~/.zprofile` when it isn't on the path), CMake, Ninja, MoltenVK and Rust; `--deps` also updates them. Every build fetches Qt 6.8.3, Python 3.13 and PySide6 6.8.3 and puts them, with MoltenVK, inside\n`build/aztek.app`, signed ad hoc, or with your Developer ID when `AZTEK_SIGN_IDENTITY` names one (docs/PACKAGING.md). `--package` also makes `dist/aztek-macos-<arch>.zip`, and `--install` puts Aztek.app\nin `~/Applications`. macOS is new: the viewport, menus and shortcuts haven't been checked there yet.\n\n**Windows**, from PowerShell or a command prompt: Visual Studio 2022 (or its Build Tools) with \"Desktop development with\nC++\", Rust from [rustup](https://rustup.rs) and CMake. Every build fetches Qt 6.8.3 for MSVC 2022, Python 3.13 and PySide6 6.8.3 into `build\\`, builds against them, and makes a folder in\n`build\\dist` that runs by itself: Qt's DLLs, the VC runtime, Python and PySide6 beside `aztek.exe`.\n\n**By hand**, on any of them, after the build script has fetched them: CMake needs the kit `tools/bundle/versions.sh`\nnames (`build/qt/6.8.3/gcc_64`) on its `CMAKE_PREFIX_PATH`, and\n`build/python/bin/python3.13` as `Python3_EXECUTABLE` (on macOS the kit's folder is `macos`). The first build compiles\nthe Rust core (a few minutes); later builds only rebuild what changed. `-DAZTEK_PYTHON=OFF` builds without Python.\n\nOptions:\n\n    aztek [scene.ma|scene.mb] [--script file.mel|file.py] [--screenshot out.png]\n\nOn KDE Plasma, Alt + drag moves windows by default: set System Settings > Window Management > Window Behavior >\nWindow Actions > Modifier key to Meta.\n\n</details>\n\n## This doesn't feel right!\n\nAztek should feel like second nature to anyone who has spent years in a 3D package. If something doesn't work, or works but\ndoesn't feel quite right (a hotkey, a drag, a default, a menu in the wrong place), press the orange **This doesn't feel\nright!** button at the far right of the shelf bar. Say what you did and what you expected; that's the whole report. It opens a filled-in\nGitHub issue, so every rough edge anyone notices ends up in one public list.\n\n![The This doesn't feel right! window over the main window](docs/feedback.png)\n\nIt is also under Help > This doesn't feel right!, and the `AztekFeedback` runtime command. The small arrow on the\nbutton's left folds it away, and brings it back; Aztek remembers which. The window's Attachments section has a box for each kind,\nall optional:\n\n- **Pictures**: the screenshot taken as the window opened (click it to add it), more screenshots after a delay, and images of your own,\n  added from a file, pasted (Ctrl+V in the description works too) or dropped on the window. Click a picture to draw on it with a pen,\n  arrows, rectangles and text, crop it or retake it;\n- **Video**: Record takes 3, 5 or 10 seconds of Aztek's windows at 720p after a delay you set, with your pointer, clicks and keys drawn\n  on, kept under GitHub's 10 MB; or attach a video of your own (`.mp4`, `.mov` or `.webm`, up to 10 MB) from a file or by dropping it;\n- **Scene**: a zipped `.ma` copy of the current scene. Your scene stays as it is, and the copy has a generic name. It holds the names of\n  everything in the scene and may hold file paths. Referenced files and textures are not included.\n\nNothing is attached until you add it, and the first of each kind asks you to confirm. **Reports are public: never include work under NDA or anything confidential. If you do, it\nis at your own risk.**\n\nSending a report makes no network request from the app. \"Open on GitHub\" opens a filled-in issue page in your browser, puts the picture on the clipboard (Ctrl+V\nin the description box) and shows the folder holding the attachments, under `feedback/` in the app's data location, so the zip can be dragged\nin. GitHub plays the video in the issue. You need a GitHub account, and nothing is public until you press Submit on that page. The window shows exactly what the page will be\nfilled in with, folded under the attachments. GitHub takes files up to 25 MB and images up to 10 MB.\n\n## Fix it yourself\n\nIf something is wrong and you can see how to fix it, fix it and send the change. Small fixes are as welcome as large\nones, and there is nothing to ask first. Three ways. **Click one to unfold it:**\n\n[CONTRIBUTING.md](CONTRIBUTING.md) has the short version, with how to say you are on an issue, what a change carries\nand what happens after you send it.\n\n<details>\n<summary><h3>By hand: build it, change it, send a patch or a pull request</h3></summary>\n\n1. **Get the tools, the source, and build it.** You need `git`, and `gh` (GitHub's command line tool) if you will\n   send a pull request. What the build itself needs is under [Build Linux](#build-linux).\n\n   Linux:\n\n       sudo apt install git\n       git clone https://github.com/srlegrand/Aztek.git\n       cd Aztek\n       ./build.sh --deps --run\n\n   On Fedora or Rocky it is `sudo dnf install git`, on Arch `sudo pacman -S git`. For `gh`, follow [its Linux instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md): the `gh`\n   that Debian and Ubuntu ship themselves is too old to work with GitHub (as of 11/2025, by its maintainers' note).\n\n   macOS:\n\n       git clone https://github.com/srlegrand/Aztek.git\n       cd Aztek\n       ./build-macos.sh --run\n\n   `git clone` asks to install Xcode's command line tools the first time: install them and run it again. The build\n   script installs Homebrew and the rest. For `gh`, run `brew install gh` in a new terminal.\n\n   Windows, from PowerShell, with Visual Studio 2022 installed as [Build Windows](#build-windows) says:\n\n       winget install --id Git.Git\n       winget install --id GitHub.cli\n       git clone https://github.com/srlegrand/Aztek.git\n       cd Aztek\n       .\\build.bat -Run\n\n   Open a new terminal after installing so `git` and `gh` are found. Then, once, sign `gh` in to your GitHub account\n   (a free one will do; make it at [github.com/signup](https://github.com/signup)):\n\n       gh auth login\n\n   Answer GitHub.com, HTTPS, Yes to authenticating Git, and \"Login with a web browser\": it shows a code, opens the\n   browser, and you paste the code there. `gh auth status` says whether it worked. A patch attached to an issue needs\n   no `gh`, only the account.\n\n2. **Find the code.** The Rust core is under `crates/`: `aztek_scene` holds the nodes and commands, `aztek_geo` the mesh\n   operations, `aztek_host` the viewport and everything the interface asks of the core. The Qt interface is under\n   `app/src`. Searching for a command's name, a menu label or an error message usually lands on the right file.\n   [PARITY.md](PARITY.md) says how each area is meant to behave.\n\n3. **Make the change and check it.** `./build.sh --run` rebuilds and starts Aztek (`./build-macos.sh --run` on macOS,\n   `.\\build.bat -Run` on Windows). Each crate keeps its tests in its\n   `tests/` folder; run the ones for the crate you touched, and add one beside them if the fix can be tested.\n\n       cargo test -p aztek_scene\n\n4. **Send it**, as a patch or as a pull request.\n\n   A patch needs no fork. Make one file holding everything you changed, new files included:\n\n       git add -A\n       git diff --cached > my-fix.patch\n\n   Send it with the **Send a patch** button under [Send your fix](#send-your-fix).\n\n   A pull request, with `gh` signed in. The first command makes your own copy of the repository on GitHub and points\n   this folder at it; the last pushes your branch there and opens the pull request:\n\n       gh repo fork --remote\n       git checkout -b my-fix\n       git add -A\n       git commit -m \"What the fix does\"\n       gh pr create --fill\n\n   If git asks who you are at the commit, tell it once: `git config --global user.name \"Your Name\"` and\n   `git config --global user.email \"you@example.com\"`.\n\n</details>\n\n<details>\n<summary><h3>With an LLM, nothing to install: the source zip and a chat</h3></summary>\n\n\nNo git, no build: a chat service that takes a file and can give one back is enough.\n\n1. Download the source: [Aztek-main.zip](https://github.com/srlegrand/Aztek/archive/refs/heads/main.zip) (about 30 MB).\n2. Start a new chat, attach the zip, and send this with the problem fi"
+    },
+    "brief": {
+      "summary": "开源 3D 建模、UV、绑定与动画软件，Rust 核心加 Vulkan 视口。",
+      "problem": "提供熟悉操作手感的开源 3D 建模、UV、绑定与动画工具。",
+      "highlights": [
+        "可以打开 .ma/.mb 场景并运行 Python 脚本。",
+        "可以在视口里做建模、UV 展开、绑定和动画。",
+        "可以一键提交带截图或 3 秒录屏的体验反馈。"
+      ],
+      "target_users": [
+        "3D 美术师",
+        "技术指导",
+        "独立动画师"
+      ],
+      "why_trending": "本周首次收录，用 Rust 重写 3D 软件核心的尝试值得关注。",
+      "caveat": "早期项目，49 个开放 issue，macOS 支持尚新。",
+      "category": "3D / VTuber",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "srlegrand/Aztek",
+      "score": 90,
+      "category": "3D / VTuber",
+      "reason": "3D建模绑定动画工具",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 85,
+      "ranking_score": 57.8
+    }
+  },
+  {
+    "repository": {
+      "rank": 3,
+      "full_name": "HAL-XP/halxp-voice-gamemaster",
+      "url": "https://github.com/HAL-XP/halxp-voice-gamemaster",
+      "description": "A voiced AI game master for tabletop RPG nights at home: Claude runs the game, speaks every NPC, and keeps the rules on a tactical map with 3D figurines (5e-compatible, SRD 5.2.1)",
+      "language": "Python",
+      "total_stars": 20,
+      "forks": 5,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "5e",
+        "ai-game",
+        "ai-game-master",
+        "battlemap",
+        "claude",
+        "dnd",
+        "dnd5e",
+        "french",
+        "game-master",
+        "srd",
+        "tabletop-rpg",
+        "text-to-speech",
+        "ttrpg"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-11-29T20:48:27Z",
+      "updated_at": "2026-12-02T19:17:15Z",
+      "pushed_at": "2026-12-02T21:45:52Z",
+      "open_issues": 0,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# halxp-voice-gamemaster\n\n**A voiced AI game master for tabletop RPG nights at home.** A language model (Claude) runs the game and **speaks** it: narration,\na distinct voice for every non-player character, music, ambience and sound effects. A shared screen shows a **tactical map** with 3D\nfigurines, spell areas and conditions; every player uses their own phone or laptop on the home wifi for their sheet, dice and\npush-to-talk. Any number of players and characters, on any number of devices: one player can run several characters, several\nplayers can share one screen, and the shared screen can be a TV that only shows the map.\n\n**English and French.** Each table plays in one language (the game master's narration, the voices, speech recognition and the\nadventures follow it), and each player picks the language of their own screen in Settings. Rules terms are the official English\nwords of the System Reference Document, distances in feet on an English screen. The game was first developed for a French family\ntable, so French is complete too.\n\nCompatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).\nIndependent project, not affiliated with Wizards of the Coast.\n\n[![Watch the two-minute demo, sound on: a player types what her wizard does, the game master answers aloud, a d20 thrown on the map, a Fire Bolt, a critical hit](docs/screenshots/demo_poster.jpg)](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)\n\n**▶ [Watch the two-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).\n\n**🎲 [Play a ten-minute demo in your browser](https://hal-xp.github.io/halxp-voice-gamemaster/play/)**: no install, nothing to pay. Its game master\nfollows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.\nInstall it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.\n\n🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.5.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.5.0): voices you choose, a game master that follows you off script, realistic maps).\n\n⭐ **Star the repository to follow it**: we keep adding content (adventures, maps, traps, interactive objects) and fixing bugs\nas our own table plays.\n\n![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)\n\n![The fifteen conditions of the rules landing one by one on the figurines: prone, grappled, deafened, blinded, charmed, frightened, poisoned, restrained, stunned, unconscious, invisible, incapacitated, paralyzed, petrified, exhaustion](docs/screenshots/conditions.gif)\n\n## Adventures\n\n![The adventures included: six one-shots, The Ember Beneath and The Three Waves](docs/screenshots/adventures.jpg)\n\n- **The Lighthouse of Mistsalt** (one-shot, levels 1-3): For three nights the lighthouse has been dark, and the fog does not lift.\n- **Master Cadran's Clock** (one-shot, levels 1-2): Every night at midnight, the belfry strikes thirteen, and every clock in town stops.\n- **The Hollow Moon Market** (one-shot, levels 3-5): Six children have been asleep for a week, and nothing wakes them.\n- **The Four Bells of Clearpeak** (one-shot, levels 6-8): For nine days the bells of Clearpeak have been silent, and the storm no longer leaves the valley.\n- **The Fall of High Dawn** (one-shot, levels 10-12): The flying city celebrates its three hundredth year tonight. At one in the morning, it begins to fall.\n- **The Dream of Orogrand** (one-shot, levels 15-17): The mountain is a sleeping giant. Someone has entered its dream to steal its body.\n- **The Ember Beneath, Chapter 1: The Night of a Thousand Keys** (chapter, levels 1-2): A city of a thousand locks, a festival, and a key entrusted to you for the night.\n- **The Ember Beneath, Chapter 2: The Workshop of a Thousand Ticks** (chapter, levels 2-3): Your faces on every poster, and one night to get there before the thief.\n- **The Ember Beneath, Chapter 3: Under the Chimneys** (chapter, levels 3-4): The forges won't catch anymore, and something eats the tools at night.\n- **The Ember Beneath, Chapter 4: The Silver Key** (chapter, levels 4-5): Three days before your trial, and the evidence sleeps in the Chancellor's house.\n- **The Ember Beneath, Chapter 5: The Shifting Edge** (chapter, levels 5-6): A forest that moves on every night, and someone to find inside it.\n- **The Ember Beneath, Chapter 6: The Waterless Ford** (chapter, levels 6-7): A river the forest drank, a bridge guarded by a poet, and bells you have to know how to ring.\n- **The Ember Beneath, Chapter 7: The Autumn Court** (chapter, levels 7-8): A red maple invitation, a banquet where nothing is free, and a queen who answers with questions.\n- **The Ember Beneath, Chapter 8: The Root Labyrinth** (chapter, levels 8-9): A tree that has forgotten why it walks, and four gates of roots under the earth.\n- **The Ember Beneath, Chapter 9: The Heartwood** (chapter, levels 9-10): Smoke above the trees, and the wolf's hour drawing near.\n- **The Ember Beneath, Chapter 10: The Still Garden** (chapter, levels 10-11): The last night of walking, and a winged shadow above the bells.\n- **The Three Waves, Chapter 1: Ashes of the Bay** (chapter, levels 2-3): Letters, one same seal, and a road along the cliff.\n- **The Three Waves, Chapter 2: The Abbey's Silence** (chapter, levels 3-6): An abbey where no one speaks, and a bell tower that never had a bell.\n- **The Three Waves, Chapter 3: The Salt Fair** (chapter, levels 4-7): In the middle of the square is a well whose name no one speaks.\n- **The Three Waves, Chapter 4: The Song of the Bald Mountains** (chapter, levels 5-8): Up there, everyone hums the same tune, and no one sings its words.\n- **The Three Waves, Chapter 5: The Provost's Debt** (chapter, levels 6-9): Tonight in Port Lumen, the lamplighters are putting the lamps out.\n\n*The Ember Beneath* is a campaign for levels 1 to 20: its first ten chapters (levels 1 to 10) are here, the rest is coming.\n\n## What you get\n\n- Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (ten chapters so far, levels 1 to 10, of a\n  campaign that goes to 20) and *The Three Waves* (five chapters).\n- About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.\n- Guided character creation on the SRD options, level-ups, inventory, spells.\n- Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death\n  saving throws kept by the table itself (the GM narrates, the code keeps the rules).\n- Conditions drawn on the figurines, spell and weapon effects, figurines left on the ground.\n- **Traps kept by the table**: the eight SRD traps (hidden pit, spiked pit, collapsing roof, falling net, fire-casting statue,\n  poisoned darts, poisoned needle, rolling stone) laid on the maps, hidden until a Perception or Investigation check finds them.\n  Walking onto one sets it off; the table asks the saving throw with its DC, rolls the damage and applies the condition, scaled to\n  the party's level from 1 to 20. Secret doors and hidden chests are found the same way.\n- **The room's lights follow the story**: the game master drives the real lamps of the room (WiZ smart bulbs on the home wifi,\n  `data/lights.json`) with 13 moods (night outside, fog, tavern, campfire, torch, cave, tension, combat, ghost, lighthouse,\n  dawn, darkness, and a lightning flash that comes back to the scene's light). The lamps are put back as they were when the game\n  ends, and a switch in Settings leaves them alone. *Google Home support is coming.*\n- Settings per device: language, voice and music volumes, narration pace, microphone test, 3D dice, room lamp.\n\n![Settings of a device: screen language, sound, narration pace, microphone, map, room lamp](docs/screenshots/settings.jpg)\n\n- **Voices you choose** (Settings → Voices): free Edge voices or ElevenLabs with your key, the game master's own voice, and every\n  voice for passing characters with a sample, an on/off switch and a description you can rewrite in your own words\n  (\"tired harbour guard, dry and curt\"). The game master casts each character from those descriptions.\n\n![Settings → Voices: the voice engine, the game master's voice, and the passing characters' voices with their descriptions, one rewritten](docs/screenshots/voices.jpg)\n\n## Services used and what they cost\n\nEverything runs on one PC at home (we use Windows with an NVIDIA card). Only the game master's brain and, if you want them, the\npremium voices are paid; the rest is free or runs locally.\n\n| Part | Service or model | Where it runs | Cost |\n|---|---|---|---|\n| Game master | Claude (Opus), through the Claude Code CLI or the Anthropic API | cloud | about **$3.5 to $6 per hour of play** at API prices (measured on 3 real family sessions; long fights cost more, the context grows). With the CLI on a Claude subscription it counts against your plan's usage instead of being billed. |\n| GM and NPC voices | ElevenLabs (Flash v2.5), a different voice per character | cloud | about 27,000 characters per hour of play, **roughly $1 per hour** depending on your ElevenLabs plan |\n| Voices, free option | Edge TTS | cloud | free |\n| Players speaking | Whisper (faster-whisper) | your PC (GPU recommended) | free |\n| Maps, portraits, props, 3D figurines | FLUX dev and TRELLIS through fal.ai | cloud | already made and included; making new ones costs about $0.03 to $0.05 per picture |\n| Music, ambience, sound effects | ACE-Step, MusicGen, Stable Audio Open, AudioLDM2, ElevenLabs sound effects | made once | included |\n\n**All in, with API keys: roughly $5 to $7 per hour of play**, almost all of it the language model.\n\n## Install\n\n> **With a coding agent** (Claude Code, Codex…): point it at [`AGENTS.md`](AGENTS.md). It holds the install steps with a\n> check for each, how to extend the free rules with your own 2024 books for private use, and how to write or import adventures,\n> campaigns and maps.\n\n1. **Python 3.11 or newer**, then in this folder: `pip install -r requirements.txt` (each package says why it is there).\n2. **The game master**, one of:\n   - **Claude Code** (the `claude` command-line program) signed in with **your own** Claude account: the default engine.\n     Install it (https://docs.anthropic.com/claude-code) and run `claude` once to sign in.\n   - **An Anthropic API key**, pay-per-use: create a `.credentials` file in this folder with the line `DND_ANTHROPIC_API_KEY=...`,\n     and put `\"engine\": \"anthropic-api\"` in `data/config.json`.\n3. **Voices**: Edge voices by default (free, online). For ElevenLabs voices, add `ELEVENLABS_API_KEY=...` to `.credentials`.\n4. **Players speaking** instead of typing: Whisper runs on the machine, much faster with an NVIDIA graphics card.\n5. **Language**: `\"language\": \"en\"` (or `\"fr\"`) in `data/config.json` sets the table's language: the game master narrates and voices\n   everyone in it (English voices from `data/voices_en.json`), understands players speaking it, and plays the adventures written\n   in it. Each player can still show their own screen in the other language (Settings, « Screen language »).\n6. **Accounts are optional and off by default**: a table on the home wifi needs no sign-in at all. Google sign-in (and several\n   tables on one server) only matters for a shared server: see `AGENTS.md`.\n\nSettings use English names (`engine`, `rules`, `language`); the older French ones (`moteur`, `regles`) are still read.\n\n## Run\n\n`python -m server.app` (or `start_table.bat` on Windows, `./start_table.sh` elsewhere).\n\nThe server prints two addresses: `https://localhost:8443/` on the machine, and `https://<wifi-address>:844"
+    },
+    "brief": {
+      "summary": "Claude当语音地下城主，配3D战术地图跑桌面RPG。",
+      "problem": "家里跑桌面RPG时，主持叙事、配音和规则判定负担重。",
+      "highlights": [
+        "可以让Claude朗读旁白并为每个NPC配不同声音",
+        "可以在共享屏上用3D棋子、法术区域和状态跑网格战斗",
+        "可以让玩家用手机或笔记本看角色卡、掷骰并按键说话"
+      ],
+      "target_users": [
+        "桌面RPG玩家",
+        "家庭跑团主持",
+        "5e规则爱好者"
+      ],
+      "why_trending": "本周首次收录；总Star 20，近几日有提交，语音主持加3D地图有特色。",
+      "caveat": "仅含SRD 5.2.1免费规则，非官方D&D产品。",
+      "category": "互动叙事",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "HAL-XP/halxp-voice-gamemaster",
+      "score": 85,
+      "category": "互动叙事",
+      "reason": "语音AI游戏主持人，互动叙事",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 100,
+      "ranking_score": 57.5
+    }
+  },
+  {
+    "repository": {
+      "rank": 7,
+      "full_name": "delexw/motion-graphics-agent",
+      "url": "https://github.com/delexw/motion-graphics-agent",
+      "description": "Turn ideas into motion graphics and animated videos with Claude, Codex or DeepSeek. 用 Claude、Codex 或 DeepSeek，将创意变成动态图形和动画视频。",
+      "language": "JavaScript",
+      "total_stars": 149,
+      "forks": 15,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ai-agent",
+        "ai-video",
+        "claude",
+        "codex",
+        "creative-coding",
+        "deepseek",
+        "gsap",
+        "hyperframes",
+        "local-first",
+        "motion-graphics",
+        "opus-5-5",
+        "react",
+        "remotion",
+        "storyboarding",
+        "text-to-speech",
+        "typescript",
+        "video-generation"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-10-15T20:25:36Z",
+      "updated_at": "2026-12-02T05:33:26Z",
+      "pushed_at": "2026-12-02T21:43:00Z",
+      "open_issues": 0,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <img src=\"public/kiteva-mark.svg\" width=\"88\" alt=\"Kiteva logo: a faceted blue and violet kite\">\n</p>\n\n<p align=\"center\">\n  <a href=\"https://releaseszn.com/p/kiteva\"><img src=\"https://releaseszn.com/badge/kiteva.svg\" alt=\"releaseszn\"></a>\n  <a href=\"https://github.com/delexw/motion-graphics-agent/releases/latest\"><img src=\"https://img.shields.io/github/v/release/delexw/motion-graphics-agent\" alt=\"Latest release\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/github/license/delexw/motion-graphics-agent\" alt=\"MIT license\"></a>\n  <a href=\"https://github.com/delexw/motion-graphics-agent/actions/workflows/native-windows.yml\"><img src=\"https://github.com/delexw/motion-graphics-agent/actions/workflows/native-windows.yml/badge.svg\" alt=\"Native Windows CI\"></a>\n</p>\n\n<h1 align=\"center\">Kiteva — AI Motion Graphics Agent</h1>\n\nUse the motion graphic agent from external agents through its [MCP server](docs/agent-mcp.md): search ideas\nand Motion Graphics, save an Assistant draft, and explicitly start a build.\n\n<p align=\"center\">\n  <b>A personal creative room where an idea turns into a short motion-graphics film.</b><br>\n  Create with <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\">Claude Opus 5.5</a>, <a href=\"https://developers.openai.com/api/docs/models/gpt-6.2-astra\">GPT-6.2 Astra</a> or <a href=\"https://api-docs.deepseek.com/\">DeepSeek Flash</a>.\n</p>\n\n<p align=\"center\">\n  <b>English</b> · <a href=\"README.zh-CN.md\">简体中文</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"docs/assets/kiteva-intro.mp4\">\n    <img src=\"docs/assets/kiteva-intro-excerpt.webp\" width=\"820\" alt=\"Silent excerpt of Kiteva's self-introduction film. Click to open the full MP4 with narration.\">\n  </a>\n  <br>\n  <sub>This film was made in Kiteva, from one real run: 28 seconds with local Kokoro narration and a music bed the film agent wrote in code. Above is a silent 14-second loop from the middle; click it for the full MP4 with sound. <a href=\"docs/intro-video.md\">How it was made</a>.</sub>\n</p>\n\nSwitch the interface instantly with **EN / 中文**; see [interface language](docs/ui-language.md). Video language remains a separate project setting.\n\n## Demo showcase\n\nReal Kiteva outputs: five MP4 films and two full-page HTML screenshots. The generated\nHTML projects are not included. [Open the video gallery](docs/showcase.html) locally\nfor native players and full-length page captures.\n\n<table>\n  <tr>\n    <th width=\"50%\">Ocean research · video</th>\n    <th width=\"50%\">Stack / Turn / Pack · video</th>\n  </tr>\n  <tr>\n    <td valign=\"top\"><p><a href=\"https://github.com/user-attachments/assets/538e1aaf-ef40-47fa-8548-4a91e1359a9c\">https://github.com/user-attachments/assets/538e1aaf-ef40-47fa-8548-4a91e1359a9c</a></p><p><a href=\"docs/assets/showcase/ocean-research-film.mp4\">Play MP4</a> · 10-second scientific/editorial film: currents, sampling and a synthetic heatmap.</p></td>\n    <td valign=\"top\"><p><a href=\"https://github.com/user-attachments/assets/ddfb819c-b188-428d-b4a6-2ea1fba136ed\">https://github.com/user-attachments/assets/ddfb819c-b188-428d-b4a6-2ea1fba136ed</a></p><p><a href=\"docs/assets/showcase/stack-turn-pack.mp4\">Play MP4</a> · 10-second Bauhaus/Swiss film: introduce three shapes, assemble them and pack the result.</p></td>\n  </tr>\n  <tr>\n    <th>Character animation · Playful Cat</th>\n    <th>Product demo · Stageshow + Swiss</th>\n  </tr>\n  <tr>\n    <td valign=\"top\"><p><a href=\"https://github.com/user-attachments/assets/028abfcb-4171-4ed9-842a-fa7aafb66346\">https://github.com/user-attachments/assets/028abfcb-4171-4ed9-842a-fa7aafb66346</a></p><p><a href=\"docs/assets/showcase/playful-cat.mp4\">Play MP4</a> · A 50-second pixel-art cat story with Chinese narration and on-screen subtitles.</p></td>\n    <td valign=\"top\"><p><a href=\"https://github.com/user-attachments/assets/4c2b98ac-3dc9-4b94-afb3-3d659686729b\">https://github.com/user-attachments/assets/4c2b98ac-3dc9-4b94-afb3-3d659686729b</a></p><p><a href=\"docs/assets/showcase/stageshow-swiss-demo.mp4\">Play MP4</a> · A 12-second simulated task-board walkthrough: open a task, assign a teammate and mark it ready. Stageshow-style light UI with Swiss framing and motion; silent.</p></td>\n  </tr>\n  <tr>\n    <th>Ocean research · interactive HTML</th>\n    <th>Fold Lab · interactive HTML</th>\n  </tr>\n  <tr>\n    <td valign=\"top\"><a href=\"docs/assets/showcase/ocean-research-full-page.png\"><img src=\"docs/assets/showcase/ocean-research-full-page.png\" width=\"100%\" alt=\"Full 2820-pixel-tall ocean research page with a 3D current sculpture, heatmap, sampling diagram and signal controls\"></a><p>Full-page capture of the interactive research exhibit. All data is explicitly synthetic.</p></td>\n    <td valign=\"top\"><a href=\"docs/assets/showcase/fold-lab-full-page.png\"><img src=\"docs/assets/showcase/fold-lab-full-page.png\" width=\"100%\" alt=\"Full 5529-pixel-tall Fold Lab page with folding, cutting diagram, pattern and palette controls\"></a><p>Full-page capture of the packaging exhibit: interactive folds, dimensions, a Python-generated dot pattern and a palette mixer.</p></td>\n  </tr>\n  <tr><th colspan=\"2\">Fire truck · multilingual subtitles</th></tr>\n  <tr><td colspan=\"2\"><p><a href=\"https://github.com/user-attachments/assets/7950ecda-2593-4e5c-ba7f-15a0e0addcca\">https://github.com/user-attachments/assets/7950ecda-2593-4e5c-ba7f-15a0e0addcca</a></p><p><a href=\"docs/assets/showcase/fire-truck-multilingual.mp4\">Play MP4</a> · A user-created 90-second children's explainer with English narration and English/Chinese on-screen subtitles. This is a 720p showcase copy; the original remains unchanged.</p></td></tr>\n</table>\n\nThe videos use GitHub-hosted attachments for inline playback. The repository MP4\nlinks and [local gallery](docs/showcase.html) remain available for local viewing.\n\n## Recent updates\n\nThe three most recent dated entries are listed here, regardless of gaps between dates. See the [changelog](CHANGELOG.md#daily-update-archive) for older entries and [release history](CHANGELOG.md).\n\n<details>\n<summary>2026-12-03</summary>\n\n- **Version 2.0.0.** The MCP `import_asset` tool is removed, so MCP clients must add files with `request_upload` and `confirm_upload`. See the [release notes](CHANGELOG.md#200--2026-12-03).\n\n- **One model per project.** The brief, summaries, subtitles, narration script, translations, previews, the film and every correction use the project's working model. Kiteva no longer uses a small model. Each correction finding gets 2 attempts, and one the model declines twice is skipped with both reasons recorded.\n\n- **Style checks.** Kiteva asks once for more varied combinations when one style dominates them, and once for new ones when none fits the subject. JEV checks every preview plan for each style's native moves, and the full film keeps the approved preview's style guide.\n\n- **Presets.** Lyric video joins Music video and Product demo. It shows each sung line as it is sung, on its own card. Both music presets cut to a big change on every beat.\n\n- **Generated images and subagents.** Cursor, native Gemini and Codex builds can generate images and save them in the project. Every provider can use subagents in read-only and authoring stages. Gemini subagents appear in activity and governance with their role, and their usage is priced under the main model.\n\n- **Cursor SDK.** Kiteva saves the Cursor SDK switch on the server, so projects created through MCP use it too.\n\n- **Renders.** Renders check free memory every 5 seconds and retry with one worker below 2 GB. A stopped HyperFrames render resumes from the segments it already finished.\n\n- **Activity.** Song generation has its own step. Every step uses the same dashed-line chain, and group rows show the time of their latest step. A group turns green when every step inside it is done.\n\n</details>\n\n<details>\n<summary>2026-12-01</summary>\n\n- **Idea presets.** Choose Music video or Product demo in New idea. Kiteva adds the preset's guidance to the idea and the music prompt when the build starts, and leaves it out when you edit the project again. MCP lists the presets through `get_idea_options` and accepts `preset` in the idea settings.\n\n- **Cursor SDK.** The Cursor SDK switch is saved in your browser, and each project keeps the SDK it started with. Every Cursor stage returns its result through a `submit_result` tool that checks it against the stage's schema. A preToolUse hook refuses file and shell calls outside the job workspace, and the model carries on, as it does with Claude. See the [Cursor setup guide](src/server/agents/cursor/README.md).\n\n- **Long Cursor sessions.** Each Cursor session has its own store. Kiteva saves each checkpoint as its own file and appends each run's events to that run's own file. A session resumed through a preview and several builds no longer stalls rewriting a 194 MB file. Older stores are split the first time they are used.\n\n- **Credentials.** Codex and Cursor shell commands no longer receive Kiteva's credential environment variables.\n\n- **Sung lyrics.** On-screen lyrics come from the final `generate_song` call, so the screen shows exactly what is sung. Clearing the idea text now empties the editor instead of restoring the old text.\n\n</details>\n\n<details>\n<summary>2026-11-30</summary>\n\n- **Style guides and prompts.** All 199 styles share the same core section titles. Manga and Manga Production Theatre add character and consistency sections. Replay Telestrator and Cross-Source Investigation add sections for their evidence and annotation needs. Kiteva's style, motion, planning and build instructions use direct wording.\n\n- **Cursor SDK.** Choose Cursor from Room Settings to run compatible models with an API key or browser sign-in. Native SDKs remain the default. See the [Cursor setup guide](src/server/agents/cursor/README.md).\n\n- **Music vocals.** Choose instrumental music or a sung song, and add lyrics if you have them. Kiteva checks whether Audio Studio supports song generation before it selects the audio tool.\n\n- **MCP uploads.** Use `request_upload` and `confirm_upload` for every attachment. Changes to a different draft leave the target draft's upload valid. See the [upload guide](docs/agent-mcp.md#import-and-attach-files).\n\n- **Build reliability.** Activity shows live render progress on the corresponding step. Renderer checks use project-local paths and the pinned browser.\n\n</details>\n\n## Editable project downloads\n\nFull versions offer **Download editable project** whenever source or media files exist, including failed, cancelled and incomplete builds. The streamed ZIP contains renderer sources and assets, dependency manifests, an OpenTimelineIO timeline, SRT subtitles from the storyboard, and usable rendered media. Rendered scenes remain clips, with available music/narration tracks; the rendered audio mix is preserved as a reference or fallback. Burned-in graphics/captions stay flattened in clips; edit the included native renderer sources to change them. Editor import support varies. Missing renders are reported in `export.json`; a source-only export does not imply a successful build. See [editable project exports](docs/editable-projects.md) for the ZIP layout, timeline construction and editing limitations.\n\n## Why this exists\n\nI'm not a professional designer. I'm a full-stack engineer working on content and creative tools,\nand along the way I picked up a few creative ideas. Then I noticed [Opus 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) has a real feel for this\nkind of work. There's an internal hackathon coming up at my company, and I just find these motion\neffects fun, so I started collecting motion pieces that had that certain something, along with notes\non what technology could make each one. The pile got big. So I built an agent to put that collection\nand Opus 5.5 to work, to see how far it could go. The results surprised me, so I'm sharing the agent's\nsource here, under the MIT license.\n\nI collected a lot. Some of it is "
+    },
+    "brief": {
+      "summary": "用 Claude 等模型把创意做成动态图形和动画视频",
+      "problem": "普通人做动态图形视频门槛高，需要脚本、分镜和动画软件",
+      "highlights": [
+        "可以用一句话生成带旁白的短片",
+        "可以生成可交互的网页展示页",
+        "可以给视频加上中英文字幕"
+      ],
+      "target_users": [
+        "内容创作者",
+        "动画初学者",
+        "独立开发者"
+      ],
+      "why_trending": "本周首次收录，149星，近期仍有更新",
+      "caveat": "需自备外部模型，费用与商用授权未说明",
+      "category": "动画",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "delexw/motion-graphics-agent",
+      "score": 90,
+      "category": "动画",
+      "reason": "创意转动态图形动画视频",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 55.5
+    }
+  },
+  {
+    "repository": {
+      "rank": 11,
+      "full_name": "utkualsir/sharkyclips",
+      "url": "https://github.com/utkualsir/sharkyclips",
+      "description": "Free, local AI clipper for streamers: finds the best moments in your Twitch / YouTube / Kick VODs, bleeps swears, writes titles and posts 9:16 clips to YouTube, TikTok and Reels. Runs 100% on your PC.",
+      "language": "Python",
+      "total_stars": 42,
+      "forks": 17,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "content-creation",
+        "desktop-app",
+        "fastapi",
+        "ffmpeg",
+        "instagram-reels",
+        "kick",
+        "local-ai",
+        "ollama",
+        "privacy-first",
+        "python",
+        "react",
+        "shorts",
+        "stream-highlights",
+        "tiktok",
+        "twitch",
+        "typescript",
+        "video-clipper",
+        "video-editing",
+        "whisper",
+        "youtube-shorts"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-10-24T13:58:27Z",
+      "updated_at": "2026-12-01T11:12:00Z",
+      "pushed_at": "2026-12-02T21:38:48Z",
+      "open_issues": 16,
+      "homepage": "https://utkualsir.github.io/sharkyclips-site/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/icon/sharkyclips.png\">\n    <img src=\"assets/icon/sharkyclips-light.png\" width=\"104\" height=\"104\" alt=\"SharkyClips logo: a shark fin that is also a play button\">\n  </picture>\n</p>\n\n<h1 align=\"center\">SharkyClips</h1>\n\n<p align=\"center\"><b>Your stream in, ready-to-post Shorts out. Free, and 100% on your own PC.</b></p>\n\n<p align=\"center\">\nSharkyClips watches your Twitch, YouTube or Kick VOD (or any video file) the way an editor would:\nit hears the hype, reads the chat replay and the game's HUD, cuts the best moments, bleeps the\nswears, writes the titles and posts 9:16 clips to YouTube Shorts, TikTok and Instagram Reels.\nNo account, no cloud, no credits, no watermark.<br>\n<sub>Formerly ClipForge: old links redirect, and your settings move over by themselves.</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/utkualsir/sharkyclips/actions/workflows/ci.yml\"><img src=\"https://github.com/utkualsir/sharkyclips/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n  <a href=\"https://github.com/utkualsir/sharkyclips/releases/latest\"><img src=\"https://img.shields.io/badge/version-1.2.79-0E1A33\" alt=\"Version 1.2.79\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-0E1A33\" alt=\"MIT license\"></a>\n  <img src=\"https://img.shields.io/badge/Windows%20%7C%20macOS-0E1A33?logo=windows&logoColor=white\" alt=\"Windows and macOS\">\n  <img src=\"https://img.shields.io/badge/runs-100%25%20locally-2ea043\" alt=\"Runs 100% locally\">\n  <img src=\"https://img.shields.io/badge/UI-11%20languages-D9B56A\" alt=\"11 languages\">\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/utkualsir/sharkyclips/releases/latest\"><img src=\"https://img.shields.io/badge/Download%20for%20Windows-SharkyClips--Setup.exe-1F6FE5?style=for-the-badge&logo=windows&logoColor=white\" alt=\"Download for Windows\"></a>\n</p>\n<p align=\"center\"><sub>Windows 10 / 11, 64-bit · 8 GB RAM · no GPU needed · <a href=\"#windows-10--11-one-click-installer\">install steps</a></sub></p>\n\n<p align=\"center\">\n  <a href=\"#install\"><b>Install</b></a> ·\n  <a href=\"#highlights\">Highlights</a> ·\n  <a href=\"#how-it-works\">How it works</a> ·\n  <a href=\"#all-features\">All features</a> ·\n  <a href=\"#faq\">FAQ</a> ·\n  <a href=\"docs/how-it-works.md\">Technical guide</a> ·\n  <a href=\"#türkçe\">Türkçe</a>\n</p>\n\n<img src=\"docs/screenshots/v1274-easy-project.png\" alt=\"SharkyClips in Easy mode: a stream with its ready 9:16 clips and one Share button for YouTube, TikTok and Instagram\">\n\n## Highlights\n\n<table>\n  <tr>\n    <td width=\"33%\" valign=\"top\"><b>🔒 Free &amp; local</b><br>Whisper, the language model, highlight detection and rendering run on your GPU or CPU. MIT-licensed, no subscription, no telemetry. Nothing leaves your PC unless you press Publish.</td>\n    <td width=\"33%\" valign=\"top\"><b>🎮 Game-aware clips</b><br>Loudness, laughter, reaction words, chat explosions and, for Delta Force and League of Legends, the HUD itself: kills, multikills, objectives. A pentakill is never cut in half.</td>\n    <td width=\"33%\" valign=\"top\"><b>🤐 Swears bleeped, checked</b><br>Swears in 11 languages are bleeped or muted, and every rendered clip is listened to again. A clip with an audible swear is held back instead of posted.</td>\n  </tr>\n  <tr>\n    <td valign=\"top\"><b>📤 One Publish, three platforms</b><br>YouTube Shorts, TikTok and Instagram Reels from one button: per-platform captions and limits, planned times, retries, views coming back. TikTok's required post screen is built in.</td>\n    <td valign=\"top\"><b>🌍 11 languages</b><br>Interface, speech recognition, titles and subtitles in English, Türkçe, Español, Português (Brasil), Русский, Deutsch, Français, العربية (right-to-left), 中文, 日本語 and Magyar. Titles can be in another language than the one spoken.</td>\n    <td valign=\"top\"><b>🦈 Stays out of your way</b><br>Silent mode pauses while you play or watch fullscreen and gives the game its VRAM back. Easy mode does everything by itself; Pro mode gives you every knob.</td>\n  </tr>\n</table>\n\n## See it in action\n\nOpen a stream, watch a clip, share it. Made with a synthetic demo stream (no real person or game).\n\n![Demo: the home screen, a stream with its clips and the Share window](docs/demo-v1274.gif)\n\n<table>\n  <tr>\n    <td width=\"50%\"><img src=\"docs/screenshots/v1274-easy-home.png\" alt=\"Home screen\"><br><sub><b>Create clips</b>: drop a video or paste a link</sub></td>\n    <td width=\"50%\"><img src=\"docs/screenshots/v1274-share.png\" alt=\"Share window\"><br><sub><b>Share</b>: YouTube, TikTok and Instagram in one go</sub></td>\n  </tr>\n  <tr>\n    <td><img src=\"docs/screenshots/v1274-pro-project.png\" alt=\"Pro mode project\"><br><sub><b>Pro mode</b>: Hype Map, live 9:16 preview, every setting</sub></td>\n    <td><img src=\"docs/screenshots/v1274-slideshow.png\" alt=\"Photo slideshow\"><br><sub><b>Photo slideshow</b>: 2-20 photos into a vertical video</sub></td>\n  </tr>\n</table>\n\nMore screenshots and the guide in 11 languages: **[the SharkyClips website](https://utkualsir.github.io/sharkyclips-site/)**.\n\n## How it works\n\n```mermaid\nflowchart LR\n    subgraph IN[Input]\n        A1[Twitch / YouTube / Kick link]\n        A2[Video file or OBS folder]\n    end\n    subgraph LOCAL[Your PC: Python backend]\n        B[Ingest<br/>yt-dlp · FFmpeg]\n        C[Transcribe<br/>faster-whisper · mlx-whisper]\n        D[Chat replay<br/>Twitch · YouTube · Kick]\n        E[Signals<br/>loudness · laughter · keywords<br/>speech · game HUD · chat]\n        F[Hype Map<br/>rank · snap to words · shape]\n        G[Local LLM via Ollama<br/>score · titles · descriptions]\n        H[Render 9:16<br/>FFmpeg · captions · bleeps · zoom]\n        I[Bleep check<br/>re-listen every clip]\n    end\n    subgraph OUT[Output]\n        J[MP4 / MOV / GIF<br/>SRT · FCPXML · Premiere XML]\n        K[YouTube · TikTok · Reels<br/>official APIs]\n    end\n    A1 --> B\n    A2 --> B\n    B --> C --> E\n    B --> D --> E\n    E --> F --> G --> H --> I\n    I --> J\n    I --> K\n```\n\nThe web UI (React) talks to a local FastAPI server on `127.0.0.1`. A persistent job queue runs\nthe heavy steps in lanes (GPU, CPU, I/O, network), and a resource governor decides how fast they\nmay run from what you're doing (game in front, fullscreen video, away from the PC). Whisper and\nthe language model never share the GPU. Every step caches its result, so a closed app resumes where\nit stopped. Details: **[docs/how-it-works.md](docs/how-it-works.md)**.\n\n## Tech stack\n\n| Layer | Built with |\n|---|---|\n| UI | React 19, TypeScript, Vite; 11 locales with a completeness check in CI; dark and light themes; axe-checked accessibility |\n| Server | Python 3.11-3.13, FastAPI + Uvicorn, a persistent multi-lane job queue, a resource governor (psutil, NVML) |\n| Speech | faster-whisper (CUDA / CPU), mlx-whisper (Apple Silicon), a CTC aligner for word timing, sherpa-onnx (laughter, voices) |\n| Analysis | NumPy / SciPy signal scoring, librosa (music mode), OpenCV (facecam), RapidOCR (game HUD) |\n| Language model | Ollama with Qwen 3.5 (4B / 9B, picked from your VRAM), structured JSON output |\n| Video | FFmpeg filter graphs, NVENC / VideoToolbox / QSV / AMF hardware encoding, yt-dlp |\n| Publishing | YouTube Data + Analytics APIs (OAuth + PKCE), TikTok Content Posting API, Instagram Graph API; tokens encrypted with DPAPI / Keychain |\n| Quality | 600+ pytest tests on Windows, Ubuntu and macOS; ruff; a Playwright layout check at 9 screen sizes (phone to 1920 px) in 3 languages and both themes; a pixel check that the live preview matches the render |\n| Install | One-click PowerShell (Windows) and shell (macOS) installers, in-app updates via git |\n\n\n## All features\n\n<details>\n<summary><b>Everything SharkyClips does</b> (click to open)</summary>\n\n- **Easy mode (the default).** Drop a video or paste a link: SharkyClips picks the best clips,\n  shapes them (smart cuts, length and pacing for Shorts, a hook check with a banner), renders them\n  and shows them as a grid with one Publish button each. Autopilot can even post them on a schedule\n  and send you a morning summary. Pro mode keeps every setting below.\n- **Swear check after every render.** Each rendered clip is listened to again; a swear that is still\n  audible is bleeped wider and re-rendered, and if it still can't be fixed the clip is held back from\n  automatic uploads until you listen to it.\n- **One Publish for YouTube, TikTok and Instagram Reels.** Per-platform captions with the limits\n  checked (and one-tap fixes), planned times, retries with backoff, crash-safe resumable posts, and\n  views flowing back from every platform. TikTok's required post screen (privacy, interactions,\n  content disclosure) is built in.\n- **Finds the moments worth posting.** Volume spikes, laughter and shouting, reaction words\n  (\"NO WAY\", \"allah allah\", \"KEKW\"), fast talk, chat explosions from the chat replay and, in study\n  mode, self-contained explanations. All of it goes into one **Hype Map** with ranked clip candidates.\n- **Knows the game.** For **Delta Force** and **League of Legends** it reads the game's HUD: kills,\n  multikills (pentakill >> double kill), first blood, objectives, own deaths, victory/defeat and\n  extraction screens, in English and Turkish clients. Clips always contain the whole multikill, and\n  the AI writes titles from these events (\"Quadra kill with Teemo\"). The game is recognized from the title or what's said, or\n  picked per project; a **Game detection** page shows what was read, so the HUD boxes can be fixed\n  after a game update. Optional: your own short sound clips (announcer lines) are found in the audio.\n- **Cuts that make sense.** Clip edges snap to word boundaries (never mid-word), and the local AI\n  can move them a few seconds to include the setup or the payoff.\n- **A viral score and titles that sound like you.** A local language model rates every clip\n  (hook, retention, trend fit), writes titles, a **YouTube description** (2-3 sentences + hashtags),\n  hashtags, a hook text and a cover prompt, each with a copy button. Thumbs up/down teach it your\n  style; a glossary keeps names spelled right.\n- **Ready-to-post 9:16 clips.** Facecam on top and gameplay below (detected automatically and\n  adjustable), burned-in word-timed subtitles (also right-to-left Arabic), an optional hook text and\n  a \"peak flash\" opener. Encodes on NVIDIA, Apple, Intel or AMD hardware when available.\n- **Editing tools.** Swear words bleeped or muted (11 languages, editable lists, \"a**\" in the\n  captions; on by default for Shorts-style videos), silences and filler words (\"um\", \"ııı\", \"äh\"...)\n  cut with tiny crossfades but never inside a laugh, a subtle smart zoom on the peak moments and on\n  your facecam when you react, and **edit by transcript**: delete words to cut them, drag the first\n  and last word to trim, with undo and a live preview.\n- **Your own music and brand.** Drop your songs (e.g. your AI songs) into the music library and tag\n  their mood; SharkyClips suggests a fitting one per clip, starts it at its strongest part, ducks it\n  under your voice and keeps the mix at -14 LUFS, with an optional credit line for YouTube. A brand\n  kit adds your logo watermark, @handle, intro/outro cards and caption style with one switch.\n- **Fast review.** Keyboard shortcuts for everything (A keep, X skip, J/K/L, I/O to mark your own\n  clip...) and a full-screen, swipe-style review of one clip at a time.\n- **Export for every platform.** MP4 (H.264, HEVC, AV1 on recent GPUs), MOV, WebM, GIF with a size\n  limit, MP3/M4A. One-click presets for **YouTube Shorts, TikTok, Instagram Reels, X and YouTube 16:9**\n  set size, fps, bitrate and length limit and keep subtitles out of each app's buttons. The file size\n  is estimated before anything renders; several clips export in one go.\n- **Subtitle files and editor timelines.** SRT/VTT in all 11 languages (translated locally when\n  needed), FCPXML for DaVinci Resolve / Final Cut Pro and XML for Premiere Pro with the cut, capt"
+    },
+    "brief": {
+      "summary": "本地 AI 剪辑器，自动从直播 VOD 挑高光并生成竖屏短片。",
+      "problem": "主播手动找高光、剪竖屏、发多平台太耗时。",
+      "highlights": [
+        "可以自动从 Twitch、YouTube、Kick 的 VOD 找高光",
+        "可以生成 9:16 竖屏短片并自动消音脏话",
+        "可以一键发布到 YouTube、TikTok 和 Reels"
+      ],
+      "target_users": [
+        "直播主播",
+        "短视频创作者",
+        "Twitch 主播"
+      ],
+      "why_trending": "本周首次收录，近期持续更新，本地隐私是卖点。",
+      "caveat": "总 Star 仅 42，社区验证有限；需本地环境运行。",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "utkualsir/sharkyclips",
+      "score": 85,
+      "category": "视频剪辑",
+      "reason": "本地AI剪辑器，找高光生成短视频",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 53.0
+    }
+  },
+  {
+    "repository": {
+      "rank": 1,
+      "full_name": "WhiteTowerAI/ohmygame",
+      "url": "https://github.com/WhiteTowerAI/ohmygame",
+      "description": "The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app. Game canvas.  Bring your own key.",
+      "language": "TypeScript",
+      "total_stars": 4736,
+      "forks": 556,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ai-coding",
+        "ai-coding-agent",
+        "ai-game-design",
+        "ai-game-dev",
+        "ai-game-development",
+        "ai-image",
+        "ai-video",
+        "canvas",
+        "game-ai",
+        "game-assets",
+        "game-development",
+        "gamedev",
+        "open-game",
+        "open-google-playground",
+        "pi-agent",
+        "pi-coding-agent-theme"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-08-11T02:24:24Z",
+      "updated_at": "2026-12-02T21:41:23Z",
+      "pushed_at": "2026-12-02T21:44:15Z",
+      "open_issues": 30,
+      "homepage": "https://ohmygame.ai/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<a href=\"https://ohmygame.ai\"><img src=\"docs/assets/banner.webp\" alt=\"OhMyGame — the open-source studio for making games with AI\" width=\"100%\" /></a>\n\n<p><b>The open-source studio for making games with AI.</b></p>\n\n<p>\n  <a href=\"https://github.com/WhiteTowerAI/ohmygame/releases\"><img alt=\"Release\" src=\"https://img.shields.io/github/v/release/WhiteTowerAI/ohmygame?include_prereleases&style=flat-square&label=release\" /></a>\n  <a href=\"LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square\" /></a>\n  <a href=\"https://discord.gg/TkrgvGQ2Zc\"><img alt=\"Discord\" src=\"https://img.shields.io/badge/discord-join-5865F2?style=flat-square&logo=discord&logoColor=white\" /></a>\n</p>\n\n<p><a href=\"https://trendshift.io/repositories/291307?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-291307\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/291307\" alt=\"WhiteTowerAI%2Fohmygame | Trendshift\" width=\"250\" height=\"55\"/></a></p>\n\n<p><b>English</b> | <a href=\"README.zh-CN.md\">简体中文</a> | <a href=\"README.ja.md\">日本語</a></p>\n\n<p>\n  <a href=\"https://ohmygame.ai\">Website</a> ·\n  <a href=\"https://ohmygame.ai/docs/\">Docs</a> ·\n  <a href=\"https://ohmygame.ai/community/\">Community games</a> ·\n  <a href=\"CHANGELOG.md\">Changelog</a>\n</p>\n\n<p><a href=\"https://ohmygame.ai\"><img src=\"docs/assets/screenshot.webp\" alt=\"OhMyGame: chat with the agent on the left, the game it built running on the right\" width=\"100%\" /></a></p>\n\n</div>\n\nDescribe a game, and the agent designs it, makes the art, writes the code,\nplays it to check it works, and publishes it to a link anyone can open.\nDesign docs, images, video, 3D, and audio live on one canvas next to the code,\ninstead of across five different apps.\n\n> [!NOTE]\n> OhMyGame is in beta. Expect rough edges, and tell us what breaks.\n\n## Download\n\n| Platform              | Download                                                   |\n| --------------------- | ---------------------------------------------------------- |\n| macOS (Apple silicon) | [OhMyGame for Mac](https://ohmygame.ai/download/mac)       |\n| Windows (x64)         | [OhMyGame for Windows](https://ohmygame.ai/download/windows) |\n\nOlder builds and release notes are on [Releases](https://github.com/WhiteTowerAI/ohmygame/releases).\nThe Windows build isn't code-signed yet, so SmartScreen may warn on first install.\nIntel Mac and Linux are [on the roadmap](https://github.com/WhiteTowerAI/ohmygame/issues).\n\nOhMyGame ships without a model. On first launch, connect a provider or a\ncoding agent you already use: [first run](https://ohmygame.ai/docs/first-run/).\n\n## Features\n\n- **Let the agent build the game.** The agent drafts the design doc, writes the\n  code, runs the game in a live preview, then plays it and tries a fix when something breaks.\n- **One canvas for every asset.** Generate images, video, 3D models, animation,\n  voices, sound effects, and music with AI, and keep them organized on one\n  canvas, ready to use in your game.\n- **Publish to a link.** Anyone can play it in the browser, and it shows up in\n  the [Community](https://ohmygame.ai/community/). A multiplayer game's rooms,\n  and its players' sign-in, saves, and leaderboards, come with it.\n- **Extend it with plugins.** A plugin can teach the agent new skills, give it\n  new tools, and add panels and project types to the app. Preinstalled plugins cover\n  Godot, Unity, Unreal Engine, Blender, Aseprite, Tiled, and platforms like\n  WeChat and Douyin Mini Games. Or\n  [make your own](https://ohmygame.ai/docs/plugins/make/).\n- **Bring your own agent.** Run OhMyGame on Claude Code, Codex, or OpenCode, or\n  on any of 40+ model providers with your own keys. No per-run credits. It\n  works the other way too: use the canvas, media generation, and playtesting\n  from your agent over MCP. [Models](https://ohmygame.ai/docs/models/) ·\n  [External agents](docs/external-agents.md)\n\n## What you can make\n\nThree games our team made with OhMyGame:\n\n<table>\n  <tr>\n    <td width=\"33%\"><img src=\"docs/assets/showcase/interactive-film.webp\" alt=\"An interactive film made with OhMyGame\" width=\"100%\" /></td>\n    <td width=\"33%\"><img src=\"docs/assets/showcase/island-builder.webp\" alt=\"An island builder made with OhMyGame\" width=\"100%\" /></td>\n    <td width=\"33%\"><img src=\"docs/assets/showcase/deckbuilding-roguelike.webp\" alt=\"A deckbuilding roguelike made with OhMyGame\" width=\"100%\" /></td>\n  </tr>\n  <tr>\n    <td align=\"center\">Interactive film</td>\n    <td align=\"center\">Island builder</td>\n    <td align=\"center\">Deckbuilding roguelike</td>\n  </tr>\n</table>\n\n**Web games** (Phaser, Three.js, React Three Fiber) are the best place to\nstart. **General games** work with any engine or stack.\nWeb games can be **multiplayer**, from board and card games to realtime arenas,\nplayed online with friends with no server of your own. See\n[Multiplayer](docs/multiplayer.md).\n[Play what others made](https://ohmygame.ai/community/).\n\n## Documentation\n\nGuides for using OhMyGame are at **[ohmygame.ai/docs](https://ohmygame.ai/docs/)**:\n[install](https://ohmygame.ai/docs/install/),\n[first run](https://ohmygame.ai/docs/first-run/),\n[models](https://ohmygame.ai/docs/models/), and\n[plugins](https://ohmygame.ai/docs/plugins/).\n\nTechnical references live in this repo under [`docs/`](docs/README.md), such as\nthe [runtime](docs/runtime.md), [coding agents](docs/coding-agents.md),\n[custom models](docs/custom-models.md), and the\n[plugin contract](docs/plugins.md).\n\n## Build from source\n\nRequires [Bun](https://bun.sh) 1.4.5+ and Node.js 22.19+.\n\n```bash\ngit clone https://github.com/WhiteTowerAI/ohmygame.git\ncd ohmygame\nbun install --frozen-lockfile\nbun run dev            # web renderer + local daemon\nbun run dev:desktop    # or the Electron app\n```\n\nBuilds from source send no telemetry. For branches, checks, and optional cloud\nsetup, see [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## Privacy\n\nYour projects and API keys stay on your machine, and prompts go straight to the\nproviders you choose. You only need an account to publish. Release builds send\nusage data and crash reports. Turn both off with **Send usage data and crash\nreports** in **Settings → About**.\nSee [logs and diagnostics](docs/diagnostics.md).\n\n## Contributing\n\nIssues and pull requests are welcome. Branch from `dev` and open PRs against\n`dev`; `main` holds releases. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick up a\n[`help wanted`](https://github.com/WhiteTowerAI/ohmygame/labels/help%20wanted)\nissue, and report security problems privately through [SECURITY.md](SECURITY.md).\n\n## Community\n\n[Discord](https://discord.gg/TkrgvGQ2Zc) ·\n[QQ group 460706923](https://qun.qq.com/universal-share/share?ac=1&authKey=65LzSf96ttluVSAPzPKJvrsoQ0NSQHPJnhgJImnnqIik9uK64ljVd%2FzkRWb8Xanz&busi_data=eyJncm91cENvZGUiOiI0NjA3MDY5MjMiLCJ0b2tlbiI6InNUNWR3U05OeVlMZEVCK0YxNUNKckplazliYklGRnV6ZUZGM1NlV29vYVdKNGkrR2g2c28zNG1kdDFFcHllczMiLCJ1aW4iOiIyNDUxMjQwODEifQ%3D%3D&data=CQ5T4W2Ac1NWWg56dH_HQwixT7faVMm5Xq5kZsLgx9TDBGxeqs3mwXNLVUpO83oOUobc1qXBosRKYmWnziWboA&svctype=4&tempid=h5_group_info) ·\n[Issues](https://github.com/WhiteTowerAI/ohmygame/issues)\n\n## Star History\n\n<a href=\"https://www.star-history.com/?repos=whitetowerai%2Fohmygame&type=date&legend=top-left\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/svg?repos=whitetowerai/ohmygame&type=date&theme=dark&legend=top-left\" />\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/svg?repos=whitetowerai/ohmygame&type=date&legend=top-left\" />\n    <img alt=\"Star History Chart\" src=\"https://api.star-history.com/svg?repos=whitetowerai/ohmygame&type=date&legend=top-left\" />\n  </picture>\n</a>\n\n## License\n\n[Apache-2.0](LICENSE). The OhMyGame name and logo are not covered by the license.\n"
+    },
+    "brief": {
+      "summary": "开源 AI 游戏工作室：说想法，智能体写代码、做美术并发布",
+      "problem": "做游戏要在多个工具间来回切换，代码和美术都得自己动手",
+      "highlights": [
+        "可以描述玩法，让智能体写代码并在预览里试玩",
+        "可以在同一画布生成图像、视频、3D、配音和音乐",
+        "可以发布成浏览器链接，别人打开就能玩"
+      ],
+      "target_users": [
+        "独立游戏开发者",
+        "单人游戏爱好者",
+        "AI 编程用户"
+      ],
+      "why_trending": "总星约 4700，本周首次收录，可接入自带的模型密钥",
+      "caveat": "仍是测试版；不内置模型需自备密钥；Windows 包未签名",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "WhiteTowerAI/ohmygame",
+      "score": 90,
+      "category": "游戏开发",
+      "reason": "AI游戏工作室，直接服务游戏开发",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0
+    }
+  }
+]
