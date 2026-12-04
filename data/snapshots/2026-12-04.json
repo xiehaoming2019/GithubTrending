@@ -1,0 +1,610 @@
+[
+  {
+    "repository": {
+      "rank": 6,
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "total_stars": 216270,
+      "forks": 11538,
+      "stars_today": 966,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 966
+    },
+    "details": {
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2024-04-15T21:02:29Z",
+      "updated_at": "2026-12-04T01:13:58Z",
+      "pushed_at": "2026-12-04T01:02:32Z",
+      "open_issues": 879,
+      "homepage": "https://firecrawl.dev",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<h3 align=\"center\">\n  <a name=\"readme-top\"></a>\n  <img\n    src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\"\n    height=\"200\"\n  >\n</h3>\n\n<div align=\"center\">\n  <a href=\"https://github.com/firecrawl/firecrawl/blob/main/LICENSE\">\n    <img src=\"https://img.shields.io/github/license/firecrawl/firecrawl\" alt=\"License\">\n  </a>\n  <a href=\"https://pepy.tech/project/firecrawl-py\">\n    <img src=\"https://static.pepy.tech/badge/firecrawl-py\" alt=\"Downloads\">\n  </a>\n  <a href=\"https://GitHub.com/firecrawl/firecrawl/graphs/contributors\">\n    <img src=\"https://img.shields.io/github/contributors/firecrawl/firecrawl.svg\" alt=\"GitHub Contributors\">\n  </a>\n  <a href=\"https://firecrawl.dev\">\n    <img src=\"https://img.shields.io/badge/Visit-firecrawl.dev-orange\" alt=\"Visit firecrawl.dev\">\n  </a>\n</div>\n\n<div>\n  <p align=\"center\">\n    <a href=\"https://twitter.com/firecrawl\">\n      <img src=\"https://img.shields.io/badge/Follow%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white\" alt=\"Follow on X\" />\n    </a>\n    <a href=\"https://www.linkedin.com/company/104100957\">\n      <img src=\"https://img.shields.io/badge/Follow%20on%20LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white\" alt=\"Follow on LinkedIn\" />\n    </a>\n    <a href=\"https://discord.gg/firecrawl\">\n      <img src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Join our Discord\" />\n    </a>\n  </p>\n</div>\n\n---\n\n# **🔥 Firecrawl**\n\n**Knowledge infrastructure to make your agents smarter.**\n\nFirecrawl connects your agents to the web, and to [Alexandria](#alexandria), our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use.\n\nYou can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.\n\n- **[Firecrawl Local](#firecrawl-local).** One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost.\n- **[Firecrawl Cloud](#firecrawl-cloud).** Everything Local does, at scale, with nothing to run. Cloud adds search and [Alexandria](https://alexandria.firecrawl.dev).\n- **[Self-hosting](#self-hosting).** Deploy the full Firecrawl server from `apps/api` on your own infrastructure.\n\nTry it now, with no signup or API key:\n\n```bash\nnpx -y firecrawl-cli@latest scrape https://firecrawl.dev\n```\n\n_Pst. Hey, you, join our stargazers :)_\n\n<a href=\"https://github.com/firecrawl/firecrawl\">\n  <img src=\"https://img.shields.io/github/stars/firecrawl/firecrawl.svg?style=social&label=Star&maxAge=2592000\" alt=\"GitHub stars\">\n</a>\n\n---\n\n## Firecrawl Cloud\n\nFirecrawl Cloud runs everything Firecrawl Local does at scale, with no browser or machine of your own to look after. It also adds search, [Alexandria](#alexandria), Interact and Agent, all through a single API.\n\n- **Works on the real web.** Handles JavaScript-heavy pages and dynamic apps.\n- **Fast.** Built for real-time AI agents.\n- **From the source.** With [Alexandria](#alexandria), your agent calls data providers for company filings, court records, research papers and more.\n- **Clean Markdown or structured data.** Plus screenshots and more, so your AI agents spend fewer tokens.\n\n[Firecrawl Keyless](https://www.firecrawl.dev/blog/firecrawl-keyless-launch) gives you 1,000 free credits a month with no API key or signup across MCP, the CLI and the API. For an API key, sign up at [firecrawl.dev](https://firecrawl.dev) and try it in the [playground](https://firecrawl.dev/playground).\n\n### Search\n\nSearch the web and get full content from results.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nsearch_result = app.search(\"firecrawl\", limit=5)\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({apiKey: \"fc-YOUR_API_KEY\"});\n\napp.search(\"firecrawl\", { limit: 5 })\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/search' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"query\": \"firecrawl\",\n  \"limit\": 5\n}'\n```\n\n**CLI**\n```bash\nfirecrawl search \"firecrawl\" --limit 5\n```\n</details>\n\n```json\n[\n  {\n    \"url\": \"https://firecrawl.dev\",\n    \"title\": \"Firecrawl\",\n    \"markdown\": \"Turn websites into...\"\n  },\n  {\n    \"url\": \"https://docs.firecrawl.dev\",\n    \"title\": \"Firecrawl Docs\",\n    \"markdown\": \"# Getting Started...\"\n  }\n]\n```\n\n### Scrape\n\nGet clean Markdown, structured JSON, screenshots and more from any page.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.scrape('firecrawl.dev')\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({ apiKey: \"fc-YOUR_API_KEY\" });\n\napp.scrape('firecrawl.dev')\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"url\": \"firecrawl.dev\"\n}'\n```\n\n**CLI**\n```bash\nfirecrawl scrape https://firecrawl.dev\nfirecrawl https://firecrawl.dev --only-main-content\n```\n</details>\n\n```\n# Firecrawl\n\nFirecrawl helps AI agents search, scrape, and interact with the web.\n\n## Features\n- Search: Find information across the web\n- Scrape: Clean data from any page\n- Interact: Click, navigate, and operate pages\n- Agent: Autonomous data gathering\n```\n\n### Interact\n\nScrape a page, then interact with it using AI prompts or code.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.scrape(\"https://amazon.com\")\nscrape_id = result.metadata.scrape_id\n\napp.interact(scrape_id, prompt=\"Search for 'mechanical keyboard'\")\napp.interact(scrape_id, prompt=\"Click the first result\")\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({apiKey: \"fc-YOUR_API_KEY\"});\n\nconst result = await app.scrape(\"https://amazon.com\");\n\nawait app.interact(result.metadata.scrapeId, {\n  prompt: \"Search for 'mechanical keyboard'\"\n});\nawait app.interact(result.metadata.scrapeId, {\n  prompt: \"Click the first result\"\n});\n```\n\n**cURL**\n```bash\n# 1. Scrape the page\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\"url\": \"https://amazon.com\"}'\n\n# 2. Interact with the page (use scrapeId from step 1)\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape/SCRAPE_ID/interact' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\"prompt\": \"Search for mechanical keyboard\"}'\n```\n\n**CLI**\n```bash\nfirecrawl scrape https://amazon.com\nfirecrawl interact exec --prompt \"Search for 'mechanical keyboard'\"\nfirecrawl interact exec --prompt \"Click the first result\"\n```\n</details>\n\n```json\n{\n  \"success\": true,\n  \"output\": \"Keyboard available at $100\",\n  \"liveViewUrl\": \"https://liveview.firecrawl.dev/...\"\n}\n```\n\n### Agent\n\nDescribe what you need, and our AI agent searches, navigates and retrieves it with no URLs required.\n\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/agent' \\\n  -H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"Find the pricing plans for Notion\"\n  }'\n```\n\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"result\": \"Notion offers the following pricing plans:\\n\\n1. Free - $0/month...\\n2. Plus - $10/seat/month...\\n3. Business - $18/seat/month...\",\n    \"sources\": [\"https://www.notion.so/pricing\"]\n  }\n}\n```\n\nPass a schema to get structured data back.\n\n```python\nfrom firecrawl import Firecrawl\nfrom pydantic import BaseModel, Field\nfrom typing import List, Optional\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nclass Founder(BaseModel):\n    name: str = Field(description=\"Full name of the founder\")\n    role: Optional[str] = Field(None, description=\"Role or position\")\n\nclass FoundersSchema(BaseModel):\n    founders: List[Founder] = Field(description=\"List of founders\")\n\nresult = app.agent(\n    prompt=\"Find the founders of Firecrawl\",\n    schema=FoundersSchema\n)\n\nprint(result.data)\n```\n\nThe [Agent documentation](https://docs.firecrawl.dev/features/agent) covers starting URLs, effort levels and the `spark-2` model.\n\n### Crawl\n\nCrawl an entire website and get content from all pages.\n\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/crawl' \\\n  -H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"url\": \"https://docs.firecrawl.dev\",\n    \"limit\": 100,\n    \"scrapeOptions\": {\n      \"formats\": [\"markdown\"]\n    }\n  }'\n```\n\nIt returns a job ID, and the [SDKs](#sdks) poll it for you until the crawl finishes.\n\n```json\n{\n  \"success\": true,\n  \"id\": \"123-456-789\",\n  \"url\": \"https://api.firecrawl.dev/v2/crawl/123-456-789\"\n}\n```\n\n### Map\n\nDiscover all URLs on a website instantly.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.map(\"https://firecrawl.dev\", search=\"pricing\")\n# Returns URLs ordered by relevance to \"pricing\"\n```\n\n### Batch Scrape\n\nScrape many URLs at once.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\njob = app.batch_scrape([\n    \"https://firecrawl.dev\",\n    \"https://docs.firecrawl.dev\",\n    \"https://firecrawl.dev/pricing\"\n], formats=[\"markdown\"])\n\nfor doc in job.data:\n    print(doc.metadata.source_url)\n```\n\n### Alexandria\n\n[Firecrawl Alexandria](https://alexandria.firecrawl.dev) is a library of data providers your agents can call. Available on Firecrawl Cloud. The best answer usually lives at the source, like a company's filings, a court's opinion, a research paper or a flight's live status. So your agent goes to the source instead of a page about it, and every answer shows where it came from. Data providers get paid when agents use their data. It all runs on the Firecrawl account, key and credits you already have. Already using the Firecrawl plugin or MCP? You already have Alexandria.\n\nYour agent discovers a data tool, checks its inputs and price, then runs it. Discovery is free, and running a tool uses the credits listed on it. Install it in your AI agent from [alexandria.firecrawl.dev](https://alexandria.firecrawl.dev), or see the [Alexandria documentation](https://docs.firecrawl.dev/features/alexandria) for CLI, MCP, SDK and API usage. Firecrawl Local can use it once you sign in with `firecrawl-local login`.\n\n### Connect your AI agent\n\nThe Firecrawl CLI gives your AI agent every Cloud tool with one command. It works with [Claude Code](https://claude.ai/code), [Antigravity](https://antigravity.google), [OpenCode](https://opencode.ai) and more, so restart your agent after installing.\n\n```bash\nnpx -y firecrawl-cli@latest init --all --browser\n```\n\nAny MCP client can connect with this config.\n\n```json\n{\n  \"mcpServers\": {\n    \"firecrawl-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firecrawl-mcp\"],\n      \"env\": {\n        \"FIRECRAWL_API_KEY\": \"fc-YOUR_API_KEY\"\n      }\n    }\n  }\n}\n```\n\nAn AI agent can sign up its user and get an API key by fetching the onboarding skill.\n\n```bash\ncurl -s https://firecrawl.dev/agent-onboarding/SKILL.md\n```\n\nSee the [Skill and CLI documentation](https://docs.firecrawl.dev/sdks/cli) for every command, and [firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) for MCP.\n\n### SDKs\n\nThe SDKs cover every Firecrawl feature and poll async jobs for you. They work with Firecrawl Cloud, and with Firecrawl Local once you set the API URL to `http://localhost:3002`.\n\n#### Python\n\n```bash\npip install firecrawl\n```\n\n```python\nfrom firecr"
+    },
+    "brief": {
+      "summary": "为 AI 智能体抓取网页并转为 Markdown。",
+      "problem": "网页数据杂乱，AI 智能体难以直接使用。",
+      "highlights": [
+        "可以抓取网页并转为 Markdown。",
+        "可以搜索网页并获取完整内容。",
+        "可以用 AI 指令操作网页，如点击和搜索。"
+      ],
+      "target_users": [
+        "AI 开发者",
+        "数据工程师",
+        "智能体开发者"
+      ],
+      "why_trending": "今日新增 966 星，本周首次收录。",
+      "caveat": "注意 AGPL-3.0 许可证的传染性。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "firecrawl/firecrawl",
+      "score": 68,
+      "category": "AI Agent / Skills",
+      "reason": "为Agent提供网页抓取，非ACG核心",
+      "generated_by_ai": true,
+      "velocity_score": 90,
+      "freshness_score": 20,
+      "ranking_score": 59.5
+    }
+  },
+  {
+    "repository": {
+      "rank": 12,
+      "full_name": "mjmirza/app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+      "language": "Shell",
+      "total_stars": 10967,
+      "forks": 890,
+      "stars_today": 402,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 404
+    },
+    "details": {
+      "topics": [
+        "accessibility",
+        "ai-agents",
+        "android",
+        "app-review-guidelines",
+        "app-store",
+        "app-store-connect",
+        "app-store-rejection",
+        "app-store-review",
+        "claude-code",
+        "coppa",
+        "data-safety",
+        "eu-ai-act",
+        "gdpr",
+        "google-play",
+        "google-play-policy",
+        "ios",
+        "mobile-compliance",
+        "play-console",
+        "pre-submission-checklist",
+        "privacy-manifest"
+      ],
+      "license_name": "",
+      "created_at": "2026-06-06T11:29:45Z",
+      "updated_at": "2026-12-04T01:13:34Z",
+      "pushed_at": "2026-12-03T17:44:11Z",
+      "open_issues": 28,
+      "homepage": "https://mjmirza.github.io/app-store-compliance/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<img src=\"assets/apple.png\" alt=\"Apple\" height=\"64\" />&nbsp;&nbsp;&nbsp;<img src=\"assets/android.png\" alt=\"Android\" height=\"64\" />\n\n# App Store Compliance Playbook\n\nCatch App Store and Google Play rejection causes before the reviewer does. A reference and a pre-submission guard for iOS and Android apps that is plain about what a scan can prove and what still needs a person. It does not guarantee approval.\n\nRead it as a website at [mjmirza.github.io/app-store-compliance](https://mjmirza.github.io/app-store-compliance/).\n\n[![Apple App Store](https://img.shields.io/badge/Apple_App_Store-000000?logo=apple&logoColor=white)](https://developer.apple.com/app-store/review/guidelines/)\n[![Google Play](https://img.shields.io/badge/Google_Play-414141?logo=googleplay&logoColor=white)](https://play.google/developer-content-policy/)\n[![Claude Code](https://img.shields.io/badge/Claude_Code-ready-000000?logo=anthropic&logoColor=white)](#how-you-actually-use-this)\n[![OpenRoots ORA 2.3](https://openroots.org/badge/ora.svg)](https://openroots.org/licenses/ora/2.3)\n[![CI](https://img.shields.io/github/actions/workflow/status/mjmirza/app-store-compliance/ci.yml?branch=main&label=CI)](https://github.com/mjmirza/app-store-compliance/actions)\n[![PRs welcome](https://img.shields.io/badge/PRs-welcome-2ea44f)](.github/CONTRIBUTING.md)\n\n[![Stars](https://img.shields.io/github/stars/mjmirza/app-store-compliance?style=social)](https://github.com/mjmirza/app-store-compliance/stargazers)\n[![Forks](https://img.shields.io/github/forks/mjmirza/app-store-compliance?style=social)](https://github.com/mjmirza/app-store-compliance/fork)\n[![Follow mjmirza](https://img.shields.io/github/followers/mjmirza?label=Follow&style=social)](https://github.com/mjmirza)\n\n**If this saves you even one rejection, leave a star, fork it, and follow along. That is the whole ask.**\n\n[Star this repo](https://github.com/mjmirza/app-store-compliance) &nbsp;|&nbsp; [Fork it](https://github.com/mjmirza/app-store-compliance/fork) &nbsp;|&nbsp; [Follow on GitHub](https://github.com/mjmirza) &nbsp;|&nbsp; [Follow on X](https://twitter.com/MirzaJhanzaib) &nbsp;|&nbsp; [next8n.com](https://next8n.com)\n\n</div>\n\n## Start here\n\nPick one row. The time shown is for that first step.\n\n| You are | Do this first | Time |\n|---|---|---|\n| About to submit, and you can open a terminal | Run the two commands below | 2 minutes |\n| Already rejected | Open [the appeal playbook](docs/MISTAKE-PATTERNS.md#the-appeal-playbook) | 10 minutes |\n| Not a developer | Open [the checklist](docs/PRE-SUBMISSION-CHECKLIST.md) and do its first two checks | 5 minutes |\n| Using an AI coding tool (Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, Grok, Qwen, Kimi and more), and want this on every submit | Go to [the install](#install-it-into-your-ai-coding-tool) | 1 minute |\n\nThe two commands. Needs git and bash. The first downloads this playbook. The second scans your app. Nothing is installed and nothing in your app is changed.\n\n```\ngit clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh \"/path/to/your/app\"\n```\n\nReplace only `/path/to/your/app`, with the folder that holds your Xcode project or your Android app. Keep the quotes, they keep a folder name with a space in it whole. To get the path without typing it, drag the folder from Finder or your file manager into the terminal window. A small project scans in about a second, a large one can take up to a minute, and the guard prints the time it took. Findings print first, critical ones on top, each with the file and line that triggered it when there is one. The last lines tell you where you stand.\n\n| Verdict line starts with | It means | Do next |\n|---|---|---|\n| `BLOCKED.` | A critical rejection risk was found | Fix each `[CRITICAL]` line using the `fix.` line under it, then run the same command again |\n| `CLEAR.` | No critical risk in your code. Not an approval, the reviewer still checks what a scan cannot see | Do the account and listing checks in [the checklist](docs/PRE-SUBMISSION-CHECKLIST.md), then record them in `.app-review-readiness.json` ([why](docs/WHAT-THE-SCAN-PROVES.md)) |\n| `Rule pack STALE.` (near the top) | The rules this scan used are more than 60 days old | Update the playbook with `git pull`, then run the scan again |\n| `NOT CHECKED.` | No iOS or Android project was found in that folder, or the guard could not write its scan files. Run by hand this exits 1. As a hook it lets the command through | Point it at the right folder, and check the temp folder is writable. A managed Expo app with no native folders still gets its `app.json` or `app.config` read for purpose strings, the privacy manifest and Android permissions. Run `npx expo prebuild` to cover the native code too |\n\n## What you get\n\nA rejection costs a week. You submit, you wait days in review, you get a one line rejection, you guess at the fix, you resubmit, you wait again. This playbook turns that loop into a check you run before you ever submit.\n\n- **You catch the rejection before Apple or Google does.** The guard runs against your project and names the risk while you can still fix it cheaply, not after a reviewer has already said no.\n- **You stop guessing at the cause.** Every rejection pattern maps to the exact guideline and the exact fix, so a one line rejection email becomes a known problem with a known answer.\n- **The two checks that cause most rejections are covered first.** A working demo account with a live backend, and a privacy declaration that matches what your app actually does at runtime, including every SDK. These are the top modern rejection causes and the playbook holds them above everything else.\n- **It works whether or not you write code.** A developer wires the guard into the build. A non developer reads the plain English checklist and walks the submission safely.\n- **Every claim is real.** Guideline numbers and statistics trace to a live Apple or Google source, never invented, so you are acting on the actual rules, not a guess.\n\nIf it saves you one rejection, it has paid for the ten minutes it takes to read.\n\n## Install it into your AI coding tool\n\nThis puts the check in front of every submit. Your agent runs the guard before any submit command, such as an upload to App Store Connect or Google Play, and stops the command when a critical rejection risk stands. For a one-time scan, skip this section and use Start here.\n\nOne command per tool, about a minute. Needs git and bash. Every tool other than Claude Code also needs python3.\n\n```\ngit clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/scripts/install.sh --tool all\n```\n\n`--tool all` installs into every supported tool it finds in your home folder. To pick one, pass its name instead.\n\n| Tool | Command | What it gets | One thing to do after |\n|---|---|---|---|\n| Claude Code | `install.sh` | Hook, skill, `/app-store-audit` | Restart Claude Code |\n| Codex CLI | `install.sh --tool codex` | Hook, skill | Run `/hooks` in Codex once and approve the new hook. Codex runs no new hook until you do |\n| Gemini CLI | `install.sh --tool gemini` | Hook, skill, `/app-store-audit` | Restart Gemini CLI. The hook works from 0.22, the skill needs 0.24 or later |\n| OpenCode | `install.sh --tool opencode` | Plugin, skill, `/app-store-audit` | Restart OpenCode |\n| Cursor | `install.sh --tool cursor` | Hook, skill | Restart Cursor |\n| GitHub Copilot CLI and Copilot in VS Code | `install.sh --tool copilot` | Hook, skill | Start a new Copilot CLI session and reload VS Code |\n| GitHub Copilot cloud agent and Copilot in JetBrains | `install.sh --tool copilot-repo --repo \"/path/to/your/app\"` | Hook in your app's `.github/hooks` | Commit `.github/hooks` to your default branch. The cloud agent reads hooks only from there |\n| Grok | `install.sh --tool grok` | Hook, skill | Start a new Grok session |\n| Qwen Code | `install.sh --tool qwen` | Hook, skill, in `$QWEN_HOME` when it is set | Restart Qwen Code |\n| Kimi Code | `install.sh --tool kimi` | Hook, skill | Restart Kimi Code |\n| Kiro | `install.sh --tool kiro` | Hook, skill | Start a new Kiro CLI session, or restart Kiro. The global hook in `~/.kiro/hooks/` needs Kiro CLI V3 |\n| Factory Droid | `install.sh --tool droid` | Hook, skill | Start a new Droid session |\n| Augment Auggie | `install.sh --tool auggie` | Hook, skill | Start a new Auggie session |\n| Windsurf | `install.sh --tool windsurf` | Hook, skill | Restart Windsurf |\n\nEvery run ends with `Install verified.` only after it has fed a submit command to the hook in that tool's own payload format and seen it blocked. For OpenCode that check runs the plugin under node, so without node the run says `Installed, but not fully verified.` instead. If you see a `FAIL` line instead, fix that line and run the same command with `doctor` added.\n\nWhat it writes, so you can check it.\n\n- The guard, into that tool's own folder, for example `~/.codex/hooks/` or `~/.gemini/hooks/`.\n- The skill. Claude Code reads it from `~/.claude/skills/` and Kiro from `~/.kiro/skills/`. Every other tool reads one shared copy in `~/.agents/skills/`.\n- One hook entry in that tool's config (`~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.gemini/settings.json`, `~/.cursor/hooks.json`, `~/.copilot/hooks/` or `$COPILOT_HOME/hooks/`), or for OpenCode one plugin file in `~/.config/opencode/plugins/`. Every other setting is kept, and a dated backup sits next to a file that already existed. A config that is not valid JSON or repeats a key is never rewritten. You get the exact block to paste instead.\n- For Gemini CLI it also turns on `tools.enableHooks`, which Gemini needs before version 0.26 to run any hook.\n- For Kimi Code it appends one marked `[[hooks]]` block to `~/.kimi-code/config.toml` (or `$KIMI_CODE_HOME/config.toml`) and never rewrites or prints the rest of that file, which can hold API keys. Uninstall removes exactly that block.\n- For Kiro it writes one standalone `v1` hook file at `~/.kiro/hooks/app-store-compliance.json`, keeping any other hook already in it, with a `PreToolUse` matcher that covers Kiro's `shell`, `execute_bash`, `execute_pwsh` and `execute_cmd` tools. A matcher you change to another form that still covers them, such as `shell` or `@builtin`, is kept, and so is a `timeout` of 0. Kiro reads a global hook from `~/.kiro/hooks/` only on CLI V3.\n- For Factory Droid it writes to `~/.factory/settings.json` when your hooks already live there, because Droid ignores them once `~/.factory/hooks.json` exists.\n\n#### Tools the installer does not wire, and what to do instead\n\nEach of these was checked against its own documentation. Where a tool can block a command but its format could not be confirmed, you get the manual step rather than a guess.\n\n| Tool | What to do |\n|---|---|\n| Cline | Hooks run on macOS and Linux only, from an executable file `~/.cline/hooks/PreToolUse` that answers `{\"cancel\":true}`. Wire it by hand from the guard's exit code, then turn hooks on in Cline's settings |\n| Amp | Blocking needs a TypeScript plugin in `~/.config/amp/plugins/`. Not installed automatically yet. Run the guard by hand before a submit |\n| Goose, Crush | Both can block, and their file layout could not be confirmed. Run the guard by hand before a submit |\n| Roo Code, Continue | No hook, only a deny list. Add the submit commands (`fastlane`, `xcrun altool`, `eas submit`, `gradle bundleRelease`) to Roo's `deniedCommands` or to the exclude list in Continue's `permissions.yaml` |\n| Aider, Copilot for Xcode | No way to run a check before a command. Run the guard by hand, or as a git pre-push hook, before every submit |\n\nIt never touches your GitHub account or your credentials. Undo it with the same command and `uninstall`, for example `install.sh --tool gemini uninstall`. The shared skill stays until the las"
+    },
+    "brief": {
+      "summary": "避免App Store和Google Play审核被拒的预提交检查工具",
+      "problem": "开发者提交应用常因合规问题被拒，需要提前发现风险",
+      "highlights": [
+        "可以扫描项目发现被拒风险",
+        "可以接入AI编码工具自动拦截提交",
+        "可以查阅128种被拒模式和修复方法"
+      ],
+      "target_users": [
+        "移动开发者",
+        "AI编码工具用户",
+        "独立开发者"
+      ],
+      "why_trending": "今日新增402星，本周首次收录，热度高",
+      "caveat": "扫描不能保证过审，仍需人工检查",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "mjmirza/app-store-compliance",
+      "score": 62,
+      "category": "AI Agent / Skills",
+      "reason": "App合规Agent Skill，用途较窄",
+      "generated_by_ai": true,
+      "velocity_score": 79,
+      "freshness_score": 40,
+      "ranking_score": 56.8
+    }
+  },
+  {
+    "repository": {
+      "rank": 11,
+      "full_name": "nexu-io/opengame",
+      "url": "https://github.com/nexu-io/opengame",
+      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
+      "language": "TypeScript",
+      "total_stars": 5214,
+      "forks": 791,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "热度再升",
+      "star_gain": 757
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-game-generator",
+        "claude-code",
+        "codex",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "game-development",
+        "game-engine",
+        "indie-game",
+        "local-first",
+        "mcp",
+        "mini-games",
+        "playable-ads",
+        "threejs",
+        "unity",
+        "unreal-engine",
+        "vibe-coding",
+        "wechat-minigame"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-11-25T10:35:45Z",
+      "updated_at": "2026-12-04T01:11:09Z",
+      "pushed_at": "2026-12-04T01:04:27Z",
+      "open_issues": 113,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\"><img src=\"docs/readme/opengame-logo.svg\" width=\"400\" alt=\"OpenGame\"></p>\n\n<p align=\"center\"><strong>The First Super Game Agent — Ship Your First $100K Game</strong></p>\n\n<p align=\"center\">\n  <img src=\"docs/readme/opengame-hero.webp\" width=\"100%\" alt=\"OpenGame — The First Super Game Agent. Remix, re-style, test, and publish playable 3D, anime, pixel, and 9:16 mini-games from 25 built-in playable templates across 22 local AI agents.\">\n</p>\n\n<p align=\"center\">\n  <a href=\"package.json\"><img src=\"docs/readme/badges/node.svg\" alt=\"Node.js 22.18+\"></a>\n  <a href=\"LICENSE\"><img src=\"docs/readme/badges/license.svg\" alt=\"Apache 2.0 license\"></a>\n  <a href=\"https://github.com/nexu-io/open-design\"><img src=\"docs/readme/badges/built-by-opendesign.svg\" alt=\"Built by OpenDesign\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://go.open-design.ai/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opengame&amp;utm_content=readme_en\"><img src=\"docs/readme/badges/opendesign-go.svg\" alt=\"OpenDesign Go model subscriptions\" /></a>\n  <a href=\"https://discord.com/invite/M7NnHS9gNa\"><img src=\"docs/readme/badges/discord.svg\" alt=\"Join the OpenGame Discord\" /></a>\n  <a href=\"https://x.com/OpenDesignHQ\"><img src=\"docs/readme/badges/x-opendesignhq.svg\" alt=\"OpenDesign on X (@OpenDesignHQ)\" /></a>\n  <a href=\"https://x.com/OpenDesignDevs\"><img src=\"docs/readme/badges/x-opendesigndevs.svg\" alt=\"OpenDesign Developers on X (@OpenDesignDevs)\" /></a>\n  <a href=\"https://www.youtube.com/channel/UChtshixMhvtgBWzoD9R_Qfg\"><img src=\"docs/readme/badges/youtube.svg\" alt=\"OpenDesign on YouTube\" /></a>\n</p>\n\n<p align=\"center\"><a href=\"#quick-start\">Quick Start</a> · <a href=\"#agent-wall\">Agents</a> · <a href=\"#showcase\">Playable Templates</a> · <a href=\"#features\">Why OpenGame</a> · <a href=\"#publish-monetize\">Publish &amp; Monetize</a> · <a href=\"#technical-guide\">Setup &amp; MCP</a> · <a href=\"#community\">Community</a></p>\n\n<div align=\"center\">\n\n**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)\n\n</div>\n\n# Introducing OpenGame\n\nOpenGame is **the first open-source Super Game Agent** — turning **DeepSeek (DSH)**, **Claude Code**, **Codex**, or any of your local coding agents into an AI Unreal Engine / Unity and full-stack game studio. Go from a single idea to **AAA-grade 3D worlds** or **monetization-ready viral mini-games** in one end-to-end pipeline.\n\n- 🚀 **Build AAA-Grade 3D Games with Your Agent.** Drive full-stack 3D gameplay, art, music, and voice straight from **DeepSeek (DSH)**, **Claude**, **Codex**, or **Gemini** — from one prompt to playable 3D action, racing, and open-world games.\n- 🎮 **One-Click Remix & Re-style Any Game.** Start from **25 built-in playable templates** (3D, voxel, anime, pixel & 9:16 hits) with full editable source — keep proven mechanics while swapping characters, worlds, and art styles in minutes.\n- 💰 **Ship Your First $100K Game: Create → Verify → Monetize.** Automated logic checks, balance simulation, headless playtesting, covers, and gameplay trailers — publish to **8 game platforms** (including **TapTap** Agent-guided via official CLI, **WeChat / Douyin / QQ Mini Games**, **Xiaohongshu**, **Telegram**, and **itch.io**) or export **9:16 Playable Ads** for **9 ad networks** (AppLovin, Google Ads, Unity, Meta, TikTok / Pangle, Mintegral, Moloco, Liftoff & MRAID).\n- 🔓 **Full-Stack Open Source (BYOA + BYOK).** Code, art, video, music, voice, SFX, and Three.js 3D are all open source — plug in your favorite [local agent](#agent-wall) and own API keys, or connect [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_en) (Black Friday lowest-ever discount, with free access to **DeepSeek V4.1 Flash**, **Seedream**, and more).\n\n<a id=\"quick-start\"></a> <a id=\"快速开始\"></a>\n\n## ⚡ Quick Start\n\n### 1. Give one prompt to your local Agent\n\nPaste this instruction into **DeepSeek TUI / Harness**, **Claude Code**, **Codex**, **WorkBuddy**, **Cursor**, **Gemini CLI**, or any of the [22 supported local agents](#agent-wall):\n\n```text\nFollow https://github.com/nexu-io/opengame/blob/main/docs/opengame-setup.md to connect OpenGame to this agent and open the Game Studio template gallery.\n```\n\n### 2. Install the Main OpenGame Skill with Skills CLI\n\nInstall the main `opengame` entry Skill (which guides local setup and routes into `openmotion-game` + 18 game craft, 3C, animation, playable-ad, and QA reference handbooks) with the [Skills CLI](https://github.com/vercel-labs/skills):\n\n```sh\nnpx skills add https://github.com/nexu-io/opengame/tree/skills --skill opengame\n```\n\n> Installing the Skill copies the OpenGame entry instructions into your agent (you can also install `--skill openmotion-game` directly). Complete the local Studio & MCP setup below so your agent can call the 12 `openmotion_game_*` tools and open Game Studio.\n\n### 3. Run OpenGame Studio locally from source\n\nRequires **Git**, **Git LFS**, **npm**, and **Node.js 22.18+** (CI pins Node.js 26.11.1). Browse the catalog immediately after startup. Playing or remixing a template downloads its assets on first use. Tidebreaker works offline.\n\n```sh\ngit -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --single-branch --branch main https://github.com/nexu-io/opengame.git\ncd opengame\ngit lfs install --local --skip-smudge\nnpm ci\nnpm run build:studio\nnpm start\n```\n\n<a id=\"agent-wall\"></a>\n\n**Works with 22 local agents (BYOA)** · [Choose your agent](#choose-agent)\n\n<p align=\"center\"><a href=\"#choose-agent\"><picture><source media=\"(max-width: 600px)\" srcset=\"docs/readme/agents/local-agents.mobile.png\"><img src=\"docs/readme/agents/local-agents.png\" width=\"100%\" alt=\"WorkBuddy, Codex CLI, Claude Code, OpenCode, Hermes, Antigravity, Gemini CLI, Grok Build, Kimi CLI, Cursor Agent, Qwen Code, Qoder CLI, GitHub Copilot, Pi, Kiro CLI, Kilo, Mistral Vibe, DeepSeek TUI, Reasonix, Aider, Devin, Trae CLI\"></picture></a></p>\n\n<a id=\"showcase\"></a>\n\n## 🕹️ Playable Game Templates & Showcase\n\nOpenGame ships with **25 ready-to-play games** right inside [`templates/games/`](templates/games/) — complete with playable HTML5 / Three.js source, artwork, controls, and localization. Play them locally in Game Studio, **Remix** any title with one click, or **Re-style** it into your own IP, theme, or brand.\n\n### 3D, Voxel & Action Games (16:9)\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/tidebreaker/cover.webp\" width=\"100%\" alt=\"Tidebreaker — 3D storm archipelago speedboat racing\"><br>\n<strong>Tidebreaker</strong> · <code>3D · Racing · Three.js</code><br>\nRace a speedboat through a storm-lashed archipelago, jump wave crests, dodge reefs, and beat the tide across eight checkpoints.<br>\n<a href=\"templates/games/tidebreaker/\">Inspect source &amp; DESIGN.md →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/starlight-bastion/cover.webp\" width=\"100%\" alt=\"Starlight Bastion — Voxel space crystal wave shooter\"><br>\n<strong>Starlight Bastion</strong> · <code>Voxel · Shooter · Upgrades</code><br>\nDefend a luminous crystal against five escalating waves of voxel invaders, choosing roguelite upgrades between waves.<br>\n<a href=\"templates/games/starlight-bastion/\">Inspect source &amp; DESIGN.md →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/skyline-courier/cover.webp\" width=\"100%\" alt=\"Skyline Courier — 3D cyberpunk rooftop parkour platformer\"><br>\n<strong>Skyline Courier</strong> · <code>3D · Platformer · Cyberpunk</code><br>\nRun, leap, and wall-kick across rain-soaked cyberpunk skyscrapers to deliver three final parcels in 90 seconds.<br>\n<a href=\"templates/games/skyline-courier/\">Inspect source &amp; DESIGN.md →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/neon-drift/cover.webp\" width=\"100%\" alt=\"Neon Drift — 3D synthwave night highway racer\"><br>\n<strong>Neon Drift</strong> · <code>3D · Racing · Cyberpunk</code><br>\nWeave through rain-slick neon highway traffic, chain near-misses to recharge boost, and chase a new distance record.<br>\n<a href=\"templates/games/neon-drift/\">Inspect source →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/comet-guard/cover.webp\" width=\"100%\" alt=\"Comet Guard — Orbital defense space shooter\"><br>\n<strong>Comet Guard</strong> · <code>Shooter · Space</code><br>\nPilot an orbital interceptor in a painted starfield, shatter molten comets, and defend the station through escalating waves.<br>\n<a href=\"templates/games/comet-guard/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/harbor-skirmish/cover.webp\" width=\"100%\" alt=\"Harbor Skirmish — 3D first-person island shooter\"><br>\n<strong>Harbor Skirmish</strong> · <code>3D FPS · Grapple &amp; Slide</code><br>\nA stylized 3D first-person shooter on a curved island with double-jump, slide, dash, and grappling-hook mobility.<br>\n<a href=\"templates/games/harbor-skirmish/\">Inspect source →</a>\n</td>\n</tr>\n</table>\n\n### Stylized, Narrative & Atmospheric Games (16:9)\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/glyph-garden/cover.webp\" width=\"100%\" alt=\"Glyph Garden — Anime fantasy match-3 puzzle\"><br>\n<strong>Glyph Garden</strong> · <code>Anime · Puzzle · Fantasy</code><br>\nTrade moonlit petals and trigger cascading combo blooms to reach 2,200 points in 24 moves.<br>\n<a href=\"templates/games/glyph-garden/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/lantern-hop/cover.webp\" width=\"100%\" alt=\"Lantern Hop — Pixel fantasy rooftop platformer\"><br>\n<strong>Lantern Hop</strong> · <code>Pixel · Platformer · Fantasy</code><br>\nGuide a scarf-wearing pixel fox across layered moonlit rooftops, double-jumping gaps and collecting glowing paper lanterns.<br>\n<a href=\"templates/games/lantern-hop/\">Inspect source →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/lighthouse-log/cover.webp\" width=\"100%\" alt=\"Lighthouse Log — Anime stormy-night narrative survival\"><br>\n<strong>Lighthouse Log</strong> · <code>Anime · Visual novel · Survival</code><br>\nKeep a coastal lighthouse burning through seven stormy nights, rationing fuel and making impossible radio choices.<br>\n<a href=\"templates/games/lighthouse-log/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/last-light/cover.webp\" width=\"100%\" alt=\"Last Light — Torch-beam horror escape\"><br>\n<strong>Last Light</strong> · <code>Horror · Atmospheric</code><br>\nSearch an abandoned school for three keys before your torch dies while keeping the pursuing shade pinned in your beam.<br>\n<a href=\"templates/games/last-light/\">Inspect source →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/night-train/cover.webp\" width=\"100%\" alt=\"Night Train Letters — Interactive branching story\"><br>\n<strong>Night Train Letters</strong> · <code>Visual novel · Branching Narrative</code><br>\nThree unsent letters on a rain-soaked night train to the sea — an intimate branching narrative built in pure HTML.<br>\n<a href=\"templates/games/night-train/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/stack-the-moon/cover.webp\" width=\"100%\" alt=\"Stack the Moon — One-tap moonlit tower stacker\"><br>\n<strong>Stack the Moon</strong> · <code>Casual · One-Tap Arcade</code><br>\nBuild a moonlit observatory above the clouds one timed stone at a time; chain perfect landings to widen your tower.<br>\n<a href=\"templates/games/stack-the-moon/\">Inspect source →</a>\n</td>\n</tr>\n</table>\n\n### Viral Portrait Mini-Games & Playable Ads (9:16)\n\nBuilt for mobile thumbs, instant first-frame engagement, short high-retention loops, and **mini-game / playable-ad monetization**:\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/gate-legion/cover.webp\" width=\"100%\" alt=\"Gate Legion — 9:16 arithmetic gate army runner\"><br>\n<"
+    },
+    "brief": {
+      "summary": "开源游戏智能体，可做 3D 游戏和小游戏",
+      "problem": "解决从创意到可发布游戏流程长、工具分散的问题",
+      "highlights": [
+        "可以用一句话生成可玩的 3D 游戏",
+        "可以一键重混 25 个内置游戏模板",
+        "可以发布小游戏或导出试玩广告"
+      ],
+      "target_users": [
+        "独立游戏开发者",
+        "AI 编程用户",
+        "小游戏创作者"
+      ],
+      "why_trending": "总 Star 超 5200，近期保持更新",
+      "caveat": "需 Node 22.18+ 与 Git LFS，模板素材首次使用需下载",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "nexu-io/opengame",
+      "score": 88,
+      "category": "游戏开发",
+      "reason": "AI游戏生成与发布Agent，服务游戏开发",
+      "generated_by_ai": true,
+      "velocity_score": 87,
+      "freshness_score": 100,
+      "ranking_score": 80.8
+    }
+  },
+  {
+    "repository": {
+      "rank": 18,
+      "full_name": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "language": "Python",
+      "total_stars": 122290,
+      "forks": 13677,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "热度再升",
+      "star_gain": 1724
+    },
+    "details": {
+      "topics": [
+        "ai",
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-04-09T21:40:26Z",
+      "updated_at": "2026-12-04T01:12:06Z",
+      "pushed_at": "2026-12-04T00:53:39Z",
+      "open_issues": 16,
+      "homepage": "https://voicestudio.sh",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n  <h1><sub><img src=\"docs/logo.png\" alt=\"\" width=\"36\" height=\"36\" /></sub> VoiceStudio</h1>\n  <p>\n    <a href=\"https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/28176\" alt=\"Trendshift badge showing where VoiceStudio ranks among trending repositories\" width=\"220\" height=\"48\" /></a>\n  </p>\n  <h2>AI voice studio. On your device.</h2>\n  <h3>Clone, design, dub, dictate, transcribe and narrate in 646 languages.</h3>\n  <p>Runs on your laptop, desktop, servers, phone, tablets and more</p>\n  <p>🎉 <strong>Black Friday:</strong> 50% off VoiceStudio Pro (1 year) and Lifetime with code <code>BLACKFRIDAY50</code>, until 1 Dec, 23:59 UTC. <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=black-friday-2026\">See Pro →</a></p>\n  <p>\n    <a href=\"https://voicestudio.sh/?utm_source=github&utm_medium=readme&utm_campaign=project\">Website</a> ·\n    <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\">Download</a> ·\n    <a href=\"#get-started\">Get started</a> ·\n    <a href=\"#documentation\">Docs</a> ·\n    <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project\">VoiceStudio Pro</a> ·\n    <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project\">VoiceStudio Cloud</a>\n  </p>\n  <!-- README_LANGUAGES_START -->\n  <a id=\"readme-languages\"></a>\n  <p><sub>\n    <strong lang=\"en\">🇬🇧 English</strong> · <a href=\"docs/readme/README_CN.md\" lang=\"zh-CN\">🇨🇳 简体中文</a> · <a href=\"docs/readme/README_JA.md\" lang=\"ja\">🇯🇵 日本語</a> · <a href=\"docs/readme/README_KO.md\" lang=\"ko\">🇰🇷 한국어</a> · <a href=\"docs/readme/README_RU.md\" lang=\"ru\">🇷🇺 Русский</a> · <a href=\"docs/readme/README_AR.md\" lang=\"ar\">🇸🇦 العربية</a> · <a href=\"docs/readme/README_DE.md\" lang=\"de\">🇩🇪 Deutsch</a> · <a href=\"docs/readme/README_ES.md\" lang=\"es\">🇪🇸 Español</a> · <a href=\"docs/readme/README_FR.md\" lang=\"fr\">🇫🇷 Français</a> · <a href=\"docs/readme/README_HI.md\" lang=\"hi\">🇮🇳 हिन्दी</a><br />\n    <a href=\"docs/readme/README_ID.md\" lang=\"id\">🇮🇩 Bahasa Indonesia</a> · <a href=\"docs/readme/README_IT.md\" lang=\"it\">🇮🇹 Italiano</a> · <a href=\"docs/readme/README_NL.md\" lang=\"nl\">🇳🇱 Nederlands</a> · <a href=\"docs/readme/README_PL.md\" lang=\"pl\">🇵🇱 Polski</a> · <a href=\"docs/readme/README_PT.md\" lang=\"pt\">🇵🇹 Português</a> · <a href=\"docs/readme/README_TH.md\" lang=\"th\">🇹🇭 ไทย</a> · <a href=\"docs/readme/README_TR.md\" lang=\"tr\">🇹🇷 Türkçe</a> · <a href=\"docs/readme/README_TW.md\" lang=\"zh-TW\">🇹🇼 繁體中文</a> · <a href=\"docs/readme/README_UK.md\" lang=\"uk\">🇺🇦 Українська</a> · <a href=\"docs/readme/README_VI.md\" lang=\"vi\">🇻🇳 Tiếng Việt</a>\n  </sub></p>\n  <!-- README_LANGUAGES_END -->\n\n\n  <p>\n    <a href=\"https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a\" alt=\"CI\" /></a>\n    <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\"><img src=\"https://img.shields.io/github/v/release/debpalash/VoiceStudio?style=flat-square&amp;labelColor=27272a&amp;color=52525b\" alt=\"Latest release\" /></a>\n    <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-AGPL--3.0-52525b?style=flat-square&amp;labelColor=27272a\" alt=\"AGPL-3.0\" /></a>\n    <a href=\"https://supermetry.com\"><img src=\"https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudio\" alt=\"views\" /></a>\n    <a href=\"https://discord.gg/bzQavDfVV9\"><img src=\"https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white\" alt=\"Join Discord\" /></a>\n  </p>\n  <p>\n    <sub>Strategic sponsors</sub>      <a href=\"https://github.com/debpalash/OpenGTM?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/opengtm-dark.svg\" /><img src=\"docs/sponsors/opengtm.svg\" alt=\"OpenGTM\" height=\"32\" align=\"middle\" /></picture></a>\n    <a href=\"https://github.com/debpalash/Opal?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/opal-dark.svg\" /><img src=\"docs/sponsors/opal.svg\" alt=\"Opal\" height=\"32\" align=\"middle\" /></picture></a>\n    <a href=\"https://github.com/velixio/supermetry?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/supermetry-dark.svg\" /><img src=\"docs/sponsors/supermetry.svg\" alt=\"Supermetry\" height=\"32\" align=\"middle\" /></picture></a>\n      ·   <sub>Special sponsor</sub> \n    <a href=\"https://spicrawl.com?utm_source=voicestudio&amp;utm_medium=github_readme&amp;utm_campaign=special_sponsor&amp;utm_content=logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/spicrawl-dark.svg\" /><img src=\"docs/sponsors/spicrawl.svg\" alt=\"Spicrawl\" height=\"32\" align=\"middle\" /></picture></a>\n  </p>\n  <br />\n</div>\n\n<p align=\"center\">\n  <a href=\"docs/media/electron/voicestudio.mp4\">\n    <picture>\n      <source media=\"(prefers-reduced-motion: reduce) and (max-width: 768px)\" srcset=\"docs/media/electron/voice-cloning.webp\" />\n      <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/media/electron/voice-cloning.png\" />\n      <img src=\"docs/media/electron/voicestudio.gif\" alt=\"A tour of the app: voice cloning, voice design, dubbing, and model management\" width=\"100%\" />\n    </picture>\n  </a><br />\n  <sub>Demo workspace · Default dark theme · <a href=\"docs/media/electron/voicestudio.mp4\">Watch the HD tour</a></sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\"><img src=\"https://img.shields.io/badge/Download-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff\" alt=\"Download\" height=\"24\" /></a>\n  <a href=\"#get-started\"><img src=\"https://img.shields.io/badge/Get%20started-27272a?style=for-the-badge\" alt=\"Get started\" height=\"24\" /></a>\n  <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge\"><img src=\"https://img.shields.io/badge/VoiceStudio%20Pro-27272a?style=for-the-badge\" alt=\"VoiceStudio Pro\" height=\"24\" /></a>\n  <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge\"><img src=\"https://img.shields.io/badge/VoiceStudio%20Cloud-27272a?style=for-the-badge\" alt=\"VoiceStudio Cloud\" height=\"24\" /></a>\n</p>\n\n## What you can do\n\n<table>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/voice-cloning.png\"><img src=\"docs/media/electron/voice-cloning.webp\" alt=\"Voice cloning workspace with the bundled demo voice\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/audio-quality.md\">Voice cloning</a></strong><br />\n      Turn a clean reference recording into speech in a familiar voice.\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/dubbing.png\"><img src=\"docs/media/electron/dubbing.webp\" alt=\"Video dubbing workspace\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/electron-dubbing.md\">Video dubbing</a></strong><br />\n      Translate and dub videos with speech timed to the original.\n    </td>\n  </tr>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/voice-design.png\"><img src=\"docs/media/electron/voice-design.webp\" alt=\"Describe a voice in the voice design workspace\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/electron-voice-design.md\">Voice design</a></strong><br />\n      Describe a voice in words and generate it.\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/models.png\"><img src=\"docs/media/electron/models.webp\" alt=\"Install and manage local speech models\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/downloading-models.md\">Local models</a></strong><br />\n      Choose your engines and download only the models you need.\n    </td>\n  </tr>\n</table>\n\n<details>\n<summary><strong>More screenshots</strong></summary>\n\n<table>\n  <tr>\n    <td width=\"50%\"><a href=\"docs/media/electron/overview.png\"><img src=\"docs/media/electron/overview.webp\" alt=\"Workspace overview\" width=\"100%\" /></a><br /><strong>Workspace overview</strong></td>\n    <td width=\"50%\"><a href=\"docs/media/electron/model-packs.png\"><img src=\"docs/media/electron/model-packs.webp\" alt=\"Model packs\" width=\"100%\" /></a><br /><strong>Model packs</strong></td>\n  </tr>\n</table>\n\n</details>\n\n- **Dictate & transcribe** — A floating dictation widget and local transcription\n- **Narrate & batch** — Stories, audiobooks and queued jobs\n- **Connect & automate** — Local API, MCP, reusable recipes and watch folders\n\nStart with **VoiceStudio** (default, powered by k2-fsa/OmniVoice), or pick from dozens of other engines in the Model Manager. See the [features & engine catalog](docs/feature-catalog.md).\n\n<p align=\"center\"><a href=\"https://discord.gg/bzQavDfVV9\"><img src=\"docs/assets/discord-community.svg\" alt=\"Come say hello! Join us on Discord\" height=\"64\" /></a></p>\n\n## Pro and Cloud\n\nEverything above is free, runs on your own hardware and needs no account. Pro and Cloud are optional.\n\n<table>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\"><img src=\"docs/assets/voicestudio-pro.svg\" alt=\"\" width=\"56\" height=\"56\" align=\"middle\" /></a>&nbsp;&nbsp;<strong><a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">VoiceStudio Pro</a></strong><br /><br />\n      For paid client work across more than one machine.\n      <ul>\n        <li>A Commercial License for VoiceStudio's code in your client work, emailed to you</li>\n        <li>One user on up to 3 devices at once</li>\n        <li>Send jobs to your other GPUs while your projects stay local</li>\n        <li>New features and fixes first</li>\n      </ul>\n      <sub>Closed-source build, account required, 7-day full refund. The AGPL-3.0 app stays free, including commercial use under its terms. Neither licence covers model weights: the default OmniVoice weights are non-commercial (CC-BY-NC), so check each model's licence in the Model Manager before client work.</sub><br /><br />\n      <strong><a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">See Pro plans →</a></strong>\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\"><img src=\"docs/assets/voicestudio-cloud.svg\" alt=\"\" width=\"56\" height=\"56\" align=\"middle\" /></a>&nbsp;&nbsp;<strong><a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">VoiceStudio Cloud</a></strong><br /><br />\n      A hosted voice and dubbing API, coming soon. No GPU needed.\n      <ul>\n        <li>Speech, voice design and voice cloning with consent</li>\n        <li>Dubbing, transcription and audiobooks</li>\n        <li>Usage and credits by day or project</li>\n        <li>Long jobs that run on their own</li>\n      </ul>\n      <sub>Not available yet: join early access for free usage credits. The desktop app stays free and local.</sub><br /><br />\n      <strong><a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">Join Cloud early access →</a></strong>\n    </td>\n  </tr>\n</table>\n"
+    },
+    "brief": {
+      "summary": "本地开源的语音工作室，可克隆、设计、配音和转录。",
+      "problem": "想用语音克隆和配音但不想依赖云端付费服务。",
+      "highlights": [
+        "可以克隆参考录音生成同音色语音",
+        "可以给视频翻译并自动配音对齐",
+        "可以转录音频或制作有声书"
+      ],
+      "target_users": [
+        "内容创作者",
+        "视频剪辑者",
+        "播客制作者"
+      ],
+      "why_trending": "总 Star 很高，近期仍在活跃更新，本地语音需求升温。",
+      "caveat": "AGPL-3.0 许可证，商用集成需留意开源义务。",
+      "category": "语音 / 配音",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "debpalash/VoiceStudio",
+      "score": 92,
+      "category": "语音 / 配音",
+      "reason": "本地语音克隆与视频配音工作室",
+      "generated_by_ai": true,
+      "velocity_score": 98,
+      "freshness_score": 40,
+      "ranking_score": 76.5
+    }
+  },
+  {
+    "repository": {
+      "rank": 1,
+      "full_name": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "description": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+      "language": "Python",
+      "total_stars": 14021,
+      "forks": 1099,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "热度再升",
+      "star_gain": 1620
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-09-03T14:33:38Z",
+      "updated_at": "2026-12-04T01:08:03Z",
+      "pushed_at": "2026-12-04T01:14:31Z",
+      "open_issues": 20,
+      "homepage": "https://www.npmjs.com/package/ffmpeg-skill",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"brand/logo/ffmpeg-skill-horizontal-on-dark.svg\">\n    <img src=\"brand/logo/ffmpeg-skill-horizontal.svg\" height=\"72\" alt=\"ffmpeg-skill\">\n  </picture>\n</p>\n\n<p align=\"center\"><b>Give your coding agent a video editor.</b><br>\nClaude Code, Cursor, Codex or any MCP client edits your footage with local FFmpeg, then checks its own output.<br>\nNo cloud · No API keys · Python standard library<br>\n<a href=\"SECURITY.md#what-you-install-and-what-it-touches\">What you install and what it touches</a></p>\n\n<p align=\"center\">\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/\"><b>Website</b></a> ·\n  <a href=\"#quick-start\"><b>Quick start</b></a> ·\n  <a href=\"docs/use-cases/README.md\"><b>Use cases</b></a> ·\n  <a href=\"docs/demos.md\">Demos</a> ·\n  <a href=\"#tools\">Tools</a> ·\n  <a href=\"#mcp\">MCP</a> ·\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\">npm</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/kajisho5/ffmpeg-skill/actions/workflows/ci.yml\"><img src=\"https://github.com/kajisho5/ffmpeg-skill/actions/workflows/ci.yml/badge.svg\" alt=\"tests\"></a>\n  <a href=\"https://scorecard.dev/viewer/?uri=github.com/kajisho5/ffmpeg-skill\"><img src=\"https://api.scorecard.dev/projects/github.com/kajisho5/ffmpeg-skill/badge\" alt=\"OpenSSF Scorecard\"></a>\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\"><img src=\"https://img.shields.io/npm/v/ffmpeg-skill\" alt=\"npm\"></a>\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\"><img src=\"https://img.shields.io/npm/dm/ffmpeg-skill\" alt=\"npm downloads per month\"></a>\n  <a href=\"#ffmpeg-compatibility\"><img src=\"https://img.shields.io/badge/ffmpeg-6.1%20%7C%207.1%20%7C%208%20%7C%209%20tested-orange\" alt=\"FFmpeg 6.1, 7.1, 8 and 9 tested in CI\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-green\" alt=\"MIT\"></a>\n  <a href=\"https://github.com/sponsors/kajisho5\"><img src=\"https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors\" alt=\"Sponsor\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/\"><img src=\"brand/og.png\" width=\"720\" alt=\"ffmpeg-skill v4: Edit. Measure. Ship. 41 local FFmpeg tools, 12 stable; your agent does the work. A card shows final.mp4 measured: 59.98 s, 1080x1920, 30 fps, -14.0 LUFS, verified.\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\"><img src=\"brand/button-install.svg\" height=\"56\" alt=\"Install: npx ffmpeg-skill setup\"></a>\n  &nbsp;\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/#showcase\"><img src=\"brand/button-demos.svg\" height=\"56\" alt=\"Watch the demos\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/211415\"><img src=\"https://trendshift.io/api/badge/repositories/211415\" alt=\"kajisho5/ffmpeg-skill on Trendshift: GitHub Trending, repository of the day\" width=\"250\" height=\"55\"></a>\n  &nbsp;\n  <a href=\"https://www.star-history.com/kajisho5/ffmpeg-skill\"><img src=\"https://api.star-history.com/badge?repo=kajisho5/ffmpeg-skill&type=rank\" alt=\"Star History: global rank among GitHub repositories\" height=\"55\"></a>\n</p>\n\n<p align=\"center\"><b>English</b> · <a href=\"README.ja.md\">日本語</a> · <a href=\"https://kajisho5.github.io/ffmpeg-skill/?lang=ja\">日本語（サイト）</a></p>\n\n<p align=\"center\"><b>Use cases, end to end:</b> <a href=\"docs/use-cases/vertical-short.md\">a vertical short with captions</a> · <a href=\"docs/use-cases/audiogram.md\">a podcast as an audiogram</a> · <a href=\"docs/use-cases/phone-clip.md\">cleaning a phone clip</a> · <a href=\"docs/use-cases/cut-down.md\">a cut-down of a long recording</a> · <a href=\"docs/use-cases/platforms.md\">one master, several platforms</a> · <a href=\"docs/use-cases/two-cameras.md\">a talk from two cameras</a></p>\n\n```bash\nnpx ffmpeg-skill\n```\n\n<table>\n  <tr>\n    <td width=\"50%\"><img src=\"docs/demos/captions_pop_karaoke.gif\" alt=\"animated captions with a karaoke highlight\"><br><sub><code>caption.py --animate pop --karaoke</code></sub></td>\n    <td width=\"50%\"><img src=\"docs/demos/reframe_crop.gif\" alt=\"16:9 reframed to 9:16\"><br><sub><code>fit.py --aspect 9:16 --fit crop</code></sub></td>\n  </tr>\n  <tr>\n    <td width=\"50%\"><img src=\"docs/demos/silence_removal.gif\" alt=\"silence removed, timeline shorter\"><br><sub><code>silence.py --threshold -35</code></sub></td>\n    <td width=\"50%\"><img src=\"docs/demos/loudness.gif\" alt=\"waveform before and after loudness normalisation\"><br><sub><code>loudness.py -I -14 --tp -1</code></sub></td>\n  </tr>\n</table>\n\n<p align=\"center\">\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/#showcase\"><img src=\"site/media/showcase_talk_en.jpg\" width=\"720\" alt=\"a conference talk laid out with its slides on the left and the speaker on the right\"></a><br>\n  <sub>Twelve clips edited by asking: colour, slow motion and reframing, a talk laid out with its slides and cut into a captioned short, a pause removed, a green-screen composite, a levelled horizon, and three phone clips (stabilised, a night shot lifted and denoised, 60 fps slowed down). <a href=\"https://kajisho5.github.io/ffmpeg-skill/#showcase\">Watch them</a> (English and Japanese) · <a href=\"docs/showcase.md\">the request and the exact commands</a>. Nine clips are AI-generated with Google Veo; three are shot on a phone.</sub>\n</p>\n\n### Review page\n\nAfter an edit, ask your agent for the review page (\"show me the review page\"), or run `npx ffmpeg-skill review project.json --result run.json` yourself (`python3 scripts/_review.py` from a checkout). It writes one local HTML file. It shows the sources, every step with its checks, the result in a phone frame with the platform's safe area, and a timeline. Press the number of a clip or a caption, write what should change, and copy the instruction it builds back to your agent. Nothing is uploaded; the page speaks English, Japanese, Korean and Chinese.\n\n<p align=\"center\">\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/#review\"><img src=\"site/media/review_en.png\" width=\"820\" alt=\"the review page: sources and work steps on the left, the source frames and the vertical result with a timeline in the middle, the selected caption and the instruction for the agent on the right\"></a><br>\n  <sub>The talk above as a vertical short, on the review page (AI-generated footage).</sub>\n</p>\n\nLeft half is the input, right half is what the command produced. **[Every before/after demo, with the exact command under each one →](docs/demos.md)** — all of it built by `python3 demos/build.py`, so you can rebuild every frame of it yourself. The pictures come from [demos/footage/](demos/footage/README.md): clips AI-generated with Google Veo (the people and places do not exist) and a few shot on a phone. The sound is synthetic, and a few demos (HDR10, a panorama) use a synthetic picture.\n\n`ffmpeg-skill` is an [Agent Skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) for Claude Code, Cursor, Codex and any agent that reads `SKILL.md`. It teaches the agent a fixed workflow (probe → edit losslessly where possible → check → verify) and ships **41 tools** that do the actual work with `ffmpeg` / `ffprobe`: cut, join, silence removal, fit to duration and aspect, captions and karaoke, overlays and motion graphics, HDR → SDR and LUTs, audio clean-up and typed dynamics, sync with drift correction, multicam, loudness, delivery checks, whole-edit project rendering, batch folders. Every tool is also callable as an MCP tool (`tools/list` advertises a core 12 by default to keep client context small, with `FFMPEG_SKILL_MCP_FULL=1` listing all 41; every tool is reachable by name through `tools/call` either way), and the whole set is described by a machine-readable contract.\n\nIf `ffmpeg` and `python3` are on your PATH, it works: offline, on footage you would rather not upload.\n\n- **Protect your source files.** A destination that matches a declared input is refused. Direct edits require `--overwrite` to replace an existing output. A `batch --watch` job can replace an unchanged file it delivered on an earlier pass. The `-y` in the dry-run command takes effect only after the tool checks the destination.\n- **Call typed tools.** The agent supplies named options such as `--aspect 9:16` and `--fit pad`. The tool builds the FFmpeg command and filter graph.\n- **Verify the edit.** The tools probe the source and the written file, so the agent can check the actual duration, frame size and audio before reporting success.\n\n> **SPEC** (Self-Producing Execution Contract): each tool's `input_schema` — the part of its\n> contract and MCP tool definition that has to track the CLI flag-for-flag — is never\n> hand-authored beside the code. It is derived, at run time, from the same `argparse` parser that\n> already defines the CLI, and CI fails the build if any of it drifts.\n> → [full explanation](#what-is-spec)\n\n---\n\n## Standalone, and in an ecosystem\n\n**Standalone**, this is a local FFmpeg engine: probe → edit → verify, `npx ffmpeg-skill` and nothing else. No API key, no account, no other repo required. Everything above and below this section describes that standalone tool, and none of it changes if you never read the rest of this one.\n\n**In [kajisho5](https://github.com/kajisho5)'s wider video-production ecosystem**, this repo is the *hands*: it cuts, measures and exports files, and reports back in structured JSON. It does not decide what to cut, whether a deliverable is approvable, what makes a highlight interesting, or what a caption should say (the user's cue text is burned as written, never rewritten to fit) — those are a *brain*'s job, sitting in front of this engine, not inside it.\n\n| You want to... | Use |\n|---|---|\n| Cut / join / measure / export a file right now | **this repo** (`ffmpeg-skill`), standalone |\n| Decide cut points, approve a deliverable, plan a whole edit | [`video-production-agent`](https://github.com/kajisho5/video-production-agent) / [`AI-video-production-OS`](https://github.com/kajisho5/AI-video-production-OS) |\n| Build a typed editing graph across a workspace, without writing raw `ffmpeg` | [`video-editing-skill`](https://github.com/kajisho5/video-editing-skill) / [`audio-production-skill`](https://github.com/kajisho5/audio-production-skill) |\n| Put Remotion motion graphics (animated captions, silence jump cuts, audio-peak motion) on a real recording | [`remotion-ffmpeg-skill`](https://github.com/kajisho5/remotion-ffmpeg-skill): its compositions take their length, fps, frame, silences, scene cuts, audio peaks and beats from this repo's `probe.py`, `silence.py` and `scenes.py`. It verifies its render with `check.py` and `look.py`, composites a graphics layer with `overlay.py` (`--place` for its `--sparse` mode), and delivers through `render.py --template` |\n\nOther repos in the ecosystem — [`media-analysis-skill`](https://github.com/kajisho5/media-analysis-skill), [`transcription-skill`](https://github.com/kajisho5/transcription-skill), [`subtitle-skill`](https://github.com/kajisho5/subtitle-skill), [`thumbnail-skill`](https://github.com/kajisho5/thumbnail-skill), [`color-grading-skill`](https://github.com/kajisho5/color-grading-skill), [`motion-graphics-skill`](https://github.com/kajisho5/motion-graphics-skill), [`qc-skill`](https://github.com/kajisho5/qc-skill) — read this repo's `contract --json`, its tools' `--json` output and `doctor`, the same way any agent framework would; this repo does not call into any of them. The dependency runs one way.\n\n---\n\n**Contents**\n[Standalone, and in an ecosystem](#standalone-and-in-an-ecosystem) · [Why](#why) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Design principles](#design-principles) · [Tools](#tools) · [Audio](#audio-is-a-first-class-input) · [Built for agents](#built-for-agents) · [FAQ](#faq) · [FFmpeg compatibility](#ffmpeg-compatibility) · [Tested on real footage](#tested-on-real-footage) · [Install](#install) · [Requirements](#requirements) · [Development](#development) · [Docs](#docs)\n\n---\n\n## Why\n\nAn agent that \"knows FFmpeg\" still "
+    },
+    "brief": {
+      "summary": "让编程 Agent 用本地 FFmpeg 剪辑视频的技能包",
+      "problem": "解决编程 Agent 无法本地、可验证地完成视频剪辑的问题",
+      "highlights": [
+        "可以按脚本剪切、拼接并去除静音片段",
+        "可以自动加字幕、卡拉 OK 高亮并重构图幅",
+        "可以统一响度、检查成片并批量导出平台版本"
+      ],
+      "target_users": [
+        "编程 Agent 用户",
+        "视频创作者",
+        "自动化开发者"
+      ],
+      "why_trending": "总 Star 超 1.4 万，近期活跃，Agent 本地剪辑需求升温",
+      "caveat": "需本机安装 FFmpeg 与 Python，不是云端开箱即用",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "kajisho5/ffmpeg-skill",
+      "score": 88,
+      "category": "视频剪辑",
+      "reason": "给编码Agent的FFmpeg剪辑技能",
+      "generated_by_ai": true,
+      "velocity_score": 97,
+      "freshness_score": 40,
+      "ranking_score": 74.2
+    }
+  },
+  {
+    "repository": {
+      "rank": 3,
+      "full_name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "total_stars": 95383,
+      "forks": 9005,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "连续上榜",
+      "star_gain": 650
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editor",
+        "animation",
+        "claude-code",
+        "ffmpeg",
+        "gsap",
+        "html",
+        "html-to-video",
+        "mcp",
+        "motion-graphics",
+        "puppeteer",
+        "remotion-alternative",
+        "rendering",
+        "typescript",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-03-10T01:51:06Z",
+      "updated_at": "2026-12-04T01:14:27Z",
+      "pushed_at": "2026-12-04T01:12:50Z",
+      "open_issues": 299,
+      "homepage": "https://hyperframes.studio",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo/dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/logo/light.svg\">\n    <img alt=\"HyperFrames\" src=\"docs/logo/light.svg\" width=\"300\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://skills.sh/heygen-com/hyperframes\"><img src=\"https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fheygen-com%2Fhyperframes\" alt=\"Skills downloads\"></a>\n  <a href=\"https://www.star-history.com/heygen-com/hyperframes\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank&theme=dark\"><img alt=\"GitHub top repository global rank\" src=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank\" height=\"36\"></picture></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/v/hyperframes.svg?style=flat\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/dm/hyperframes.svg?style=flat\" alt=\"npm downloads\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-blue.svg\" alt=\"License\"></a>\n  <a href=\"https://nodejs.org\"><img src=\"https://img.shields.io/badge/node-%3E%3D22.19-brightgreen\" alt=\"Node.js\"></a>\n  <a href=\"https://discord.gg/fzbdWyjphr\"><img src=\"https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\"><b>The open-source AI video editor: create, edit, remake.</b></p>\n\n<p align=\"center\">Write HTML. Render video. Built for agents.</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.studio/studio/download?utm_source=github&utm_medium=readme&src=github-readme\">Download the app</a> ·\n  <a href=\"https://hyperframes.heygen.com/quickstart?utm_source=github&utm_medium=readme\">Quickstart</a> ·\n  <a href=\"https://hyperframes.heygen.com/examples?utm_source=github&utm_medium=readme\">Showcase</a> ·\n  <a href=\"https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme\">Catalog</a> ·\n  <a href=\"https://hyperframes.heygen.com/introduction?utm_source=github&utm_medium=readme\">Docs</a> ·\n  <a href=\"https://discord.gg/fzbdWyjphr\">Discord</a> ·\n  <a href=\"https://x.com/HyperFrames_\">X</a> ·\n  <a href=\"https://www.youtube.com/@HyperFrames_Official\">YouTube</a>\n</p>\n\n<p align=\"center\"><a href=\"https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4\"><picture><source type=\"image/avif\" srcset=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp\" width=\"800\" alt=\"HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that\"></picture></a></p>\n\nHyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.\n\nUnderneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.\n\n## Three ways to use it\n\n|                                    | Best for                                                                                                                                                     | Start                                                                                                                                                                                                      |\n| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **HyperFrames Studio app**         | Anyone, no code. Describe a video or drop in your footage, then edit by typing or pointing. Use the built-in agent on Pro, or your own Claude Code or Codex. | [Download for Mac, Windows or Linux](https://hyperframes.studio/studio/download?src=github-readme) (free plan)                                                                                             |\n| **Your coding agent**              | Claude Code, Codex, Cursor, Gemini CLI and other agents.                                                                                                     | `npx skills add heygen-com/hyperframes`                                                                                                                                                                    |\n| **Claude, ChatGPT or Grok** (beta) | Making a video in a chat, nothing to install. ChatGPT: Business, Enterprise and Edu workspaces.                                                              | Connect [HyperFrames by HeyGen](https://hyperframes.heygen.com/guides/mcp?utm_source=github&utm_medium=readme), listed in [Claude's connector directory](https://claude.com/connectors/hyperframes-heygen) |\n\nThe [HyperFrames Studio app](https://hyperframes.studio/studio?utm_source=github&utm_medium=readme) has a free plan. [Pro](https://hyperframes.studio/pricing?utm_source=github&utm_medium=readme) ($25 a month) adds top video, image, voice and music models (HeyGen Video 1, Seedance 2.5, Lyria 3 Pro and more) and 25,000 credits a month.\n\n## Made with HyperFrames\n\n<table>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2113670541274144802\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/script-based-editing-v1.webp\" width=\"195\" alt=\"Editing a talking-head video by editing its script in HyperFrames Studio\"></a><br><b>Script-based editing</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/liu8in/status/2123562606535565629\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/edit-your-own-footage-v1.webp\" width=\"195\" alt=\"A creator's own phone footage edited into a finished social video with HyperFrames\"></a><br><b>Edit your own footage</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2112960682526490691\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/captions-v1.webp\" width=\"195\" alt=\"Animated captions added to a talking-head video with HyperFrames\"></a><br><b>Captions on your video</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2110784695634178256\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remake-any-video-v1.webp\" width=\"195\" alt=\"A video rebuilt as an editable HyperFrames project, then changed\"></a><br><b>Remake any video</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/website-to-launch-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/launch-from-website-v1.webp\" width=\"195\" alt=\"Product launch video built from a company's website with HyperFrames\"></a><br><b>Launch video from your website</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/WaterrrMiao/status/2114585876160455057\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/faceless-explainer-v1.webp\" width=\"195\" alt=\"Faceless YouTube explainer made with HyperFrames\"></a><br><b>Faceless explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/flat-cartoon-explainer-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/flat-cartoon-explainer-v1.webp\" width=\"195\" alt=\"Flat cartoon explainer video about the Sun made with HyperFrames\"></a><br><b>Flat cartoon explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/real-ui-newspaper-1969-v2.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/real-ui-newspaper-v1.webp\" width=\"195\" alt=\"Motion graphics built from a real 1969 newspaper front page with HyperFrames\"></a><br><b>Real-UI motion graphics</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/cartoon-frameys-launch-one-take-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-one-take-trailer-v1.webp\" width=\"195\" alt=\"3D one-take launch trailer made with HyperFrames\"></a><br><b>3D one-take trailer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/3d-type-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-type-v1.webp\" width=\"195\" alt=\"Kinetic 3D typography made with HyperFrames\"></a><br><b>3D type</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/remotion-to-hyperframes-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remotion-ported-voxels-v1.webp\" width=\"195\" alt=\"A Remotion project with 3D voxels, ported to HyperFrames\"></a><br><b>Remotion project, ported</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/generative-replica-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/generative-motion-v1.webp\" width=\"195\" alt=\"Generative motion design made with HyperFrames\"></a><br><b>Generative motion</b></td></tr>\n</table>\n\nClick any clip to watch it with sound.\n\n## What you can make\n\n| Video                                                                                                                     | How                                                                                                                                                   |\n| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Branded UGC videos for TikTok and Instagram from your own phone clips: captions, music, text hooks, fast client revisions | The Studio app: drop in your footage, then edit by typing or pointing                                                                                 |\n| Video podcast episodes: line up a multi-camera recording, cut to whoever is talking, clean up the sound, add captions     | The Studio app's podcast edit                                                                                                                         |\n| Product demos, tutorials, launch videos and feature announcements, from your website or a screen recording                | Paste your URL into the Studio app, or ask your agent                                                                                                 |\n| Explainer and faceless YouTube episodes from your topic, script or voiceover                                              | Ask for one; [`/style-sampling`](skills/style-sampling) for five proven series styles                                                                 |\n| Remake a video you love, then make it yours                                                                               | [`/reverse-any-video`](skills/reverse-any-video)                                                                                    "
+    },
+    "brief": {
+      "summary": "开源AI视频编辑器，用HTML写视频并渲染MP4",
+      "problem": "让普通人和AI代理都能用代码编辑或重制视频",
+      "highlights": [
+        "可以用HTML写动画并渲染成MP4",
+        "可以让AI代理生成或修改视频项目",
+        "可以导入自己的素材剪辑并加字幕"
+      ],
+      "target_users": [
+        "视频创作者",
+        "前端开发者",
+        "AI代理用户"
+      ],
+      "why_trending": "总星近9.5万，连续上榜，近期有更新",
+      "caveat": "Pro为付费订阅，免费版额度未说明",
+      "category": "AI 视频",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "heygen-com/hyperframes",
+      "score": 92,
+      "category": "AI 视频",
+      "reason": "开源AI视频编辑器，HTML渲染MP4",
+      "generated_by_ai": true,
+      "velocity_score": 85,
+      "freshness_score": 40,
+      "ranking_score": 73.2
+    }
+  },
+  {
+    "repository": {
+      "rank": 10,
+      "full_name": "nexu-io/openmotion",
+      "url": "https://github.com/nexu-io/openmotion",
+      "description": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic video studio with 300+ Motion.md guides and support for 22 agents, including Claude Code, Codex, DSH, and WorkBuddy.",
+      "language": "TypeScript",
+      "total_stars": 18582,
+      "forks": 1852,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "热度再升",
+      "star_gain": 880
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "animation",
+        "claude-code",
+        "codex",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "ffmpeg",
+        "generative-ai",
+        "html",
+        "javascript",
+        "local-first",
+        "mcp",
+        "motion-graphics",
+        "openmotion",
+        "typescript",
+        "video-editing",
+        "video-generation"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-05-11T09:40:38Z",
+      "updated_at": "2026-12-04T01:07:27Z",
+      "pushed_at": "2026-12-04T01:04:43Z",
+      "open_issues": 153,
+      "homepage": "https://open-design.ai/motion/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\"><img src=\"docs/readme/openmotion-logo.svg\" width=\"420\" alt=\"OpenMotion\"></p>\n\n<p align=\"center\"><strong>The open-source Claude Motion &amp; CapCut alternative</strong></p>\n\n<p align=\"center\">\n  <picture>\n    <source type=\"image/webp\" srcset=\"docs/readme/capcut-claude-motion-cover.webp\">\n    <source media=\"(max-width: 600px)\" srcset=\"https://releases.open-design.ai/open-motion/media/sha256/730e1d6235820d39ba8adde42810d1165377992136a3b20290ad5d504abb527b.jpg\">\n    <img src=\"https://releases.open-design.ai/open-motion/media/sha256/730e1d6235820d39ba8adde42810d1165377992136a3b20290ad5d504abb527b.jpg\" width=\"100%\" alt=\"OpenMotion — the open-source Claude Motion and CapCut alternative. Dan Martell’s original and an OpenMotion remake with Riya appear beside each other above the editable Studio timeline.\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/nexu-io/openmotion\"><img src=\"docs/readme/badges/stars.svg\" alt=\"GitHub Stars · 9.5k (2026-11-09)\"></a>\n  <a href=\"package.json\"><img src=\"docs/readme/badges/node.svg\" alt=\"Node.js 22.18+\"></a>\n  <a href=\"LICENSE\"><img src=\"docs/readme/badges/license.svg\" alt=\"Apache 2.0 license\"></a>\n  <a href=\"https://github.com/nexu-io/open-design\"><img src=\"docs/readme/badges/built-by-opendesign.svg\" alt=\"Built by OpenDesign\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://open-design.ai/motion/\"><img src=\"docs/readme/badges/website.svg\" alt=\"OpenMotion website\" /></a>\n  <a href=\"https://go.open-design.ai/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=openmotion&amp;utm_content=readme_en\"><img src=\"docs/readme/badges/opendesign-go.svg\" alt=\"OpenDesign Go model subscriptions\" /></a>\n  <a href=\"https://discord.com/invite/M7NnHS9gNa\"><img src=\"docs/readme/badges/discord.svg\" alt=\"Join the OpenMotion Discord\" /></a>\n  <a href=\"https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=b6cs46dc-acb2-48ed-941d-c45642ead841\"><img src=\"docs/readme/badges/feishu.svg\" alt=\"Join the OpenMotion Feishu group\" /></a>\n  <a href=\"https://x.com/OpenDesignHQ\"><img src=\"docs/readme/badges/x-opendesignhq.svg\" alt=\"OpenDesign on X (@OpenDesignHQ)\" /></a>\n  <a href=\"https://x.com/OpenDesignDevs\"><img src=\"docs/readme/badges/x-opendesigndevs.svg\" alt=\"OpenDesign Developers on X (@OpenDesignDevs)\" /></a>\n  <a href=\"https://www.youtube.com/channel/UChtshixMhvtgBWzoD9R_Qfg\"><img src=\"docs/readme/badges/youtube.svg\" alt=\"OpenDesign on YouTube\" /></a>\n</p>\n\n<p align=\"center\"><a href=\"#desktop-app\">Desktop app</a> · <a href=\"#quick-start\">Install</a> · <a href=\"#agent-wall\">Agents</a> · <a href=\"#showcase\">Use cases &amp; remakes</a> · <a href=\"#features\">Why OpenMotion</a> · <a href=\"#technical-guide\">Setup & architecture</a> · <a href=\"#community\">Community</a></p>\n\n<div align=\"center\">\n\n**English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md)\n\n</div>\n\n# OpenMotion\n\nOpenMotion is a **full-stack agentic video** studio and an **open-source alternative to Claude Motion and CapCut**. Upload a reference video or paste a social video link to **recreate it with your own brand kit and copy**.\n\n- 🎬 **Full-stack video recreation.** Code video with HTML. Your agent breaks down the reference, rebuilds its shots and transitions, and generates missing assets. Edit the timing in Studio and render an MP4 from the same project.\n- 🔑 **BYOA — Bring Your Own Agent. BYOK — Bring Your Own Keys.** OpenMotion is free and open source. Recreate videos in [your local agent](#agent-wall) with your own API keys. Supported agents include Claude Code, Codex, and WorkBuddy.\n- 🧩 OpenMotion introduces **Motion.md**, a Markdown format for shot order, timing and transitions. Use it to share how a brand film works, shot by shot.\n- 🎛️ **Images, video, music and voice.** Create artwork with GPT Image 2.6, add a shot with Seedance 2.5, score it with Suno and narrate it with Eleven v4. [Explore the models and providers](#model-wall).\n\n<a id=\"desktop-app\"></a>\n\n### Download the Desktop App (macOS & Windows)\n\nUse OpenMotion Studio in a native cloud-first desktop client (`OpenDesign`) with signed and notarized macOS installers, Windows installers, built-in local Agent MCP auto-connection, and automatic updates.\n\n| Platform | Installer | Notes |\n| --- | --- | --- |\n| **macOS (Apple Silicon · Intel)** | `OpenDesign-<version>-mac-arm64.dmg` / `OpenDesign-<version>-mac-x64.dmg` | Signed & notarized |\n| **Windows (x64)** | `OpenDesign-Setup-<version>-win-x64.exe` / `OpenDesign-Portable-<version>-win-x64.exe` | Installer (auto-updates) & Portable |\n\n**[Download from GitHub Releases (`desktop-v*`) →](https://github.com/nexu-io/openmotion/releases)**\n\nStable desktop releases are published under independent `desktop-v<version>` tags alongside `SHA256SUMS.txt` (decoupled from npm `v*` releases). Want to run or package the desktop shell from source? See [desktop/](desktop/).\n\n<a id=\"快速开始\"></a> <a id=\"quick-start\"></a>\n\n### Install from ChatGPT Marketplace\n\n**One-click installation. No manual configuration required.** Once installed, create motion videos from scratch, recreate reference videos, or start from a template—all in your conversation.\n\n**[Install OpenMotion in ChatGPT →](https://chatgpt.com/plugins/plugins_6a742d13e88481919b42002864b1bb26)**\n\n<a id=\"start-in-codex\"></a>\n\n### Install in your agent\n\nInstall the main Skill with the [Skills CLI](https://github.com/vercel-labs/skills):\n\n```sh\nnpx skills add nexu-io/openmotion --skill openmotion\n```\n\nThen ask your agent: **Use OpenMotion to connect Cloud MCP, then help me make a video.** The Skill connects directly to the hosted Streamable HTTP `/mcp` endpoint via OAuth 2.1 without installing a local runtime, and reuses an existing working connection. Installing the Skill alone copies instructions; it does not yet connect MCP.\n\nCopy this instruction into your agent to connect OpenMotion Cloud MCP:\n\n```text\nRead https://github.com/nexu-io/openmotion/blob/main/docs/install.md and follow the instructions to connect OpenMotion in the current agent.\n```\n\nAfter OAuth authorization, the agent opens the cloud template library and shows the localized welcome followed by three curated project-preview cards via a native MCP App, self-contained HTML document, DSH card, or text fallback. Each onboarding samples three distinct entries from the curated pool of four without waiting for native MCP tool reload or fetching remote reference films for inline previews. Preview a card, choose **Recreate template**, then send your brief to start creating. [Cloud MCP connection guide](docs/install.md) · [Onboarding reply rules](docs/install.md#installation-success-reply)\n\n### Legacy local source & npm installation (optional)\n\nCloud MCP setup above is the default Agent connection path. For self-hosted deployments see [deploy/README.md](deploy/README.md). Legacy local source/stdio setup and published npm application recipes remain archived for explicit local use:\n\n```text\nRead https://releases.open-design.ai/motion and follow the instructions to install and connect the published npm application in the current agent.\n```\n\n[Archived legacy local source & npm guide](docs/templates/legacy-npm-install.md) · [npm installation and diagnostics](docs/npm-installation.md). Published npm versions can lag behind this checkout.\n\n### Run the repository locally\n\nUse Git, npm and Node.js 26.11.1:\n\n```sh\ngit -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --single-branch --branch main https://github.com/nexu-io/openmotion.git\ncd openmotion\nnpm ci\nnpm run build:studio\nnpm start\n```\n\nOpen the actual `studioUrl` or `previewUrl` printed at startup, then choose **Template library**. Studio and MCP read the templates in this checkout. To connect your agent to this same copy, follow [source setup and MCP configuration](#agent-setup). [Clone size and optional media](docs/repository-storage.md)\n\n\n### Start from an existing project\n\nImport a **HyperFrames project ZIP** into OpenMotion to continue editing its composition and local assets. Compress the project folder, open **All projects → Import projects**, then select the imported copy to edit in Studio or with your Agent. Import creates an independent copy and requires a supported native project structure.\n\n[Step-by-step import guide, required files and compatibility](docs/project-archives.md#import-from-hyperframes)\n\n<a id=\"agent-wall\"></a>\n\n**22 local agents** · [Choose your agent](#choose-agent)\n\n<p align=\"center\"><a href=\"#choose-agent\"><picture><source media=\"(max-width: 600px)\" srcset=\"docs/readme/agents/local-agents.mobile.png\"><img src=\"docs/readme/agents/local-agents.png\" width=\"100%\" alt=\"WorkBuddy, Codex CLI, Claude Code, OpenCode, Hermes, Antigravity, Gemini CLI, Grok Build, Kimi CLI, Cursor Agent, Qwen Code, Qoder CLI, GitHub Copilot, Pi, Kiro CLI, Kilo, Mistral Vibe, DeepSeek TUI, Reasonix, Aider, Devin, Trae CLI\"></picture></a></p>\n\n<a id=\"showcase\"></a> <a id=\"brand-before-after\"></a> <a id=\"what-can-you-make\"></a>\n<a id=\"use-cases-and-remake-examples\"></a>\n\n## 🎞️ Use cases and remake examples\n\nExplore product demos, brand films, talking-head videos and more. The previews below show reference videos.\n\n**[Browse the full template library →](https://open-design.ai/templates/)** — Find more templates, full videos, Motion.md and recreation instructions.\n\n### AI recuts & revisions\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<picture><source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/live-templates/many-possible-futures.jpg\"><img src=\"https://releases.open-design.ai/open-motion/media/sha256/f4a30a4a3b2dbc5c43df68837bebb284d204a1408394e248d7df339154914917.gif\" width=\"480\" alt=\"Build a story from multiple scenes\"></picture><br>\n<strong>OpenAI · Build a story from multiple scenes</strong><br>\nConnect different scenes around one narrative idea, then expand into a broader montage.<br>\n<a href=\"https://open-design.ai/templates/many-possible-futures-motion-design/\">View template</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<picture><source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/live-templates/making-of-window-collage.jpg\"><img src=\"https://releases.open-design.ai/open-motion/media/sha256/dae76ee380e75eb257be035bda3697981c5cce42b53a0f61da34c46687b52e1d.gif\" width=\"480\" alt=\"Recut a making-of collage\"></picture><br>\n<strong>Anthropic · Recut a making-of collage</strong><br>\nLayer clips and screenshots in sequence, keeping the main title readable above them.<br>\n<a href=\"https://open-design.ai/templates/making-of-window-collage-motion-design/\">View template</a>\n</td>\n</tr>\n</table>\n\n### Product launches & demos\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<picture><source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/readme/live-templates/notion-custom-agents.jpg\"><img src=\"https://releases.open-design.ai/open-motion/media/sha256/b62ffb99195f35396b6ec0b5f8f0abb8552ffd2493a5e982e5e10fd640c44a0f.gif\" width=\"480\" alt=\"Show a problem, then the solution\"></picture><br>\n<strong>Notion · Show a problem, then the solution</strong><br>\nMove from crowded tasks to coordinated agents; adapt the sequence to your own product.<br>\n<a href=\"https://open-design.ai/templates/notion-custom-agents-motion-design/\">View template</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<picture><source media=\"(prefers-reduced-motion: reduce)\" srcset=\"https://releases.open-design.ai/open-motion/media/sha256/66bc3f14f916a58800562af5b2c8412b2f554f36a435da950faa39ef4b82da96.jpg\"><img src=\"https://releases.open-design.ai/open-motion/media/sha256/ecbb5b36bf9997451a02fbf6db8ef9083b93326eb81b5bd1c29b7ca988d008cd.gif\" width=\"480\" alt=\"Turn demand into a product reveal\"></picture><br>\n<strong>OpenAI · Turn demand into a product reveal</strong><br>\nBuild momentum with overlapping requests, then reveal the app in one clear beat.<br>\n<a href=\"https://open-design.ai/templates/demand-becomes-a-desktop-release-motion-design/\">View template</a>\n"
+    },
+    "brief": {
+      "summary": "开源AI动态图形工作室，可复刻参考视频并导出MP4",
+      "problem": "把参考视频转成可编辑动态图形，降低品牌视频制作门槛",
+      "highlights": [
+        "可以上传参考视频，用品牌素材重做",
+        "可以在时间轴调节奏并导出MP4",
+        "可以用Motion.md描述镜头与转场"
+      ],
+      "target_users": [
+        "短视频创作者",
+        "品牌市场团队",
+        "AI Agent开发者"
+      ],
+      "why_trending": "总Star超1.8万，近期仍在更新，热度再升",
+      "caveat": "需自备Agent和API Key，云MCP要OAuth授权",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "nexu-io/openmotion",
+      "score": 90,
+      "category": "视频剪辑",
+      "reason": "参考视频转可编辑动态图形短视频",
+      "generated_by_ai": true,
+      "velocity_score": 89,
+      "freshness_score": 40,
+      "ranking_score": 73.2
+    }
+  },
+  {
+    "repository": {
+      "rank": 15,
+      "full_name": "wh000wh000/awesome-jev-live",
+      "url": "https://github.com/wh000wh000/awesome-jev-live",
+      "description": "Awesome Jev — evidence-graded index of TypeSafe System One: SDKs, MCP tools, agents, apps and open models. 20 languages, rebuilt every 2 hours.",
+      "language": "Python",
+      "total_stars": 380,
+      "forks": 18,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ai-agents",
+        "artificial-intelligence",
+        "awesome",
+        "awesome-jev",
+        "awesome-list",
+        "calibration",
+        "curated-list",
+        "decision-making",
+        "developer-tools",
+        "jev",
+        "llm-tools",
+        "mcp",
+        "system-one",
+        "typesafe"
+      ],
+      "license_name": "",
+      "created_at": "2026-09-18T13:37:03Z",
+      "updated_at": "2026-11-29T20:34:01Z",
+      "pushed_at": "2026-12-04T00:55:33Z",
+      "open_issues": 8,
+      "homepage": "https://wh000wh000.github.io/awesome-jev-live/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <img src=\"assets/readme/hero.png\" width=\"100%\" alt=\"Awesome Jev Live\">\n</p>\n\n<h1 align=\"center\">Awesome Jev Live</h1>\n\n<p align=\"center\"><b>The evidence-graded Jev index that rebuilds itself every two hours.</b></p>\n\n<p align=\"center\">\n  <a href=\"https://awesome.re\"><img src=\"https://awesome.re/badge-flat2.svg\" alt=\"Awesome\"></a>\n  <img src=\"https://img.shields.io/badge/entries-771-0d9488\" alt=\"entries\">\n  <img src=\"https://img.shields.io/badge/languages-20-1f6feb\" alt=\"languages\">\n  <img src=\"https://img.shields.io/badge/refresh-every%202h-16a34a\" alt=\"refresh\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-lightgrey\" alt=\"MIT\"></a>\n  <a href=\"https://wh000wh000.github.io/awesome-jev-live/\"><img src=\"https://img.shields.io/badge/site-searchable-1f6feb\" alt=\"site\"></a>\n</p>\n\n<p align=\"center\"><sub><b>English</b> · <a href=\"docs/README.zh-CN.md\">简体中文</a> · <a href=\"docs/README.zh-TW.md\">繁體中文</a> · <a href=\"docs/README.ja.md\">日本語</a> · <a href=\"docs/README.ko.md\">한국어</a> · <a href=\"docs/README.es.md\">Español</a> · <a href=\"docs/README.fr.md\">Français</a> · <a href=\"docs/README.de.md\">Deutsch</a> · <a href=\"docs/README.pt-BR.md\">Português (Brasil)</a> · <a href=\"docs/README.ru.md\">Русский</a> · <a href=\"docs/README.it.md\">Italiano</a> · <a href=\"docs/README.ar.md\">العربية</a> · <a href=\"docs/README.hi.md\">हिन्दी</a> · <a href=\"docs/README.tr.md\">Türkçe</a> · <a href=\"docs/README.vi.md\">Tiếng Việt</a> · <a href=\"docs/README.th.md\">ไทย</a> · <a href=\"docs/README.id.md\">Bahasa Indonesia</a> · <a href=\"docs/README.pl.md\">Polski</a> · <a href=\"docs/README.nl.md\">Nederlands</a> · <a href=\"docs/README.uk.md\">Українська</a></sub></p>\n\n> [!NOTE]\n> **Live index** · Last sync: `2026-12-04T08:54:29+08:00` (UTC+8)\n> · Entries: **771** · Added in the latest update: **1** · Implementation languages: **25**\n\n<sub>Every entry below was collected, filtered and re-checked by the pipeline in this repository. Numbers and timestamps come from the sources, not from a hand-written snapshot.</sub>\n\n<a id=\"featured\"></a>\n\n## 🔥 Picks of the moment — the top of each category\n\n<sub>One entry per category, ranked by evidence grade and stars, recomputed on every update. A ranking, not an endorsement; every pick links through to its full card below. Projects that published a screenshot or a recording are preferred, so the strip stays visual.</sub>\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<b>🏛️ <a href=\"https://github.com/typesafe-ai/skills\">typesafe-ai/skills</a></b>\n<sub>⭐2937 · ✅ official</sub>\n<sub>Agent skills for building with TypeSafe&#x27;s System One API</sub>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/john-rocky--coreai-kit/415a9014b32db230.jpg\" width=\"100%\" alt=\"typesafe-ai/skills\">\n<b>🧰 <a href=\"https://github.com/john-rocky/coreai-kit\">john-rocky/coreai-kit</a></b>\n<sub>⭐125 · Swift · 👁️ observed</sub>\n<sub>Swift SDK for running chat, vision and speech models on iPhone and Mac with Apple&#x27;s Core AI. Model download and caching, FoundationModels integration, and runnable…</sub>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/gargpratyush--jev-router/361cf042aa7f2e59.png\" width=\"100%\" alt=\"john-rocky/coreai-kit\">\n<b>🤖 <a href=\"https://github.com/gargpratyush/jev-router\">gargpratyush/jev-router</a></b>\n<sub>⭐677 · JavaScript · 🔎 inferred</sub>\n<sub>Route to the cheapest model in claude code for your task using jev-router</sub>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/dharmeshgurnani--codeotter/6a730e27621220b8.jpg\" width=\"100%\" alt=\"gargpratyush/jev-router\">\n<b>🛡️ <a href=\"https://github.com/dharmeshgurnani/codeotter\">dharmeshgurnani/codeotter</a></b>\n<sub>⭐13 · TypeScript · 👁️ observed</sub>\n<sub>Autonomous, self-hosted AI code reviews, calibrated scoring gauges, and merge gates from any open model.</sub>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/mapika--decider/724ca1d19512bd35.gif\" width=\"100%\" alt=\"dharmeshgurnani/codeotter\">\n<b>🧪 <a href=\"https://github.com/Mapika/decider\">Mapika/decider</a></b>\n<sub>⭐1038 · Python · 👁️ observed</sub>\n<sub>A family of System One-style models fine-tuned from Qwen3.5, designed for one-pass typed decisions with calibrated probabilities.</sub>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/r-ms--mini-jev/fe789cc568b74976.png\" width=\"100%\" alt=\"Mapika/decider\">\n<b>🔬 <a href=\"https://github.com/r-ms/mini-jev\">r-ms/mini-jev</a></b>\n<sub>⭐65 · Python · 🔎 inferred</sub>\n<sub>mini-Jev: what a Jev-style typed-decision interface looks like on a frozen Qwen3-4B — read the option letter&#x27;s logits instead of generating JSON. Preregistered…</sub>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/superagents-lab--jev-search/142baf14936c1714.png\" width=\"100%\" alt=\"r-ms/mini-jev\">\n<b>🎮 <a href=\"https://github.com/superagents-lab/jev-search\">superagents-lab/jev-search</a></b>\n<sub>⭐564 · TypeScript · 👁️ observed</sub>\n<sub>Search the web with TypeSafe&#x27;s Jev: source selection, query understanding and relevance ranking. Built with Search1API.</sub>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"https://raw.githubusercontent.com/wh000wh000/awesome-jev-live/main/media/ozers--jevsome-projects/993ac49ba0c513f7.png\" width=\"100%\" alt=\"superagents-lab/jev-search\">\n<b>📰 <a href=\"https://github.com/ozers/jevsome-projects\">ozers/jevsome-projects</a></b>\n<sub>⭐1 · JavaScript · 👁️ observed</sub>\n<sub>Open-source projects that provably call Jev, TypeSafe AI&#x27;s System One model. Every entry links to the line of code that proves it. Refreshed daily.</sub>\n</td>\n</tr>\n</table>\n\n## Contents\n\n- [What is Jev](#what-is-jev)\n- [How entries are graded](#how-entries-are-graded)\n- [Official SDKs and developer tools](#official-sdks-and-developer-tools) — **6**\n- [Community clients, SDKs and adapters](#community-clients-sdks-and-adapters) — **148**\n- [Agent tooling: MCP, hooks, gates and coding agents](#agent-tooling-mcp-hooks-gates-and-coding-agents) — **257**\n- [Routing, guardrails and approvals](#routing-guardrails-and-approvals) — **51**\n- [Evaluation, calibration and benchmarks](#evaluation-calibration-and-benchmarks) — **77**\n- [Open reproductions, weights and architecture research](#open-reproductions-weights-and-architecture-research) — **75**\n- [Applications, games, robotics and interactive demos](#applications-games-robotics-and-interactive-demos) — **53**\n- [Writing, discussions and sibling lists](#writing-discussions-and-sibling-lists) — **25**\n- [Other projects](#other-projects) — **79**\n- [Projects by implementation language](#projects-by-implementation-language)\n\n## What is Jev\n\nJev is TypeSafe AI's first **System One model**. It does not write prose. It takes a state plus questions whose answer space you define in advance, and returns typed values with probability distributions your code can branch on.\n\n|                  |                                                                                                                                                                                                          |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Shape**        | `state + typed questions` → `constrained answers + probabilities` → `your code`                                                                                                                          |\n| **Primitives**   | `Choice` (pick one of ≤255 options), `Score` (a rubric 2–10), `Noul` (a probabilistic yes/no)                                                                                                            |\n| **Endpoint**     | `POST https://api.typesafe.ai/v1/systemone`, model `jev-1.13.0` / alias `jev-latest`                                                                                                                     |\n| **Good fits**    | routing, triage, scoring, moderation, verification and low-latency gates inside a bounded workflow                                                                                                       |\n| **Known limits** | counting is unreliable, multi-level indirection is weak, and official material names nine classes of jaggedness. Schema-valid output is not the same as a correct decision — calibrate on your own data. |\n\n## How entries are graded\n\nMost lists in this space assert inclusion. This one says how much it actually verified, then lets you filter accordingly.\n\n| Grade        | What it means                                                                                                                                             |\n| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `official`   | Published by TypeSafe AI itself.                                                                                                                          |\n| `observed`   | A public artifact that can be opened and read — real source, real configuration, or an explicit TypeSafe/Jev declaration in the repository name or topic. |\n| `inferred`   | Matched on an ambiguous signal plus corroborating vocabulary, but not yet read line by line.                                                              |\n| `unverified` | Looks related, nothing independently confirmed. Listed for discovery only.                                                                                |\n\n<a id=\"official-sdk\"></a>\n\n## Official SDKs and developer tools\n\nEverything published by TypeSafe itself. Start here.\n\n<details>\n<summary>🏛️ <b><a href=\"https://github.com/typesafe-ai/skills\">typesafe-ai/skills</a></b> · ⭐2937 · ✅ official · 41d</summary>\n\n##### 📝 Summary\n\nAgent skills for building with TypeSafe's System One API\n\n> 💡 The vendor's own agent skills. Because it is updated continuously, it is the closest thing to a specification of how TypeSafe intends Jev to be driven from an agent.\n\n##### 📌 Basic facts\n\n| Field    | Value                               |\n| -------- | ----------------------------------- |\n| Category | `Official SDKs and developer tools` |\n| Evidence | `official`                          |\n\n##### 📊 Data\n\n| Metric       | Value      |\n| ------------ | ---------- |\n| Stars        | **2937**   |\n| Last push    | 2026-10-23 |\n| First listed | 2026-09-18 |\n\n</details>\n\n<details>\n<summary>🏛️ <b><a href=\"https://github.com/typesafe-ai/system-one-adapter-python\">typesafe-ai/system-one-adapter-python</a></b> · ⭐409 · Python · ✅ official · 18d</summary>\n\n##### 📝 Summary\n\nDrop-in TypeSafeClient replacement backed by LLM APIs\n\n> 💡 Drop-in replacement that backs the same interface with an ordinary LLM provider. This is the honest way to A/B a typed decision against a prompt, on your own data, before committing to either.\n\n<sub>🔧 Found used in code: `README.md`</sub>\n\n##### 📌 Basic facts\n\n| Field    | Value                               |\n| -------- | ----------------------------------- |\n| Category | `Official SDKs and developer tools` |\n| Evidence | `official`                          |\n| Language | Python                              |\n\n##### 📊 Data\n\n| Metric       | Value      |\n| ------------ | ---------- |\n| Stars        | **409**    |\n| Last push    | 2026-11-15 |\n| First listed | 2026-10-23 |\n\n</details>\n\n<details>\n<summary>🏛️ <b><a href=\"https://github.com/typesafe-ai/typesafe-sdk-python\">typesafe-ai/typesafe-sdk-python</a></b> · ⭐3"
+    },
+    "brief": {
+      "summary": "收录 771 个 Jev 生态项目的证据分级索引，每 2 小时重建。",
+      "problem": "Jev/System One 生态项目分散，开发者难以判断哪些项目可信、可用。",
+      "highlights": [
+        "可以按 SDK、MCP、Agent 等分类查找项目",
+        "可以查看条目的证据等级并跳转原始仓库",
+        "可以用搜索站点和 20 种语言版本浏览"
+      ],
+      "target_users": [
+        "Jev 生态开发者",
+        "AI Agent 工具选型者",
+        "开源项目调研者"
+      ],
+      "why_trending": "本周首次收录，索引每 2 小时自动重建；但今日新增 Star 为 0。",
+      "caveat": "它是索引清单，不是可直接运行的软件，收录不代表可靠。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v4-harness-jev"
+    },
+    "interest": {
+      "repository": "wh000wh000/awesome-jev-live",
+      "score": 85,
+      "category": "Harness / Jev",
+      "reason": "Jev/System One工具索引",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 53.0
+    }
+  }
+]
