@@ -323,7 +323,7 @@ def fallback_interest(
     )
 
 
-class DeepSeekInterestClassifier:
+class OpenAIInterestClassifier:
     def __init__(
         self,
         api_key: str | None = None,
@@ -331,11 +331,11 @@ class DeepSeekInterestClassifier:
         base_url: str | None = None,
     ) -> None:
         self.api_key = (
-            api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY", "")
+            api_key if api_key is not None else os.getenv("OPENAI_API_KEY", "")
         )
-        self.model = model or os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+        self.model = model or os.getenv("OPENAI_MODEL") or "gpt-6.1-terra"
         self.base_url = (
-            base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+            base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
         ).rstrip("/")
 
     @property

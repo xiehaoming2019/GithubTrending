@@ -1,20 +1,23 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 from github_trending_daily.summarize import (
-    DeepSeekSummarizer,
+    OpenAISummarizer,
     _parse_json_response,
     _response_text,
 )
 
 
 class SummarizeTests(unittest.TestCase):
-    def test_uses_deepseek_v41_flash_defaults(self) -> None:
-        summarizer = DeepSeekSummarizer(api_key="test-key")
+    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"}, clear=True)
+    def test_uses_openai_defaults(self) -> None:
+        summarizer = OpenAISummarizer()
 
-        self.assertEqual("deepseek-flash", summarizer.model)
-        self.assertEqual("https://api.deepseek.com", summarizer.base_url)
+        self.assertTrue(summarizer.enabled)
+        self.assertEqual("gpt-6.1-terra", summarizer.model)
+        self.assertEqual("https://api.openai.com/v1", summarizer.base_url)
 
     def test_extracts_responses_api_text(self) -> None:
         response = {

@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from github_trending_daily.interest import (
-    DeepSeekInterestClassifier,
+    OpenAIInterestClassifier,
     fallback_interest,
     select_daily_mix,
     select_repositories,
@@ -175,7 +175,8 @@ class FallbackInterestTests(unittest.TestCase):
         self.assertEqual(3, len(selected))
 
 
-class DeepSeekInterestClassifierTests(unittest.TestCase):
+class OpenAIInterestClassifierTests(unittest.TestCase):
+    @patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"}, clear=True)
     @patch("github_trending_daily.interest.post_json")
     def test_parses_batch_response(self, post_json_mock) -> None:
         post_json_mock.return_value = {
@@ -193,7 +194,7 @@ class DeepSeekInterestClassifierTests(unittest.TestCase):
                 ensure_ascii=False,
             )
         }
-        classifier = DeepSeekInterestClassifier(api_key="test-key")
+        classifier = OpenAIInterestClassifier()
         candidates = [
             (
                 _repo("studio/game", "A Godot game engine"),
@@ -208,8 +209,12 @@ class DeepSeekInterestClassifierTests(unittest.TestCase):
         self.assertEqual("游戏开发", matches[0].category)
         self.assertTrue(matches[0].generated_by_ai)
         request_url, payload = post_json_mock.call_args.args
-        self.assertEqual("https://api.deepseek.com/responses", request_url)
-        self.assertEqual("deepseek-flash", payload["model"])
+        self.assertEqual("https://api.openai.com/v1/responses", request_url)
+        self.assertEqual("gpt-6.1-terra", payload["model"])
+        self.assertEqual(
+            {"Authorization": "Bearer test-key"},
+            post_json_mock.call_args.kwargs["headers"],
+        )
         self.assertEqual(
             {"format": {"type": "json_object"}},
             payload["text"],

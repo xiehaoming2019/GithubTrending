@@ -30,7 +30,7 @@ AI 视频、3D / VTuber、语音 / 配音、音乐 / 音效、互动叙事、XR 
 ACG 本地化、ACG 资源 / Mod、创作者自动化中选择最接近的一项。
 """
 
-SUMMARY_PROMPT_VERSION = "use-cases-v4-harness-jev"
+SUMMARY_PROMPT_VERSION = "use-cases-v5-openai"
 
 
 def fallback_brief(
@@ -85,7 +85,7 @@ def _guess_category(repo: TrendingRepository, details: RepositoryDetails) -> str
     return "开发工具"
 
 
-class DeepSeekSummarizer:
+class OpenAISummarizer:
     prompt_version = SUMMARY_PROMPT_VERSION
 
     def __init__(
@@ -95,11 +95,11 @@ class DeepSeekSummarizer:
         base_url: str | None = None,
     ) -> None:
         self.api_key = (
-            api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY", "")
+            api_key if api_key is not None else os.getenv("OPENAI_API_KEY", "")
         )
-        self.model = model or os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+        self.model = model or os.getenv("OPENAI_MODEL") or "gpt-6.1-terra"
         self.base_url = (
-            base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+            base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
         ).rstrip("/")
 
     @property
