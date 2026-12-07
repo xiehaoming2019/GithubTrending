@@ -188,6 +188,8 @@ class OpenAIInterestClassifierTests(unittest.TestCase):
                             "score": 91,
                             "category": "游戏开发",
                             "reason": "面向游戏开发",
+                            "direct_use": "用引擎制作 Godot 游戏",
+                            "evidence": "A Godot game engine",
                         }
                     ]
                 },
@@ -208,6 +210,16 @@ class OpenAIInterestClassifierTests(unittest.TestCase):
         self.assertEqual(91, matches[0].score)
         self.assertEqual("游戏开发", matches[0].category)
         self.assertTrue(matches[0].generated_by_ai)
+        self.assertEqual("A Godot game engine", matches[0].evidence)
+        self.assertEqual(
+            [candidates[0][0]],
+            select_repositories([candidates[0][0]], matches, limit=1, threshold=60),
+        )
+        matches[0].evidence = ""
+        self.assertEqual(
+            [],
+            select_repositories([candidates[0][0]], matches, limit=1, threshold=60),
+        )
         request_url, payload = post_json_mock.call_args.args
         self.assertEqual("https://api.openai.com/v1/responses", request_url)
         self.assertEqual("gpt-6.1-terra", payload["model"])

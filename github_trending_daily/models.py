@@ -55,3 +55,5 @@ class InterestMatch:
     velocity_score: int = 0
     freshness_score: int = 0
     ranking_score: float = 0.0
+    direct_use: str = ""
+    evidence: str = ""

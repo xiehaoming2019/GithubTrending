@@ -274,7 +274,7 @@ def run_pipeline(
         encoding="utf-8",
     )
 
-    markdown = render_markdown(report_date, items)
+    markdown = render_markdown(report_date, items, matches=selected_matches)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(markdown, encoding="utf-8")
 
@@ -291,7 +291,7 @@ def run_pipeline(
                 report_date=report_date,
                 repository_count=len(items),
                 markdown=markdown,
-                html=render_email_html(report_date, items),
+                html=render_email_html(report_date, items, matches=selected_matches),
             )
             send_message(email_settings, message)
             print(

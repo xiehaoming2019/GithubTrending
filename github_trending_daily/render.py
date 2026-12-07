@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import date
 from html import escape
 
-from .models import ProjectBrief, RepositoryDetails, TrendingRepository
+from .models import InterestMatch, ProjectBrief, RepositoryDetails, TrendingRepository
 
 
 FEATURED_COUNT = 3
@@ -33,28 +33,28 @@ def _popularity_label(repo: TrendingRepository) -> str:
 
 def _split_items(
     items: list[tuple[TrendingRepository, RepositoryDetails, ProjectBrief]],
+    matches: dict[str, InterestMatch] | None = None,
 ) -> tuple[
     list[tuple[TrendingRepository, RepositoryDetails, ProjectBrief]],
     list[tuple[TrendingRepository, RepositoryDetails, ProjectBrief]],
 ]:
-    trending = sorted(
-        (item for item in items if item[0].source != "radar"),
-        key=lambda item: item[0].stars_today,
+    matches = matches or {}
+
+    def priority(item: tuple[TrendingRepository, RepositoryDetails, ProjectBrief]):
+        repo = item[0]
+        match = matches.get(repo.full_name)
+        return (
+            match.score if match else 0,
+            match.ranking_score if match else 0.0,
+            repo.star_gain,
+            repo.stars_today,
+        )
+
+    ranked = sorted(
+        (item for item in items if item[0].history_label == "本周首次收录"),
+        key=priority,
         reverse=True,
     )
-    radar = sorted(
-        (item for item in items if item[0].source == "radar"),
-        key=lambda item: item[0].total_stars,
-        reverse=True,
-    )
-    ranked: list[
-        tuple[TrendingRepository, RepositoryDetails, ProjectBrief]
-    ] = []
-    for index in range(max(len(trending), len(radar))):
-        if index < len(trending):
-            ranked.append(trending[index])
-        if index < len(radar):
-            ranked.append(radar[index])
 
     featured: list[
         tuple[TrendingRepository, RepositoryDetails, ProjectBrief]
@@ -76,7 +76,6 @@ def _split_items(
             featured.append(item)
             featured_names.add(item[0].full_name)
 
-    featured_names = {repo.full_name for repo, _, _ in featured}
     remaining = [
         item
         for item in items
@@ -85,9 +84,20 @@ def _split_items(
     return featured, remaining
 
 
+def _hottest_project(
+    items: list[tuple[TrendingRepository, RepositoryDetails, ProjectBrief]],
+) -> TrendingRepository:
+    return max(
+        (repo for repo, _, _ in items),
+        key=lambda repo: (repo.stars_today, repo.star_gain, repo.total_stars),
+    )
+
+
 def render_markdown(
     report_date: date,
     items: list[tuple[TrendingRepository, RepositoryDetails, ProjectBrief]],
+    *,
+    matches: dict[str, InterestMatch] | None = None,
 ) -> str:
     if not items:
         return "\n".join(
@@ -112,8 +122,8 @@ def render_markdown(
 
     categories = Counter(brief.category for _, _, brief in items)
     dominant_category, dominant_count = categories.most_common(1)[0]
-    featured, remaining = _split_items(items)
-    hottest = featured[0][0]
+    featured, remaining = _split_items(items, matches)
+    hottest = _hottest_project(items)
     trending_count = sum(repo.source != "radar" for repo, _, _ in items)
     radar_count = len(items) - trending_count
 
@@ -129,9 +139,9 @@ def render_markdown(
         f"- **最热：** [{hottest.full_name}]({hottest.url})，"
         f"{_popularity_label(hottest)}",
         "",
-        f"## 今天只看这 {len(featured)} 个",
-        "",
     ]
+    if featured:
+        lines.extend([f"## 今天只看这 {len(featured)} 个", ""])
 
     for index, (repo, _, brief) in enumerate(featured, start=1):
         highlight = _compact_fragment(brief.highlights[0], 55)
@@ -185,6 +195,8 @@ def render_markdown(
 def render_email_html(
     report_date: date,
     items: list[tuple[TrendingRepository, RepositoryDetails, ProjectBrief]],
+    *,
+    matches: dict[str, InterestMatch] | None = None,
 ) -> str:
     if not items:
         return f"""<!doctype html>
@@ -219,8 +231,12 @@ def render_email_html(
 
     categories = Counter(brief.category for _, _, brief in items)
     dominant_category, dominant_count = categories.most_common(1)[0]
-    featured, remaining = _split_items(items)
-    hottest = featured[0][0]
+    featured, remaining = _split_items(items, matches)
+    hottest = _hottest_project(items)
+    featured_heading = (
+        f'<h2 style="font-size:18px;margin:22px 2px 10px;">今天只看这 {len(featured)} 个</h2>'
+        if featured else ""
+    )
     trending_count = sum(repo.source != "radar" for repo, _, _ in items)
     radar_count = len(items) - trending_count
 
@@ -335,7 +351,7 @@ def render_email_html(
           · {escape(_popularity_label(hottest))}
         </p>
       </section>
-      <h2 style="font-size:18px;margin:22px 2px 10px;">今天只看这 {len(featured)} 个</h2>
+      {featured_heading}
       {"".join(cards)}
       {quick_sections}
       <footer style="color:#6b7280;font-size:12px;line-height:1.6;text-align:center;

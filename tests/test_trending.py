@@ -5,6 +5,7 @@ from datetime import date
 from pathlib import Path
 
 from github_trending_daily.models import (
+    InterestMatch,
     ProjectBrief,
     RepositoryDetails,
     TrendingRepository,
@@ -147,6 +148,33 @@ class TrendingParserTests(unittest.TestCase):
         self.assertIn("ACG 新发现 1", html)
         self.assertIn("★ 1,234", html)
         self.assertNotIn("今日 +0", html)
+
+    def test_featured_uses_relevance_and_keeps_repeats_in_briefs(self) -> None:
+        details = RepositoryDetails()
+        items = []
+        matches = {}
+        for rank, (name, score, label, stars) in enumerate(
+            [
+                ("studio/repeat", 100, "连续上榜", 200_000),
+                ("studio/popular", 65, "本周首次收录", 80_000),
+                ("studio/relevant", 92, "本周首次收录", 50),
+            ],
+            start=1,
+        ):
+            repo = TrendingRepository(
+                rank, name, f"https://github.com/{name}",
+                total_stars=stars, source="radar", history_label=label,
+            )
+            brief = fallback_brief(repo, details)
+            items.append((repo, details, brief))
+            matches[name] = InterestMatch(name, score, brief.category, "")
+
+        report_date = date(2026, 12, 7)
+        report = render_markdown(report_date, items, matches=matches)
+        self.assertIn("### 1. [studio/relevant]", report)
+        self.assertIn("## 今天只看这 2 个", report)
+        self.assertIn("## 更多 ACG 新发现\n\n- **[studio/repeat]", report)
+        self.assertNotIn("今天只看这", render_email_html(report_date, items[:1], matches=matches))
 
 
 if __name__ == "__main__":
