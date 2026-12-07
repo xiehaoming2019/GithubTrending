@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import date
 from html import escape
@@ -8,6 +9,15 @@ from .models import InterestMatch, ProjectBrief, RepositoryDetails, TrendingRepo
 
 
 FEATURED_COUNT = 3
+REPO_LINK_STYLE = (
+    "color:#173b67;text-decoration:underline;word-wrap:break-word;overflow-wrap:anywhere;"
+)
+ACCESS_RESTRICTION = re.compile(
+    r"禁止|不得|仅供(?:个人|学习|展示|非商业)|非商用|非商业(?:使用|用途)|"
+    r"(?:许可|授权).{0,8}(?:限制|待确认)|"
+    r"(?<![无不未])(?:需要?|必须)\s*(?:购买|订阅|付费|开通|Pro\b|Plus\b|Premium\b)",
+    re.IGNORECASE,
+)
 
 
 def _compact(text: str, limit: int) -> str:
@@ -19,6 +29,49 @@ def _compact(text: str, limit: int) -> str:
 
 def _compact_fragment(text: str, limit: int) -> str:
     return _compact(text.rstrip("。；;，, "), limit)
+
+
+def _featured_copy(brief: ProjectBrief) -> tuple[str, str]:
+    summary = _compact(brief.summary, 65)
+    primary = next((item for item in brief.highlights if item.strip()), "")
+    if not primary or primary.startswith("可以用来试用或扩展："):
+        return summary, ""
+
+    def normalized(text: str) -> str:
+        text = re.sub(r"^(?:可以用来|可以|可用于|可用来)", "", text.strip())
+        return re.sub(r"[\W_]+", "", text).casefold()
+
+    headline = _compact_fragment(primary, 80)
+    use_key = normalized(primary)
+    summary_key = normalized(brief.summary)
+    if summary_key and summary_key in use_key:
+        summary = ""
+    return headline, summary
+
+
+def _category_badge(category: str) -> str:
+    return (
+        '<span style="display:inline-block;background:#e8f1fc;color:#194573;'
+        'border-radius:5px;padding:2px 7px;font-size:12px;line-height:1.5;'
+        f'font-weight:600;">{escape(category)}</span>'
+    )
+
+
+def _email_caveat(caveat: str) -> str:
+    if not caveat.strip():
+        return ""
+
+    emphasized = ACCESS_RESTRICTION.search(caveat)
+    style = (
+        "background:#fff4dc;color:#703b12;border-radius:6px;padding:8px 10px;"
+        if emphasized
+        else "border-top:1px solid #e5eaf0;color:#4b5563;padding-top:10px;"
+    )
+    label = "试用限制" if emphasized else "提醒"
+    return (
+        f'<p style="{style}font-size:14px;line-height:1.55;margin:12px 0 0;">'
+        f'<strong>{label}：</strong>{escape(_compact(caveat, 75))}</p>'
+    )
 
 
 def _source_label(repo: TrendingRepository) -> str:
@@ -234,40 +287,44 @@ def render_email_html(
     featured, remaining = _split_items(items, matches)
     hottest = _hottest_project(items)
     featured_heading = (
-        f'<h2 style="font-size:18px;margin:22px 2px 10px;">今天只看这 {len(featured)} 个</h2>'
+        f'<h2 style="font-size:18px;margin:24px 0 12px;">今天只看这 {len(featured)} 个</h2>'
         if featured else ""
     )
     trending_count = sum(repo.source != "radar" for repo, _, _ in items)
     radar_count = len(items) - trending_count
 
     cards: list[str] = []
-    for index, (repo, _, brief) in enumerate(featured, start=1):
-        highlight = _compact_fragment(brief.highlights[0], 55)
+    for repo, _, brief in featured:
+        headline, summary = _featured_copy(brief)
+        supporting_copy = (
+            '<p style="color:#4b5563;font-size:14px;line-height:1.55;margin:6px 0 0;">'
+            f'{escape(summary)}</p>'
+            if summary else ""
+        )
 
         cards.append(
             f"""
-            <section style="background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;
-                            padding:18px 20px;margin:14px 0;">
-              <div style="color:#6b7280;font-size:12px;margin-bottom:6px;">
-                重点 {index} · {escape(_source_label(repo))} ·
-                {escape(repo.history_label)} · {escape(brief.category)}
-              </div>
-              <h2 style="font-size:19px;line-height:1.35;margin:0 0 9px;">
+            <section style="background:#ffffff;border:1px solid #dce5ef;border-radius:14px;
+                            padding:20px;margin:0 0 12px;">
+              <h3 style="font-size:20px;line-height:1.35;margin:0 0 8px;">
                 <a href="{escape(repo.url, quote=True)}"
-                   style="color:#111827;text-decoration:none;">{escape(repo.full_name)}</a>
-                <span style="color:#dc2626;font-size:13px;font-weight:500;margin-left:8px;">
-                  {escape(_popularity_label(repo))}
+                   style="{REPO_LINK_STYLE}">{escape(repo.full_name)}</a>
+              </h3>
+              <p style="color:#14263a;font-size:16px;line-height:1.6;
+                        font-weight:600;margin:0;">
+                {escape(headline)}
+              </p>
+              {supporting_copy}
+              <div style="color:#4b5563;font-size:13px;line-height:1.65;margin:10px 0 0;">
+                {_category_badge(brief.category)}
+                <span style="display:inline-block;margin-left:6px;color:#374151;">
+                  {escape(_popularity_label(repo))} Star
                 </span>
-              </h2>
-              <p style="color:#111827;font-size:15px;line-height:1.65;margin:0 0 10px;">
-                {escape(_compact(brief.summary, 65))}
-              </p>
-              <p style="color:#374151;font-size:13px;line-height:1.55;margin:7px 0;">
-                <strong>能做什么：</strong>{escape(highlight)}
-              </p>
-              <p style="color:#9a3412;font-size:13px;line-height:1.55;margin:7px 0 0;">
-                <strong>提醒：</strong>{escape(_compact(brief.caveat, 60))}
-              </p>
+                <span style="display:inline-block;margin-left:6px;">
+                  {escape(_source_label(repo))} · {escape(repo.history_label)}
+                </span>
+              </div>
+              {_email_caveat(brief.caveat)}
             </section>
             """
         )
@@ -280,29 +337,29 @@ def render_email_html(
     ) -> str:
         if not source_items:
             return ""
-        quick_items = "".join(
-            f"""
-        <div style="padding:12px 0;border-bottom:1px solid #f0f1f3;">
-          <a href="{escape(repo.url, quote=True)}"
-             style="color:#111827;font-weight:700;text-decoration:none;">
-            {escape(repo.full_name)}
-          </a>
-          <span style="color:#6b7280;font-size:12px;margin-left:6px;">
-            {escape(brief.category)} · {escape(repo.language or "未标注语言")}
-            · {escape(repo.history_label)} · {escape(_popularity_label(repo))}
-          </span>
-          <div style="color:#4b5563;font-size:14px;line-height:1.55;margin-top:4px;">
-            {escape(_compact(brief.summary, 70))}
+        quick_items = []
+        for index, (repo, _, brief) in enumerate(source_items):
+            divider = "border-top:1px solid #e5eaf0;" if index else ""
+            quick_items.append(
+                f"""
+        <div style="padding:10px 0;{divider}">
+          <div style="font-size:15px;line-height:1.5;">
+            <a href="{escape(repo.url, quote=True)}"
+               style="{REPO_LINK_STYLE}font-weight:700;">{escape(repo.full_name)}</a>
+            {_category_badge(brief.category)}
           </div>
+          <p style="color:#4b5563;font-size:14px;line-height:1.55;margin:3px 0 0;">
+            {escape(_compact(brief.summary, 70))}
+            <span style="display:inline-block;color:#374151;">· {escape(_popularity_label(repo))} Star</span>
+          </p>
         </div>
         """
-            for repo, _, brief in source_items
-        )
+            )
         return f"""
         <section style="background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;
-                        padding:6px 18px 4px;margin:20px 0;">
-          <h2 style="font-size:18px;margin:14px 0 4px;">{escape(title)}</h2>
-          {quick_items}
+                        padding:14px 18px 8px;margin:20px 0;">
+          <h2 style="font-size:18px;margin:0 0 4px;">{escape(title)}</h2>
+          {"".join(quick_items)}
         </section>
         """
 
@@ -327,7 +384,7 @@ def render_email_html(
   <body style="margin:0;background:#f4f6f8;font-family:-apple-system,BlinkMacSystemFont,
                'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#111827;">
     <main style="max-width:680px;margin:0 auto;padding:24px 14px 40px;">
-      <header style="background:#111827;color:#ffffff;border-radius:16px;padding:24px 22px;">
+      <header style="background:#122640;color:#ffffff;border-radius:16px;padding:24px 22px;">
         <div style="color:#93c5fd;font-size:13px;letter-spacing:.08em;">ACG OPEN SOURCE DAILY</div>
         <h1 style="font-size:25px;line-height:1.3;margin:7px 0 4px;">
           GitHub Trending ACG 日报
@@ -345,7 +402,7 @@ def render_email_html(
         </p>
         <p style="margin:0;line-height:1.55;">
           <strong>最热项目：</strong>
-          <a href="{escape(hottest.url, quote=True)}" style="color:#1d4ed8;">
+          <a href="{escape(hottest.url, quote=True)}" style="{REPO_LINK_STYLE}">
             {escape(hottest.full_name)}
           </a>
           · {escape(_popularity_label(hottest))}
