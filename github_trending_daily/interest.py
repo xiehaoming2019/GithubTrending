@@ -367,7 +367,7 @@ class OpenAIInterestClassifier:
         payload = {
             "model": self.model,
             "instructions": CLASSIFIER_PROMPT,
-            "input": json.dumps(source, ensure_ascii=False),
+            "input": "请按要求返回 JSON。\n\n" + json.dumps(source, ensure_ascii=False),
             "reasoning": {"effort": "low"},
             "text": {"format": {"type": "json_object"}},
         }
