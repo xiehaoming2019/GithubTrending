@@ -1,0 +1,587 @@
+[
+  {
+    "repository": {
+      "rank": 10,
+      "full_name": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "language": "TypeScript",
+      "total_stars": 2843,
+      "forks": 355,
+      "stars_today": 200,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 200
+    },
+    "details": {
+      "topics": [
+        "coding-agents",
+        "harness",
+        "minimax"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-06-01T12:39:40Z",
+      "updated_at": "2026-12-10T14:36:06Z",
+      "pushed_at": "2026-12-10T10:05:54Z",
+      "open_issues": 219,
+      "homepage": "https://code.minimax.cn/about",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/wordmark-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/assets/wordmark-light.svg\">\n    <img src=\"docs/assets/wordmark-light.svg\" alt=\"MiniMax Code\" width=\"760\">\n  </picture>\n</p>\n\n<h1 align=\"center\">MiniMax Code</h1>\n<p align=\"center\">Open-source agentic coding harness and local runtime — terminal TUI, headless CLI, TypeScript &amp; Python SDKs, ACP server, and the Bunny multi-workline coordinator.</p>\n<p align=\"center\">\n  <a href=\"https://code.minimax.io/about\"><strong>Download MCode</strong></a> ·\n  <a href=\"#quick-start\"><strong>Install CLI</strong></a> ·\n  <a href=\"#technical-report\">Technical Report</a> ·\n  <a href=\"#core-capabilities\">Capabilities</a> ·\n  <a href=\"#programmatic-surfaces-cli-sdks-and-acp\">SDKs &amp; ACP</a> ·\n  <a href=\"#bunny-coordinator-preview\">Bunny (Preview)</a> ·\n  <a href=\"docs/README.md\">Documentation</a> ·\n  <a href=\"CONTRIBUTING.md\">Contributing</a>\n</p>\n<p align=\"center\"><strong>English</strong> · <a href=\"README_ZH.md\">简体中文</a></p>\n<p align=\"center\">\n  <a href=\"https://code.minimax.io/about\"><img src=\"docs/assets/download.svg\" alt=\"Download MiniMax Code: macOS, Windows, and CLI\"></a>\n  <a href=\"https://arxiv.org/abs/2612.13801\"><img src=\"docs/assets/arxiv.svg\" alt=\"arXiv: 2612.13801\"></a>\n  <img src=\"docs/assets/source-preview.svg\" alt=\"Source preview\">\n  <img src=\"docs/assets/node.svg\" alt=\"Compatibility: Node.js 22.19+, 24.2+, 25, and 26\">\n  <a href=\"LICENSE-STATUS.md\"><img src=\"docs/assets/license.svg\" alt=\"First-party default license: MIT\"></a>\n</p>\n\n**MiniMax Code (`mcode`, v0.8.5)** pairs an interactive terminal coding agent with an in-process agentic runtime. Use it with a MiniMax account / Token Plan or bring your own API key across OpenAI, Anthropic, and Google Gemini protocols—from an interactive terminal, CI pipelines, Node.js and Python applications, or Agent Client Protocol (ACP) editors.\n\n| Pillar | What ships in this repository |\n| --- | --- |\n| **Bunny Coordinator (Preview)** | Long-lived \"AI Chief\" main conversation backed by a SQLite working-state ledger, segment compaction, parallel **Spaces** (`/space`), delegated **Assignments**, and a deliverable browser (`/library`). |\n| **PTC & Context Engineering** | Default-on QuickJS WebAssembly tool orchestration (`run_code`), session `store` / `load`, reusable scripts, and cache-friendly auto-compaction that preserves working commands and dead ends. |\n| **Multi-Surface Runtime** | Interactive terminal TUI (`mcode`), headless CI runner (`mcode exec` & `exec review`), official [TypeScript](packages/code-sdk/README.md) & [Python](packages/code-sdk-python/README.md) SDKs, and [ACP](packages/code-acp/README.md) editor server. |\n| **Open Models, MCP & Sandbox** | MiniMax Token Plan or 4-protocol BYOK (OpenAI, Anthropic, Gemini), multimodal media budgeting, remote MCP OAuth + `tool_search`, Plugin V1 + Hooks, headless Chrome `run_script`, and OS sandboxing. |\n\n<p align=\"center\"><a href=\"https://arxiv.org/abs/2612.13801\">Read the Technical Report on arXiv →</a> · <a href=\"docs/architecture.md\">Explore the runtime architecture →</a> · <a href=\"packages/tui/CHANGELOG.md\">What's new in 0.8.5 →</a> · <a href=\"docs/demo.md\">Watch recorded demos →</a></p>\n\n## Technical Report\n\n**MiniMax Code: Harness Engineering for Agent Efficiency** — [arXiv:2612.13801](https://arxiv.org/abs/2612.13801) · [arXiv PDF](https://arxiv.org/pdf/2612.13801) · [GitHub PDF](docs/MiniMax_Code_Technical_Report.pdf) · [简体中文 PDF](docs/MiniMax_Code_Technical_Report_ZH.pdf)\n\nAgent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency—accepted work per unit of scarce resource under a non-inferiority quality gate—across three human-centered layers: *Token Efficiency* (eliminating quadratic context re-reading), *Attention Efficiency* (freeing developers from multi-window supervision via asymmetric model coordination), and *Leverage Efficiency* (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier—matching Claude Code's frontier quality using **57% fewer tokens** (less than half the token cost per task), with no harness scoring higher on fewer tokens—and is open-sourced under the MIT license.\n\n![Whole-system efficiency in MiniMax Code: three-layer agent efficiency and eight-harness Pareto frontier on 230 tasks](docs/assets/technical-report-overview.png)\n\n## Core capabilities\n\n### Agentic harness & Programmatic Tool Calling (PTC)\n\n- **Default-on QuickJS tool orchestration (`run_code`)**: Instead of round-tripping one tool call per turn, the agent writes sandboxed JavaScript programs in an embedded QuickJS WebAssembly worker to batch parallel `read`, `grep`, `glob`, and `web_fetch` calls, filter large outputs locally, and return compact structured results into model context. Optional session-local `store` / `load` (`beta.ptcStore`) and reusable scripts (`beta.ptcScripts`) keep multi-step state out of prompt history; pass `--no-ptc` for direct tool calls.\n- **Cache-friendly context engineering**: Token-budgeted auto-compaction (`compactionTriggerAt`, dedicated `compaction.model`, and BYOK prompt-cache prefix reuse) summarizes long trajectories while retaining copy-ready commands and ruled-out dead ends. Inspect and reshape history anytime with `/context`, `/compact`, `/fork`, and `/rewind`.\n- **Resilient long-horizon turns**: Unified retry budgets honor `Retry-After` and rate-limit reset headers, recover interrupted streams, detect repetition loops, and automatically retry turns that exhaust output budgets during reasoning.\n\n### Multi-agent execution, side questions & Bunny coordinator\n\n- **Subagents & 24-hour background work**: Delegate bounded exploration, implementation, or verification to built-in (`explore`, `worker`, `verifier`), custom, or Plugin-defined subagents. Run background shell commands with `timeout_ms` up to 24 hours (`86400000` ms) and inspect live progress via `/tasks`.\n- **Concurrent side questions (`/btw`)**: Ask a side question from the latest committed session boundary while a long turn is still running—available in both the interactive TUI (`/btw`) and ACP editors (`mcode/session/btw`) without interrupting or polluting the main conversation.\n- **Plan, Review & Autonomous Goal Mode**: Toggle Plan Mode (`Shift+Tab` / `/plan`, full view via `Ctrl+O`), audit local diffs with `/review` or `mcode exec review`, run bounded multi-turn objectives with `/goal` token budgets, and pair an optional second model for architectural checks in source/test builds (`/advisor` / `--advisor`).\n- **Bunny coordinator (Preview)**: Open-sourced multi-workline AI Chief runtime (`packages/local-runtime-v2/src/service/bunny`) featuring a persistent SQLite working-state ledger, segment compaction, **Spaces** worklines (`/space`), delegated **Assignments**, and a delivered-artifact browser (`/library`).\n\n### Open model ecosystem, multimodal inputs & extensibility\n\n- **MiniMax account or 4-protocol BYOK**: Sign in with a MiniMax account (`cn` or `global`), or connect third-party and self-hosted endpoints speaking `anthropic-messages`, `openai-completions`, `openai-responses`, or native `google-generative-ai` (Gemini), with multi-key rotation (`options.apiKeys`) and custom relay headers.\n- **Multimodal & media budgeting**: Process images, PDFs, audio, and video on models that declare support, backed by unified `requestMedia` encoding limits and automatic oversized-request (HTTP 413) fallback recovery, plus `mcode-tools` media and managed connectors.\n- **Remote MCP OAuth & progressive tool disclosure**: Authorize OAuth-protected MCP servers via `/mcp` or `mcode mcp login <name>` (including `--project` `.mcp.json` servers, local `--plugin` servers, and `--no-browser` URL paste-back over SSH). Catalogs exceeding 64 MCP tools load schemas on demand through `tool_search`.\n- **Plugin V1, Hooks & OS sandboxing**: Extend MCode with official Marketplace or local Plugins ([Plugin V1 specification](docs/plugins/package-format-v1.md), public JSON Schemas, and `pnpm check:plugin`), synchronous lifecycle [Hooks](docs/hooks.md), controlled-tab headless Chrome automation (`run_script`), recoverable trash-delete guardrails, and native OS sandboxing (`third_party/sandbox-runtime`).\n\nAccount features, updates, feedback, and bounded diagnostics are also included. Managed services require network access and account authorization; see [capabilities and service boundaries](docs/tui-capabilities.md).\n\n## Programmatic surfaces: CLI, SDKs, and ACP\n\nEvery surface drives the same local runtime and persisted session store (`~/.minimax` by default, or `~/.minimax-<name>` with `--profile <name>` / `MINIMAX_PROFILE`).\n\n| Surface | Entry point | Best for |\n| --- | --- | --- |\n| **Interactive TUI** | `mcode [prompt]` | Daily terminal coding, plan/diff review, interactive permissions, `/btw`, and session management. |\n| **Headless CLI** | `mcode exec [prompt]` | CI pipelines, shell automation, structured `--output-schema` runs, and batch evaluations. |\n| **Headless Diff Review** | `mcode exec review` | Automated code review of staged, unstaged, and untracked local changes. |\n| **TypeScript SDK** | [@minimax-ai/code-sdk](packages/code-sdk/README.md) | Embed `mcode` in Node.js services, CI bots, or orchestrators with zero runtime dependencies. |\n| **Python SDK** | [minimax-code-sdk](packages/code-sdk-python/README.md) | Drive multi-turn async (`MCode`) or blocking (`SyncMCode`) threads from Python 3.10+ workflows. |\n| **ACP Server** | `mcode acp` / [@minimax-ai/code-acp](packages/code-acp/README.md) | Connect editors and clients supporting Agent Client Protocol (Zed, JetBrains, Neovim, and others). |\n\n<details>\n<summary><strong>TypeScript SDK example</strong> (<code>npm install @minimax-ai/code-sdk</code>)</summary>\n\n```ts\nimport { MCode } from \"@minimax-ai/code-sdk\";\n\nconst mcode = new MCode();\nconst thread = mcode.startThread({\n  cwd: \"/path/to/repo\",\n  permission: \"smart\",\n});\n\nconst turn = await thread.run(\"Diagnose and fix the failing test suite\", {\n  files: [\"./ci.log\"],\n  timeoutMs: 10 * 60_000,\n});\nconsole.log(thread.id, turn.finalResponse, turn.usage);\n```\n\nSee [packages/code-sdk/README.md](packages/code-sdk/README.md) for streaming (`runStreamed`), thread resumption (`resumeThread`), and CLI binary resolution.\n\n</details>\n\n<details>\n<summary><strong>Python SDK example</strong> (<code>pip install minimax-code-sdk</code> or <code>uv add minimax-code-sdk</code>)</summary>\n\n```python\nimport asyncio\nfrom minimax_code import MCode, ThreadOptions\n\n\nasync def main() -> None:\n    client = MCode()\n    thread = client.start_thread(ThreadOptions(cwd=\".\", permission=\"smart\"))\n\n    turn = await thread.run(\"Summarize this repository in one sentence.\")\n    print(turn.final_response, turn.usage)\n\n    # Resume the same workspace session later by thread.id\n    resumed = client.resume_thread(thread.id, ThreadOptions(cwd=\".\"))\n    print((await resumed.run(\"List its top-level packages.\")).final_response)\n\n\nasyncio.run(main())\n```\n\nA synchronous `SyncMCode` client and `run_streamed()` async generator are also included; see [packages/code-sdk-python/README.md](packages/code-sdk-python/README.md).\n\n</details>\n\n<details>\n<summary><strong>Headless CLI &amp; ACP launcher examples</strong></summary>\n\n```bash\n# Headless JSON streaming or schema-constrained output in CI\nmcode exec --cwd /path/to/repo --permission smart --output-format stream-json \"Fix lint errors\"\n\n# Automated review of uncommitted workspace chang"
+    },
+    "brief": {
+      "summary": "MiniMax Code 是开源的编程智能体工具和本地运行环境。",
+      "problem": "帮助开发者在终端、编辑器或自动化流程中使用智能体处理编程任务。",
+      "highlights": [
+        "可以在终端交互编程，或在持续集成流程中运行代码审查。",
+        "可以委派子智能体探索代码、实现功能或验证结果。",
+        "可以通过 TypeScript 或 Python SDK 接入应用。"
+      ],
+      "target_users": [
+        "软件开发者",
+        "开发工具集成者"
+      ],
+      "why_trending": "今日新增 200 Star，本周首次收录。",
+      "caveat": "Bunny 多工作线协调功能仍处于预览阶段。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "MiniMax-AI/minimax-code",
+      "score": 95,
+      "category": "Harness / Jev",
+      "reason": "提供编码 Agent 本地运行与协调能力",
+      "generated_by_ai": true,
+      "velocity_score": 70,
+      "freshness_score": 40,
+      "ranking_score": 71.0,
+      "direct_use": "开发者可通过本地运行时和协调器运行、协调编码 Agent。",
+      "evidence": "Open-source agentic coding harness and local runtime — terminal TUI, headless CLI, TypeScript &amp; Python SDKs, ACP server, and the Bunny multi-workline coordinator."
+    }
+  },
+  {
+    "repository": {
+      "rank": 4,
+      "full_name": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "description": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "language": "Python",
+      "total_stars": 1265,
+      "forks": 425,
+      "stars_today": 4,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 4
+    },
+    "details": {
+      "topics": [],
+      "license_name": "Apache-2.0",
+      "created_at": "2025-11-07T17:10:54Z",
+      "updated_at": "2026-12-10T14:36:32Z",
+      "pushed_at": "2026-12-09T05:08:52Z",
+      "open_issues": 88,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# Salesforce Skills and Plugins Library\n\nThis repository provides Salesforce agent skills, plugins, and sample apps for building applications. It includes skills for Agentforce agents, Lightning apps, Flow, Apex, SOQL, Lightning Web Components (LWC), UI bundles, objects and fields, permission sets, and related areas. The [builder plugins](plugins/builder/) package skills with additional capabilities such as agents, hooks, commands, and Model Context Protocol (MCP) servers. Each client loads the components supported by that plugin's manifest.\n\nThe skills are contributed by Salesforce and the broader community. The skills library is optimized for Agentforce Vibes and can be used with any AI tool that supports skills. For guided Salesforce development, start with the [Salesforce Development plugin README](plugins/builder/salesforce-development/README.md) and the [Salesforce Development plugin documentation](https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/salesforce-development-overview.html).\n\n## See the development workflow\n\nGo from a natural-language request to an app deployed in Salesforce. These short demos\nwere recorded with Salesforce Development 2.5.0 and show a terminal workflow followed by the finished app.\n\n![Claude Code building and deploying a Salesforce Lightning app](docs/media/development-demos/claude-salesforce-development-2.5.0.gif)\n\n| Demo | Length | Watch or download |\n|---|---:|---|\n| Claude Code: Lightning app | 35 seconds | [GIF](docs/media/development-demos/claude-salesforce-development-2.5.0.gif) · [MP4](docs/media/development-demos/claude-salesforce-development-2.5.0.mp4) |\n| Codex CLI: Lightning app | 30 seconds | [GIF](docs/media/development-demos/codex-salesforce-development-2.5.0.gif) · [MP4](docs/media/development-demos/codex-salesforce-development-2.5.0.mp4) |\n| Claude Code: internal React app | 32 seconds | [GIF](docs/media/development-demos/claude-react-salesforce-development-2.5.0.gif) · [MP4](docs/media/development-demos/claude-react-salesforce-development-2.5.0.mp4) |\n\nThe Codex Lightning demo also uses Experience LWC 0.3.0; the React demo uses\nExperience React 0.2.1. The clips combine real terminal excerpts with captured views\nof the deployed apps. Accelerated terminal sections are labeled. All Account data\nshown is fictional. See the [recording notes](docs/media/development-demos/README.md).\n\n<details>\n<summary>Preview Codex CLI and React</summary>\n\n### Codex CLI: Lightning app\n\n![Codex CLI building and deploying a Salesforce Lightning app](docs/media/development-demos/codex-salesforce-development-2.5.0.gif)\n\n### Claude Code: internal React app\n\n![Claude Code building and deploying an internal Salesforce React app](docs/media/development-demos/claude-react-salesforce-development-2.5.0.gif)\n\n</details>\n\n> ⚠️ **Expect frequent changes.** The Salesforce skills and plugins library is evolving rapidly as we refine patterns and incorporate feedback. Skills and plugins may be renamed, restructured, or removed between releases — they do not follow the same stability guarantees as GA platform APIs. If you’ve forked or synced the repository, be prepared for upstream changes that may conflict with local modifications. This repository is always the source of truth.\n\n## 🗂️ Structure\n\n```\nsf-skills/\n├── .claude-plugin/\n│   └── marketplace.json  # Salesforce plugin marketplace catalog\n├── plugins/\n│   └── builder/          # Plugins for Salesforce development\n│       ├── salesforce-development/\n│       └── ...\n├── skills/               # Directory-based executable workflows\n│   ├── platform-apex-generate/\n│   ├── platform-custom-object-generate/\n│   ├── automation-flow-generate/\n│   └── ...\n├── samples/              # Synced sample apps (e.g. from npm)\n│   └── ui-bundle-template-app-react-sample-b2e/\n│   └── ...\n├── scripts/\n│   └── ...\n└── README.md\n```\n\n## 🚀 Usage\n\n| **Tool** | **Usage** |\n|----------|-------------|\n| **Agentforce Vibes** | Skills are auto-installed and auto-updated |\n| **Claude Code — Salesforce Development plugin** | Follow the [Claude Code installation guide](https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/install-salesforce-development.html) for skills, guided workflows, and integrated tools |\n| **Codex — Salesforce Development plugin** | Follow [Codex setup and requirements](plugins/builder/salesforce-development/README.md#codex-lifecycle-support); use a release containing the Codex manifests and Codex CLI 0.145.0 or later |\n| **OpenCode, Claude Code, Codex, Cursor, [more](https://agentskills.io/) — standalone skills** | `npx skills add forcedotcom/sf-skills` |\n\n## 🔌 Plugins\n\nPlugins bundle skills with other components that the coding client installs and loads together. The Salesforce Development plugin provides shared workflows for building, testing, and deploying on the Salesforce Platform, with client-specific commands, hooks, and MCP configuration. Claude Code agents and hooks aren't automatically available in other clients. Specialized builder plugins add capabilities for areas such as Agentforce, code quality, LWC, and React development.\n\n- [Salesforce marketplace manifest](.claude-plugin/marketplace.json) — available plugins, descriptions, and source paths\n- [Salesforce Development plugin README](plugins/builder/salesforce-development/README.md) — prerequisites, quick start, and component inventory\n- [Salesforce Development plugin documentation](https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/salesforce-development-overview.html) — installation, project and org setup, workflows, and troubleshooting; use the plugin README for Codex-specific setup\n- [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins) — plugin components and how plugins work\n\nCheck the [plugin changelog](plugins/builder/salesforce-development/CHANGELOG.md) and installed version for release availability. Other clients, including Cursor, can use standalone skills where supported; full plugin support depends on the client and plugin manifest.\n\n## 📦 Samples\n\nThe `samples/` folder contains synced sample apps. For example, `samples/ui-bundle-template-app-react-sample-b2e/` tracks the npm package `@salesforce/ui-bundle-template-app-react-sample-b2e` (nightly and on manual trigger via GitHub Actions). \n\nTo run the same sync locally from the repository root: \n\n```bash\nnpm install\nnpm run sync-react-b2e-sample\n```\n\nThe GitHub Action runs the same commands and opens a pull request when the npm package version changes. For more information, see [samples/README.md](samples/README.md).\n\n## 🛠️ Agent Skills\n\nAgent Skills package executable workflows, scripts, and reference material into self-contained directories. This repository follows the open [Agent Skills specification](https://agentskills.io/) and can be used with OpenCode, Claude Code, Codex, Cursor, and other tools that support skills.\n\n### Directory Structure\n\nEach skill is a folder that can include:\n- `SKILL.md` (required): Instructions and YAML front matter.\n- `scripts/` (optional): Executable scripts (For example, Python, Bash, or JavaScript).\n- `references/` (optional): Extra reference documentation.\n- `assets/` (optional): Templates, schemas, and lookup data\n\n## 🤝 Contributing\n\nSee [Contributing](./CONTRIBUTING.md).\n\n## 💬 Feedback\n\n- Open an issue in this repository\n- Open a pull request with suggested changes\n- Use GitHub Discussions or the pull request thread for broader conversation\n\n## Project Governance & Support\n\n- [License](./LICENSE.txt)\n- [Code of Conduct](./CODE_OF_CONDUCT.md)\n- [Contributing](./CONTRIBUTING.md)\n- [Security](./SECURITY.md)\n"
+    },
+    "brief": {
+      "summary": "Salesforce 推出的应用开发智能体技能与插件库。",
+      "problem": "为使用 AI 工具开发 Salesforce 应用提供技能、工作流和参考资料。",
+      "highlights": [
+        "可以用自然语言请求构建并部署 Salesforce 应用",
+        "可以借助技能生成 Apex 代码、自定义对象和流程",
+        "可以在支持技能的 AI 工具中使用独立技能"
+      ],
+      "target_users": [
+        "Salesforce 开发者",
+        "AI 辅助编程用户"
+      ],
+      "why_trending": "今日新增 4 个 Star，本周首次收录。",
+      "caveat": "技能和插件可能频繁变动；完整插件支持取决于客户端。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "forcedotcom/sf-skills",
+      "score": 85,
+      "category": "AI Agent / Skills",
+      "reason": "提供可复用的应用开发技能库",
+      "generated_by_ai": true,
+      "velocity_score": 21,
+      "freshness_score": 20,
+      "ranking_score": 50.8,
+      "direct_use": "Salesforce 开发者可使用 Agent 技能和插件构建应用。",
+      "evidence": "This repository provides Salesforce agent skills, plugins, and sample apps for building applications."
+    }
+  },
+  {
+    "repository": {
+      "rank": 1,
+      "full_name": "nexu-io/opengame",
+      "url": "https://github.com/nexu-io/opengame",
+      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
+      "language": "TypeScript",
+      "total_stars": 6571,
+      "forks": 994,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "热度再升",
+      "star_gain": 393
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-game-generator",
+        "claude-code",
+        "codex",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "game-development",
+        "game-engine",
+        "indie-game",
+        "local-first",
+        "mcp",
+        "mini-games",
+        "playable-ads",
+        "threejs",
+        "unity",
+        "unreal-engine",
+        "vibe-coding",
+        "wechat-minigame"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-11-25T10:35:45Z",
+      "updated_at": "2026-12-10T14:29:39Z",
+      "pushed_at": "2026-12-10T14:38:17Z",
+      "open_issues": 168,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\"><img src=\"docs/readme/opengame-logo.svg\" width=\"400\" alt=\"OpenGame\"></p>\n\n<p align=\"center\"><strong>The First Super Game Agent — Ship Your First $100K Game</strong></p>\n\n<p align=\"center\">\n  <img src=\"docs/readme/opengame-hero.webp\" width=\"100%\" alt=\"OpenGame — The First Super Game Agent. Remix, re-style, test, and publish playable 3D, anime, pixel, and 9:16 mini-games from 25 built-in playable templates across 22 local AI agents.\">\n</p>\n\n<p align=\"center\">\n  <a href=\"package.json\"><img src=\"docs/readme/badges/node.svg\" alt=\"Node.js 22.18+\"></a>\n  <a href=\"LICENSE\"><img src=\"docs/readme/badges/license.svg\" alt=\"Apache 2.0 license\"></a>\n  <a href=\"https://github.com/nexu-io/open-design\"><img src=\"docs/readme/badges/built-by-opendesign.svg\" alt=\"Built by OpenDesign\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://go.open-design.ai/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opengame&amp;utm_content=readme_en\"><img src=\"docs/readme/badges/opendesign-go.svg\" alt=\"OpenDesign Go model subscriptions\" /></a>\n  <a href=\"https://discord.com/invite/M7NnHS9gNa\"><img src=\"docs/readme/badges/discord.svg\" alt=\"Join the OpenGame Discord\" /></a>\n  <a href=\"https://x.com/OpenDesignHQ\"><img src=\"docs/readme/badges/x-opendesignhq.svg\" alt=\"OpenDesign on X (@OpenDesignHQ)\" /></a>\n  <a href=\"https://x.com/OpenDesignDevs\"><img src=\"docs/readme/badges/x-opendesigndevs.svg\" alt=\"OpenDesign Developers on X (@OpenDesignDevs)\" /></a>\n  <a href=\"https://www.youtube.com/channel/UChtshixMhvtgBWzoD9R_Qfg\"><img src=\"docs/readme/badges/youtube.svg\" alt=\"OpenDesign on YouTube\" /></a>\n</p>\n\n<p align=\"center\"><a href=\"#quick-start\">Quick Start</a> · <a href=\"#agent-wall\">Agents</a> · <a href=\"#showcase\">Playable Templates</a> · <a href=\"#features\">Why OpenGame</a> · <a href=\"#publish-monetize\">Publish &amp; Monetize</a> · <a href=\"#technical-guide\">Setup &amp; MCP</a> · <a href=\"#community\">Community</a></p>\n\n<div align=\"center\">\n\n**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)\n\n</div>\n\n# Introducing OpenGame\n\nOpenGame is **the first open-source Super Game Agent** — turning **DeepSeek (DSH)**, **Claude Code**, **Codex**, or any of your local coding agents into an AI Unreal Engine / Unity and full-stack game studio. Go from a single idea to **AAA-grade 3D worlds** or **monetization-ready viral mini-games** in one end-to-end pipeline.\n\n- 🚀 **Build AAA-Grade 3D Games with Your Agent.** Drive full-stack 3D gameplay, art, music, and voice straight from **DeepSeek (DSH)**, **Claude**, **Codex**, or **Gemini** — from one prompt to playable 3D action, racing, and open-world games.\n- 🎮 **One-Click Remix & Re-style Any Game.** Start from **25 built-in playable templates** (3D, voxel, anime, pixel & 9:16 hits) with full editable source — keep proven mechanics while swapping characters, worlds, and art styles in minutes.\n- 💰 **Ship Your First $100K Game: Create → Verify → Monetize.** Automated logic checks, balance simulation, headless playtesting, covers, and gameplay trailers — publish to **9 game platforms** (including **TapTap** Agent-guided via official CLI, **CrazyGames** Basic & SDK v3 Full Launch, **WeChat / Douyin / QQ Mini Games**, **Xiaohongshu**, **Telegram**, and **itch.io**) or export **9:16 Playable Ads** for **9 ad networks** (AppLovin, Google Ads, Unity, Meta, TikTok / Pangle, Mintegral, Moloco, Liftoff & MRAID).\n- 🔓 **Full-Stack Open Source (BYOA + BYOK).** Code, art, video, music, voice, SFX, and Three.js 3D are all open source — plug in your favorite [local agent](#agent-wall) and own API keys, or connect [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_en) (Black Friday lowest-ever discount, with free access to **DeepSeek V4.1 Flash**, **Seedream**, and more).\n\n<a id=\"quick-start\"></a> <a id=\"快速开始\"></a>\n\n## ⚡ Quick Start\n\n### 1. Give one prompt to your local Agent\n\nPaste this instruction into **DeepSeek TUI / Harness**, **Claude Code**, **Codex**, **WorkBuddy**, **Cursor**, **Gemini CLI**, or any of the [22 supported local agents](#agent-wall):\n\n```text\nFollow https://github.com/nexu-io/opengame/blob/main/docs/opengame-setup.md to connect OpenGame to this agent and open the Game Studio template gallery.\n```\n\n### 2. Install the Main OpenGame Skill with Skills CLI\n\nInstall the main `opengame` entry Skill (which guides local setup and routes into `openmotion-game` + 18 game craft, 3C, animation, playable-ad, and QA reference handbooks) with the [Skills CLI](https://github.com/vercel-labs/skills):\n\n```sh\nnpx skills add https://github.com/nexu-io/opengame/tree/skills --skill opengame\n```\n\n> Installing the Skill copies the OpenGame entry instructions into your agent (you can also install `--skill openmotion-game` directly). Complete the local Studio & MCP setup below so your agent can call the 12 `openmotion_game_*` tools and open Game Studio.\n\n### 3. Run OpenGame Studio locally from source\n\nRequires **Git**, **Git LFS**, **npm**, and **Node.js 22.18+** (CI pins Node.js 26.11.1). Browse the catalog immediately after startup. Playing or remixing a template downloads its assets on first use. Tidebreaker works offline.\n\n```sh\ngit -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --single-branch --branch main https://github.com/nexu-io/opengame.git\ncd opengame\ngit lfs install --local --skip-smudge\nnpm ci\nnpm run build:studio\nnpm start\n```\n\n<a id=\"agent-wall\"></a>\n\n**Works with 22 local agents (BYOA)** · [Choose your agent](#choose-agent)\n\n<p align=\"center\"><a href=\"#choose-agent\"><picture><source media=\"(max-width: 600px)\" srcset=\"docs/readme/agents/local-agents.mobile.png\"><img src=\"docs/readme/agents/local-agents.png\" width=\"100%\" alt=\"WorkBuddy, Codex CLI, Claude Code, OpenCode, Hermes, Antigravity, Gemini CLI, Grok Build, Kimi CLI, Cursor Agent, Qwen Code, Qoder CLI, GitHub Copilot, Pi, Kiro CLI, Kilo, Mistral Vibe, DeepSeek TUI, Reasonix, Aider, Devin, Trae CLI\"></picture></a></p>\n\n<a id=\"showcase\"></a>\n\n## 🕹️ Playable Game Templates & Showcase\n\nOpenGame ships with **25 ready-to-play games** right inside [`templates/games/`](templates/games/) — complete with playable HTML5 / Three.js source, artwork, controls, and localization. Play them locally in Game Studio, **Remix** any title with one click, or **Re-style** it into your own IP, theme, or brand.\n\n### 3D, Voxel & Action Games (16:9)\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/tidebreaker/cover.webp\" width=\"100%\" alt=\"Tidebreaker — 3D storm archipelago speedboat racing\"><br>\n<strong>Tidebreaker</strong> · <code>3D · Racing · Three.js</code><br>\nRace a speedboat through a storm-lashed archipelago, jump wave crests, dodge reefs, and beat the tide across eight checkpoints.<br>\n<a href=\"templates/games/tidebreaker/\">Inspect source &amp; DESIGN.md →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/starlight-bastion/cover.webp\" width=\"100%\" alt=\"Starlight Bastion — Voxel space crystal wave shooter\"><br>\n<strong>Starlight Bastion</strong> · <code>Voxel · Shooter · Upgrades</code><br>\nDefend a luminous crystal against five escalating waves of voxel invaders, choosing roguelite upgrades between waves.<br>\n<a href=\"templates/games/starlight-bastion/\">Inspect source &amp; DESIGN.md →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/skyline-courier/cover.webp\" width=\"100%\" alt=\"Skyline Courier — 3D cyberpunk rooftop parkour platformer\"><br>\n<strong>Skyline Courier</strong> · <code>3D · Platformer · Cyberpunk</code><br>\nRun, leap, and wall-kick across rain-soaked cyberpunk skyscrapers to deliver three final parcels in 90 seconds.<br>\n<a href=\"templates/games/skyline-courier/\">Inspect source &amp; DESIGN.md →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/neon-drift/cover.webp\" width=\"100%\" alt=\"Neon Drift — 3D synthwave night highway racer\"><br>\n<strong>Neon Drift</strong> · <code>3D · Racing · Cyberpunk</code><br>\nWeave through rain-slick neon highway traffic, chain near-misses to recharge boost, and chase a new distance record.<br>\n<a href=\"templates/games/neon-drift/\">Inspect source →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/comet-guard/cover.webp\" width=\"100%\" alt=\"Comet Guard — Orbital defense space shooter\"><br>\n<strong>Comet Guard</strong> · <code>Shooter · Space</code><br>\nPilot an orbital interceptor in a painted starfield, shatter molten comets, and defend the station through escalating waves.<br>\n<a href=\"templates/games/comet-guard/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/harbor-skirmish/cover.webp\" width=\"100%\" alt=\"Harbor Skirmish — 3D first-person island shooter\"><br>\n<strong>Harbor Skirmish</strong> · <code>3D FPS · Grapple &amp; Slide</code><br>\nA stylized 3D first-person shooter on a curved island with double-jump, slide, dash, and grappling-hook mobility.<br>\n<a href=\"templates/games/harbor-skirmish/\">Inspect source →</a>\n</td>\n</tr>\n</table>\n\n### Stylized, Narrative & Atmospheric Games (16:9)\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/glyph-garden/cover.webp\" width=\"100%\" alt=\"Glyph Garden — Anime fantasy match-3 puzzle\"><br>\n<strong>Glyph Garden</strong> · <code>Anime · Puzzle · Fantasy</code><br>\nTrade moonlit petals and trigger cascading combo blooms to reach 2,200 points in 24 moves.<br>\n<a href=\"templates/games/glyph-garden/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/lantern-hop/cover.webp\" width=\"100%\" alt=\"Lantern Hop — Pixel fantasy rooftop platformer\"><br>\n<strong>Lantern Hop</strong> · <code>Pixel · Platformer · Fantasy</code><br>\nGuide a scarf-wearing pixel fox across layered moonlit rooftops, double-jumping gaps and collecting glowing paper lanterns.<br>\n<a href=\"templates/games/lantern-hop/\">Inspect source →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/lighthouse-log/cover.webp\" width=\"100%\" alt=\"Lighthouse Log — Anime stormy-night narrative survival\"><br>\n<strong>Lighthouse Log</strong> · <code>Anime · Visual novel · Survival</code><br>\nKeep a coastal lighthouse burning through seven stormy nights, rationing fuel and making impossible radio choices.<br>\n<a href=\"templates/games/lighthouse-log/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/last-light/cover.webp\" width=\"100%\" alt=\"Last Light — Torch-beam horror escape\"><br>\n<strong>Last Light</strong> · <code>Horror · Atmospheric</code><br>\nSearch an abandoned school for three keys before your torch dies while keeping the pursuing shade pinned in your beam.<br>\n<a href=\"templates/games/last-light/\">Inspect source →</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/night-train/cover.webp\" width=\"100%\" alt=\"Night Train Letters — Interactive branching story\"><br>\n<strong>Night Train Letters</strong> · <code>Visual novel · Branching Narrative</code><br>\nThree unsent letters on a rain-soaked night train to the sea — an intimate branching narrative built in pure HTML.<br>\n<a href=\"templates/games/night-train/\">Inspect source →</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/stack-the-moon/cover.webp\" width=\"100%\" alt=\"Stack the Moon — One-tap moonlit tower stacker\"><br>\n<strong>Stack the Moon</strong> · <code>Casual · One-Tap Arcade</code><br>\nBuild a moonlit observatory above the clouds one timed stone at a time; chain perfect landings to widen your tower.<br>\n<a href=\"templates/games/stack-the-moon/\">Inspect source →</a>\n</td>\n</tr>\n</table>\n\n### Viral Portrait Mini-Games & Playable Ads (9:16)\n\nBuilt for mobile thumbs, instant first-frame engagement, short high-retention loops, and **mini-game / playable-ad monetization**:\n\n<table width=\"100%\">\n<tr>\n<td width=\"50%\" valign=\"top\">\n<img src=\"templates/games/gate-legion/cover.webp\" width=\"100%\" alt=\"Gate Legion"
+    },
+    "brief": {
+      "summary": "OpenGame 是一个借助 AI 编程助手制作和发布游戏的开源项目。",
+      "problem": "帮助开发者从游戏创意出发，完成制作、测试和发布。",
+      "highlights": [
+        "可以基于内置游戏模板修改角色、世界和画风。",
+        "可以使用编程助手制作 3D 游戏和小游戏。",
+        "可以测试游戏并发布到微信、TapTap 等平台。"
+      ],
+      "target_users": [
+        "独立游戏开发者",
+        "小游戏创作者",
+        "AI 编程助手用户"
+      ],
+      "why_trending": "项目已有 6571 Star，近期有代码推送，游戏模板和发布能力值得关注。",
+      "caveat": "本地运行需要 Git LFS 和 Node.js 22.18 以上版本。",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "nexu-io/opengame",
+      "score": 92,
+      "category": "游戏开发",
+      "reason": "支持使用编码 Agent 制作发布游戏",
+      "generated_by_ai": true,
+      "velocity_score": 79,
+      "freshness_score": 85,
+      "ranking_score": 78.5,
+      "direct_use": "游戏开发者可使用编码 Agent 制作、改编并发布游戏。",
+      "evidence": "Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix."
+    }
+  },
+  {
+    "repository": {
+      "rank": 14,
+      "full_name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "total_stars": 98232,
+      "forks": 9399,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "热度再升",
+      "star_gain": 910
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editor",
+        "animation",
+        "claude-code",
+        "ffmpeg",
+        "gsap",
+        "html",
+        "html-to-video",
+        "mcp",
+        "motion-graphics",
+        "puppeteer",
+        "remotion-alternative",
+        "rendering",
+        "typescript",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-03-10T01:51:06Z",
+      "updated_at": "2026-12-10T14:35:55Z",
+      "pushed_at": "2026-12-10T14:29:11Z",
+      "open_issues": 298,
+      "homepage": "https://hyperframes.studio",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo/dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/logo/light.svg\">\n    <img alt=\"HyperFrames\" src=\"docs/logo/light.svg\" width=\"300\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://skills.sh/heygen-com/hyperframes\"><img src=\"https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fheygen-com%2Fhyperframes\" alt=\"Skills downloads\"></a>\n  <a href=\"https://www.star-history.com/heygen-com/hyperframes\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank&theme=dark\"><img alt=\"GitHub top repository global rank\" src=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank\" height=\"36\"></picture></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/v/hyperframes.svg?style=flat\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/dm/hyperframes.svg?style=flat\" alt=\"npm downloads\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-blue.svg\" alt=\"License\"></a>\n  <a href=\"https://nodejs.org\"><img src=\"https://img.shields.io/badge/node-%3E%3D22.19-brightgreen\" alt=\"Node.js\"></a>\n  <a href=\"https://discord.gg/fzbdWyjphr\"><img src=\"https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\"><b>The open-source AI video editor: create, edit, remake.</b></p>\n\n<p align=\"center\">Write HTML. Render video. Built for agents.</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.studio/agent?src=github-readme-top&utm_source=github&utm_medium=readme&utm_content=top\"><img src=\"docs/readme/try-in-browser.svg\" height=\"56\" alt=\"Try it free in your browser\"></a>&nbsp;&nbsp;\n  <a href=\"https://hyperframes.studio/studio/download?src=github-readme-download-top&utm_source=github&utm_medium=readme&utm_content=download-top\"><img src=\"docs/readme/download-app.svg\" height=\"56\" alt=\"Download for Mac, Windows and Linux\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.heygen.com/quickstart?utm_source=github&utm_medium=readme\">Quickstart</a> ·\n  <a href=\"https://hyperframes.heygen.com/examples?utm_source=github&utm_medium=readme\">Showcase</a> ·\n  <a href=\"https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme\">Catalog</a> ·\n  <a href=\"https://hyperframes.heygen.com/introduction?utm_source=github&utm_medium=readme\">Docs</a> ·\n  <a href=\"https://discord.gg/fzbdWyjphr\">Discord</a> ·\n  <a href=\"https://x.com/HyperFrames_\">X</a> ·\n  <a href=\"https://www.youtube.com/@HyperFrames_Official\">YouTube</a>\n</p>\n\n<p align=\"center\"><a href=\"https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4\"><picture><source type=\"image/avif\" srcset=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp\" width=\"800\" alt=\"HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that\"></picture></a></p>\n\nHyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.\n\nUnderneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.\n\n## Four ways to use it\n\n|                                        | Best for                                                                                                                                                                  | Start                                                                                                                                                                                                      |\n| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **HyperFrames Studio in your browser** | Anyone, no code, nothing to install. Describe a video or drop in your footage, and the built-in HyperFrames agent makes and edits it. Sign in with a free HeyGen account. | [Try it free in your browser](https://hyperframes.studio/agent?src=github-readme-ways-web&utm_source=github&utm_medium=readme&utm_content=ways-web)                                                        |\n| **HyperFrames Studio app**             | The same editor as an app on your computer. Edit by typing or pointing, with the built-in agent or your own Claude Code or Codex.                                         | [Download for Mac, Windows or Linux](https://hyperframes.studio/studio/download?src=github-readme-ways-desktop&utm_source=github&utm_medium=readme&utm_content=ways-desktop) (free plan)                   |\n| **Your coding agent or the CLI**       | Claude Code, Codex, Cursor, Gemini CLI and other agents, or the `hyperframes` CLI by hand.                                                                                | `npx skills add heygen-com/hyperframes`                                                                                                                                                                    |\n| **Claude, ChatGPT or Grok** (beta)     | Making a video in a chat, nothing to install. ChatGPT: Business, Enterprise and Edu workspaces.                                                                           | Connect [HyperFrames by HeyGen](https://hyperframes.heygen.com/guides/mcp?utm_source=github&utm_medium=readme), listed in [Claude's connector directory](https://claude.com/connectors/hyperframes-heygen) |\n\n[HyperFrames Studio](https://hyperframes.studio/studio?src=github-readme-plans-studio&utm_source=github&utm_medium=readme&utm_content=plans-studio) has a free plan, in the browser and in the app, with the HyperFrames agent included; a new web account gets up to 20,000 credits once. [Pro](https://hyperframes.studio/pricing?utm_source=github&utm_medium=readme&utm_content=plans-pricing) ($25 a month) adds top video, image, voice and music models (HeyGen Video 1, Seedance 2.5, Lyria 3 Pro and more) and 25,000 credits a month.\n\n## Made with HyperFrames\n\n<table>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2113670541274144802\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/script-based-editing-v1.webp\" width=\"195\" alt=\"Editing a talking-head video by editing its script in HyperFrames Studio\"></a><br><b>Script-based editing</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/liu8in/status/2123562606535565629\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/edit-your-own-footage-v1.webp\" width=\"195\" alt=\"A creator's own phone footage edited into a finished social video with HyperFrames\"></a><br><b>Edit your own footage</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2112960682526490691\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/captions-v1.webp\" width=\"195\" alt=\"Animated captions added to a talking-head video with HyperFrames\"></a><br><b>Captions on your video</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2110784695634178256\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remake-any-video-v1.webp\" width=\"195\" alt=\"A video rebuilt as an editable HyperFrames project, then changed\"></a><br><b>Remake any video</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/website-to-launch-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/launch-from-website-v1.webp\" width=\"195\" alt=\"Product launch video built from a company's website with HyperFrames\"></a><br><b>Launch video from your website</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/WaterrrMiao/status/2114585876160455057\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/faceless-explainer-v1.webp\" width=\"195\" alt=\"Faceless YouTube explainer made with HyperFrames\"></a><br><b>Faceless explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/flat-cartoon-explainer-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/flat-cartoon-explainer-v1.webp\" width=\"195\" alt=\"Flat cartoon explainer video about the Sun made with HyperFrames\"></a><br><b>Flat cartoon explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/real-ui-newspaper-1969-v2.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/real-ui-newspaper-v1.webp\" width=\"195\" alt=\"Motion graphics built from a real 1969 newspaper front page with HyperFrames\"></a><br><b>Real-UI motion graphics</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/cartoon-frameys-launch-one-take-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-one-take-trailer-v1.webp\" width=\"195\" alt=\"3D one-take launch trailer made with HyperFrames\"></a><br><b>3D one-take trailer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/3d-type-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-type-v1.webp\" width=\"195\" alt=\"Kinetic 3D typography made with HyperFrames\"></a><br><b>3D type</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/remotion-to-hyperframes-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remotion-ported-voxels-v1.webp\" width=\"195\" alt=\"A Remotion project with 3D voxels, ported to HyperFrames\"></a><br><b>Remotion project, ported</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/generative-replica-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/generative-motion-v1.webp\" width=\"195\" alt=\"Generative motion design made with HyperFrames\"></a><br><b>Generative motion</b></td></tr>\n</table>\n\nClick any clip to watch it with sound.\n\n## What you can make\n\n| Video                                                                                                                     | How                                                                                                                                                   |\n| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Branded UGC videos for TikTok and Instagram from your own phone clips: captions, music, text hooks, fast client revisions | The Studio app: drop in your footage, then edit by typing or pointing                                                                                 |\n| Video podcast episodes: line up"
+    },
+    "brief": {
+      "summary": "HyperFrames 是一款开源 AI 视频编辑工具，可将 HTML 渲染成视频。",
+      "problem": "帮助用户通过文字描述或代码创建、编辑和翻拍视频。",
+      "highlights": [
+        "可以导入自己的素材，编辑成社交视频",
+        "可以用文字要求调整标题、剪辑节奏或字幕",
+        "可以通过编写 HTML 并渲染生成 MP4 视频"
+      ],
+      "target_users": [
+        "视频创作者",
+        "前端开发者",
+        "AI 工具使用者"
+      ],
+      "why_trending": "项目已有约 9.8 万 Star，近期仍有代码更新，支持多种视频创作方式。",
+      "caveat": "浏览器版需登录 HeyGen 账号，免费方案有额度限制。",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "heygen-com/hyperframes",
+      "score": 95,
+      "category": "视频剪辑",
+      "reason": "支持用 AI 或工作室应用剪辑视频",
+      "generated_by_ai": true,
+      "velocity_score": 90,
+      "freshness_score": 40,
+      "ranking_score": 76.0,
+      "direct_use": "视频创作者可使用编码 Agent 或 Studio 剪辑素材、制作和重制视频。",
+      "evidence": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app."
+    }
+  },
+  {
+    "repository": {
+      "rank": 10,
+      "full_name": "ciotamarno1971/sinewly-rig",
+      "url": "https://github.com/ciotamarno1971/sinewly-rig",
+      "description": "Auto-rig add-on for Blender: one-click humanoid and quadruped rigs, bone placement guides, automatic weight painting, IK/FK switching, control shapes and game-ready rig export.",
+      "language": "",
+      "total_stars": 111,
+      "forks": 1,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "3d-animation",
+        "armature",
+        "auto-rig",
+        "autorig",
+        "blender",
+        "blender-addon",
+        "blender-extension",
+        "blender-rigging",
+        "character-animation",
+        "character-rigging",
+        "control-shapes",
+        "game-rig",
+        "gamedev",
+        "humanoid-rig",
+        "ik-fk",
+        "inverse-kinematics",
+        "quadruped-rig",
+        "rigging",
+        "skinning",
+        "weight-painting"
+      ],
+      "license_name": "GPL-3.0",
+      "created_at": "2026-12-08T07:43:53Z",
+      "updated_at": "2026-12-09T09:41:48Z",
+      "pushed_at": "2026-12-10T14:34:10Z",
+      "open_issues": 1,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\"><img src=\"docs/banner.png\" alt=\"Sinewly banner\" width=\"100%\"></p>\n\n<h1 align=\"center\">Sinewly</h1>\n\n<p align=\"center\"><b>Sinewly Rig: one-click auto-rigging for characters right inside Blender.</b><br>\nA Blender auto rig add-on that turns a static character mesh into an animation-ready rig: drop bone placement guides, generate a humanoid or quadruped rig in one click, get automatic weight painting, switch IK/FK on the fly and export a clean skeleton to game engines.</p>\n\n<p align=\"center\">\n<img src=\"docs/badges/blender.svg\" alt=\"Blender 4.2+\">\n<img src=\"docs/badges/platform.svg\" alt=\"Windows x64\">\n<img src=\"docs/badges/license.svg\" alt=\"License\">\n<img src=\"docs/badges/built-by.svg\" alt=\"Built by Sinewly\">\n<img src=\"docs/badges/rig.svg\" alt=\"Rig types: humanoid and quadruped\">\n<img src=\"docs/badges/ikfk.svg\" alt=\"IK/FK switch and snap\">\n</p>\n\n<p align=\"center\"><a href=\"../../releases/latest\"><img src=\"docs/badges/download.svg\" alt=\"Download\" height=\"56\"></a></p>\n\n<p align=\"center\">\n<a href=\"#install-and-create\">Install</a> ·\n<a href=\"#what-sinewly-does\">What it does</a> ·\n<a href=\"#features\">Features</a> ·\n<a href=\"#screenshots\">Screenshots</a> ·\n<a href=\"#your-first-rig\">First rig</a> ·\n<a href=\"#panel-reference\">Panel reference</a> ·\n<a href=\"#faq\">FAQ</a> ·\n<a href=\"#how-it-works-inside\">How it works</a>\n</p>\n\n---\n\n## Install and create\n\n1. Download `sinewly.zip` from [Releases](../../releases/latest). Keep it as a ZIP, there is no need to unzip it.\n2. In Blender, open **Edit → Preferences → Get Extensions → menu (˅) → Install from Disk**.\n3. Select the ZIP, enable **Sinewly**, then open **3D Viewport → N → Sinewly**.\n4. Select your character mesh, choose a template under **Body Guides** (**Humanoid** or **Quadruped**) and click **Add Guides**. Drag the joint markers onto the shoulders, elbows, knees and so on, or press **Snap Guides to Mesh**.\n5. Click **Generate Rig**, then **Bind with Auto Weights**. Your character is ready to pose, with IK/FK switching and colour-coded control shapes.\n\nThe release bundle targets Windows x64 with Blender 4.2 or later. Sinewly never edits your mesh topology: it adds an armature, vertex groups and an Armature modifier, and **Unbind** returns the mesh to its original state at any time.\n\n---\n\n## What Sinewly does\n\nCharacter rigging is the step that stands between a finished model and the first frame of animation. Doing it by hand means placing dozens of bones, naming them, setting up inverse kinematics, building control shapes, painting weights joint by joint and then fixing all of it once more for export. For a single character this can take a full day; for a cast of characters it becomes a project of its own.\n\nSinewly is a Blender rigging add-on that compresses that work into a short, repeatable auto-rig routine:\n\n- **Guide** the rig with bone placement markers that snap to the volume of your mesh, mirrored left to right.\n- **Generate** a complete humanoid or quadruped rig in one click: deform skeleton, mechanism bones, IK chains, pole targets and control shapes.\n- **Bind** the mesh with automatic weight painting that combines bone heat with a voxel fallback, so closed and open meshes both get smooth skin weights.\n- **Animate** with IK/FK switching and seamless snapping on every limb, plus rig layers that hide what you are not working on.\n- **Export** a clean deform-only skeleton to game engines with predictable bone names, a bone budget check and baked animation.\n\nEverything lives in one sidebar tab in the 3D Viewport, so character rigging in Blender stops being a chore of menus and becomes a few deliberate clicks.\n\n### Who it is for\n\n- **Indie game developers** who need many characters rigged the same way, with skeletons that import cleanly into a game engine.\n- **Animators** who want a dependable rig with IK/FK switching and readable controls without building it themselves.\n- **3D artists and sculptors** who want to pose and present their characters without learning deep rigging theory.\n- **Students and teachers** who want to see how a production-style rig is organised: deform, mechanism and control layers side by side.\n- **Small studios** that want a consistent rig standard across humanoid and quadruped characters.\n\n---\n\n## Features\n\n### Body Guides (bone placement)\n- Humanoid and Quadruped templates, plus **Humanoid (no fingers)** and **Quadruped (with tail)** variants.\n- Joint markers drawn over the mesh with connecting guide lines, so the future skeleton is visible before a single bone exists.\n- **Snap Guides to Mesh** centres every marker inside the limb cross-section; **X-Mirror** keeps both sides symmetrical.\n- Per-guide spine, neck and tail segment counts; finger count from 0 to 5.\n- Guides are saved with the file, so you can come back and regenerate the rig later.\n\n### One-click rig generation\n- **Generate Rig** builds a complete armature from the guides: deform bones, mechanism bones, IK chains with pole targets and FK chains.\n- Clean, predictable bone names (`upper_arm.L`, `thigh.R`, `spine.001`) and correct bone roll on every limb.\n- A **Last Build** report with bone counts, mirrored pairs, IK chains and build time.\n- **Regenerate** keeps your existing animation as long as bone names stay the same.\n\n### Automatic weight painting\n- **Bind with Auto Weights** uses bone heat first and falls back to voxel-based weights when the mesh has holes, overlaps or separate parts.\n- Weight smoothing, normalisation and a limit on influences per vertex (4 by default, which most game engines expect).\n- A per-bone weight heatmap in the viewport, a list of empty or zero-weight groups and a one-click **Fix Empty Groups**.\n- Weight transfer from one character to another with the same rig, ideal for clothing and alternate outfits.\n\n### IK/FK switching\n- Every arm and leg has an IK/FK slider from 0 to 1, so you can blend between both modes.\n- **Snap IK → FK** and **Snap FK → IK** match the pose before you switch, so the limb never jumps.\n- Pole targets for elbows and knees, foot roll and heel pivot controls, and optional stretchy IK.\n- Hand and foot space switching: world, root, chest or hips.\n\n### Control shapes\n- A library of control shapes: circle, square, cube, sphere, arrows, diamond, gear and foot plate.\n- Colour sets for left, right and centre controls, so sides are readable at a glance (warm for left, cool for right, gold for centre).\n- Size, line thickness and offset per control, and **Apply to Selected** for quick edits.\n- Controls are custom bone shapes, so they never render and never export.\n\n### Quadruped rigging\n- Four-legged template with spine, neck, head, jaw, ears and a tail chain of up to 12 segments.\n- Front and back leg IK with paw roll, and a spine that bends evenly with a single control.\n- The same auto weights, control shapes and export workflow as the humanoid rig.\n\n### Rig layers and picker\n- Layer buttons for Torso, Arms, Legs, Fingers, Face, Tweak and Root, each with a visibility toggle.\n- **Select Mirror**, **Select Chain** and a reset-to-rest pose button for each layer.\n\n### Game engine export\n- Export presets for a **Generic game engine**, **Mobile (75 bones max)** and **Humanoid retarget naming**.\n- **Deform bones only**: mechanism and control bones are stripped, leaving a single clean hierarchy under one root.\n- Bake IK and constraints to keyframes, apply scale, Y-up or Z-up axis and frame range.\n- A validation checklist before export: bone budget, single root, no scale on bones, weights normalised, influences per vertex within limit.\n\n---\n\n## Screenshots\n\n**1. Body Guides.** Joint markers and guide lines placed over a character mesh, with the template, symmetry and snapping options in the sidebar.\n\n![Body Guides](docs/01-body-guides.png)\n\n**2. Generated rig.** A full humanoid auto-rig: deform bones, IK/FK controls and colour-coded control shapes, with the Last Build report.\n\n![Generated rig](docs/02-generated-rig.png)\n\n**3. Automatic weight painting.** Heatmaps for the upper arm and thigh after **Bind with Auto Weights**, with influence limits and the per-bone result list.\n\n![Automatic weights](docs/03-auto-weights.png)\n\n**4. IK/FK switching.** Arm in IK mode with a pole target, the IK/FK sliders and snap buttons for every limb.\n\n![IK/FK switching](docs/04-ik-fk-switch.png)\n\n**5. Quadruped rig.** The four-legged template with tail chain, paw controls and leg IK on a walking pose.\n\n![Quadruped rig](docs/05-quadruped-rig.png)\n\n**6. Control shapes.** Shape library, colour sets per side and size controls for the selected bones.\n\n![Control shapes](docs/06-control-shapes.png)\n\n**7. Game export.** The export dialog with a game engine preset, deform-only skeleton and the validation checklist.\n\n![Game export](docs/07-game-export.png)\n\n---\n\n## Your first rig\n\nA complete walkthrough with a standard humanoid character:\n\n1. **Prepare the mesh.** Apply scale (**Ctrl A → Scale**), face the character along **-Y**, feet on the ground. An A-pose or T-pose works best; Sinewly reads both.\n2. **Add guides.** In **Sinewly → Body Guides**, choose **Humanoid**, set **Fingers** to `0` for a quick test and click **Add Guides**. Markers appear at the hips, spine, chest, neck, head, shoulders, elbows, wrists, knees, ankles and toes.\n3. **Place the joints.** Turn on **X-Mirror**, click **Snap Guides to Mesh** and adjust any marker that needs it. Elbows and knees should sit slightly towards the back and front of the limb respectively, which gives the IK chain a clean bend.\n4. **Generate the rig.** Click **Generate Rig**. The **Last Build** box reports 21 deform bones, 19 controls and the build time. The guides are hidden but kept in the file.\n5. **Bind the mesh.** Click **Bind with Auto Weights**. Leave **Max influences** at `4` if the character is going to a game engine. Open **Weight Check** to see the heatmap for any bone.\n6. **Pose and animate.** Use the gold centre controls for the torso, warm controls for the left side and cool controls for the right. Switch an arm to IK with the slider and use **Snap FK → IK** first, so the pose stays exactly where it is.\n7. **Export.** Open **Game Export**, choose **Generic game engine**, keep **Deform bones only** and **Bake constraints** enabled, run **Validate** and export.\n\nFor a quadruped, choose the **Quadruped** template in step 2; the rest of the workflow is the same.\n\n---\n\n## Panel reference\n\n**Body Guides**\n| Setting | What it does |\n|---|---|\n| Template | Humanoid, Humanoid (no fingers), Quadruped or Quadruped (with tail). |\n| Spine segments | Number of spine bones between hips and chest (2 to 6). |\n| Fingers | Number of fingers per hand (0 to 5). |\n| Tail segments | Tail chain length for quadrupeds (0 to 12). |\n| X-Mirror | Moves the opposite marker when you move one side. |\n| Snap Guides to Mesh | Centres markers inside the mesh volume. |\n\n**Rig Build**\n| Setting | What it does |\n|---|---|\n| Rig type | Game (lighter, fewer helper bones) or Animation (more tweak controls). |\n| Limb IK | Builds IK chains with pole targets on arms and legs. |\n| Stretchy IK | Allows limbs to stretch past their rest length. |\n| Foot roll | Adds heel, toe and ball pivots to the foot control. |\n| Control size | Global scale for all control shapes. |\n\n**Skin Weights**\n| Setting | What it does |\n|---|---|\n| Method | Bone Heat, Voxel or Bone Heat + Voxel fallback (default). |\n| Smooth | Number of smoothing passes after binding. |\n| Max influences | Limits bones per vertex (1 to 8, default 4). |\n| Normalize | Makes all weights on a vertex add up to 1. |\n| Heatmap bone | Shows weights of one bone in the viewport. |\n\n**IK / FK**\n| Setting | What it does |\n|---|---|\n| IK/FK slider | Blends each limb between FK (0) and IK (1). |\n| Snap IK → FK / FK → IK | Matches the pose before switching. |\n| Pole | Shows or hides elbow and knee pole targets. |\n| Space | Parent space for hands and feet: World, Root, Chest or Hips. |\n\n**Game Export**\n| Setting | What it does |\n|---|---|\n| Preset | Generic game eng"
+    },
+    "brief": {
+      "summary": "Sinewly Rig 是一款 Blender 角色自动绑骨插件。",
+      "problem": "减少手动放置骨骼、绘制权重和准备游戏导出的工作。",
+      "highlights": [
+        "可以为人形或四足角色生成骨骼并自动绑定权重",
+        "可以切换肢体控制模式并匹配姿势",
+        "可以导出骨骼并将动画烘焙为关键帧"
+      ],
+      "target_users": [
+        "动画师",
+        "独立游戏开发者",
+        "3D 角色艺术家"
+      ],
+      "why_trending": "本周首次收录，已有 111 个 Star，仓库近期有代码更新。",
+      "caveat": "发布包面向 Windows x64，需要 Blender 4.2 或更高版本。",
+      "category": "3D / VTuber",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "ciotamarno1971/sinewly-rig",
+      "score": 90,
+      "category": "3D / VTuber",
+      "reason": "提供角色自动绑定及权重绘制",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 100,
+      "ranking_score": 60.0,
+      "direct_use": "Blender 创作者可自动绑定人形或四足角色并导出游戏骨架。",
+      "evidence": "Auto-rig add-on for Blender: one-click humanoid and quadruped rigs, bone placement guides, automatic weight painting, IK/FK switching, control shapes and game-ready rig export."
+    }
+  },
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "veymasriahrad1987/tweenery-anim",
+      "url": "https://github.com/veymasriahrad1987/tweenery-anim",
+      "description": "Animator toolkit for Blender: tween and blend-to-neighbor sliders, ease curves, F-curve smoothing, onion skin ghosting, retiming, pose clipboard and motion paths in one sidebar tab.",
+      "language": "",
+      "total_stars": 102,
+      "forks": 2,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "3d-animation",
+        "animation",
+        "animation-tools",
+        "animator-tools",
+        "blender",
+        "blender-addon",
+        "blender-animation",
+        "blender-extension",
+        "blender-tools",
+        "character-animation",
+        "dope-sheet",
+        "fcurves",
+        "graph-editor",
+        "inbetweening",
+        "keyframe-animation",
+        "motion-path",
+        "onion-skin",
+        "pose-library",
+        "retiming",
+        "tweening"
+      ],
+      "license_name": "GPL-3.0",
+      "created_at": "2026-12-08T12:11:06Z",
+      "updated_at": "2026-12-09T09:41:44Z",
+      "pushed_at": "2026-12-10T14:34:45Z",
+      "open_issues": 1,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\"><img src=\"docs/banner.png\" alt=\"Tweenery banner\" width=\"100%\"></p>\n\n<h1 align=\"center\">Tweenery</h1>\n\n<p align=\"center\"><b>Tweenery Anim: tween, ease and polish keyframe animation right inside Blender.</b><br>\nA Blender animation add-on for animators who live in the timeline: tween and blend-to-neighbor sliders, ease curves, F-curve smoothing in the Graph Editor, onion skin ghosting, retiming, a pose clipboard and quick motion paths, all in one sidebar tab.</p>\n\n<p align=\"center\">\n<img src=\"docs/badges/blender.svg\" alt=\"Blender 4.2+\">\n<img src=\"docs/badges/platform.svg\" alt=\"Windows x64\">\n<img src=\"docs/badges/license.svg\" alt=\"License\">\n<img src=\"docs/badges/built-by.svg\" alt=\"Built by Tweenery\">\n<img src=\"docs/badges/tween.svg\" alt=\"Tween and ease sliders\">\n<img src=\"docs/badges/onion.svg\" alt=\"Onion skin\">\n</p>\n\n<p align=\"center\"><a href=\"../../releases/latest\"><img src=\"docs/badges/download.svg\" alt=\"Download\" height=\"56\"></a></p>\n\n<p align=\"center\">\n<a href=\"#install-and-create\">Install</a> ·\n<a href=\"#what-tweenery-does\">What it does</a> ·\n<a href=\"#features\">Features</a> ·\n<a href=\"#screenshots\">Screenshots</a> ·\n<a href=\"#your-first-polish-pass\">First polish pass</a> ·\n<a href=\"#panel-reference\">Panel reference</a> ·\n<a href=\"#faq\">FAQ</a> ·\n<a href=\"#how-it-works-inside\">How it works</a>\n</p>\n\n---\n\n## Install and create\n\n1. Download `tweenery.zip` from [Releases](../../releases/latest). Keep it as a ZIP, there is no need to unzip it.\n2. In Blender, open **Edit → Preferences → Get Extensions → menu (˅) → Install from Disk**.\n3. Select the ZIP, enable **Tweenery**, then open **3D Viewport → N → Tweenery** (the same tab also appears in the **Graph Editor** and **Dope Sheet** sidebars).\n4. Select an animated armature or object, go to a frame between two keys and pick a slider such as **Tween** or **Blend to Neighbor** under **Sliders**.\n5. Drag the slider (or hold **Alt + 1…6** in the viewport and move the mouse) to create a new inbetween key, then switch on **Onion Skin** to see the frames before and after.\n\nThe release bundle targets Windows x64 with Blender 4.2 or later. Tweenery only writes regular keyframes, so every result can be undone with **Ctrl Z** and keeps working in a file opened on a machine without the add-on.\n\n---\n\n## What Tweenery does\n\nBlocking a shot is the fun part. The long part comes after: breakdowns, inbetweens, favouring poses, softening a stiff arc, fixing a foot that pops, stretching a hold by four frames and then cleaning a mocap curve that looks like a seismograph. In stock Blender each of those jobs means a trip into the Graph Editor and a lot of handle dragging.\n\nTweenery is a Blender animation add-on that gives you animator tools for that whole polish stage:\n\n- **Tween and blend sliders** create breakdowns and inbetweens in one drag: favour the previous or next key, blend toward a neighbour, push or pull a pose, ease in and out.\n- **Graph Editor helpers** smooth noisy F-curves, decimate dense keys, clean redundant keyframes and match tangents, so curves stay light and readable.\n- **Onion skin ghosting** shows mesh ghosts of past and future frames right in the 3D viewport, coloured and faded by distance.\n- **Retiming tools** insert or remove frames, space keys evenly, scale a range and stagger bones for overlapping action.\n- **A pose clipboard** copies and pastes poses, pastes them mirrored and keeps eight pose slots per character.\n- **Quick motion paths** draw arcs for selected bones around the current frame with one click, so you can check spacing at a glance.\n\nEverything lives in one sidebar tab, so keyframe animation in Blender feels closer to a dedicated animation package without leaving your scene.\n\n### Who it is for\n\n- **Character animators** who block in stepped mode, then need fast breakdowns, inbetweens and spline polish.\n- **Game animators** working on cycles, attacks and locomotion, where clean F-curves and exact timing matter.\n- **Motion designers** who animate cameras, props and UI elements and want easing and retiming without handle juggling.\n- **Mocap cleaners** who smooth and decimate captured data before handing it to a game engine.\n- **Students** who want to learn timing and spacing in Blender with immediate visual feedback from onion skins and motion paths.\n\n---\n\n## Features\n\n### Tween and blend sliders\n- **Tween** places the current frame between the previous and next keys; 0 is halfway, -100 copies the previous pose, +100 copies the next.\n- **Blend to Neighbor** pulls selected channels toward the neighbouring key, perfect for favouring a pose.\n- **Push / Pull** exaggerates or relaxes the current pose relative to its neighbours.\n- **Ease** shapes an S-curve between two keys for smooth ease in and ease out on a whole range.\n- **Blend to Default** returns bones to their rest values gradually, **Blend to Frame** blends toward a pinned reference frame.\n- **Blend Offset** moves a whole selected range together so the curve shape is kept.\n- Overshoot past ±100 when you need it, 5% snapping with **Ctrl**, and a live percentage readout in the header.\n- Works in the 3D Viewport, the Graph Editor and the Dope Sheet, on bones and on objects.\n\n### Graph Editor helpers\n- **Smooth** (gaussian) and **Gentle Smooth** for animation curves, with strength and iterations.\n- **Low-pass filter** for mocap cleanup that removes jitter but keeps the big motion.\n- **Decimate** by ratio or by error threshold, with a live key count before and after.\n- **Clean Keys** removes keys that do not change the curve; **Match Slopes** aligns tangents with neighbours.\n- **Scale from Neighbor**, **Time Offset** and **Flatten Handles** for quick curve shaping.\n- A **Curve Report** box: channels, keys before and after, maximum deviation in frames and values.\n\n### Onion skin and ghosting\n- Mesh ghosts of the frames **before** and **after** the current frame, drawn in the 3D viewport.\n- Range, frame step or **keyframes only** mode, so blocking poses show up clearly.\n- Separate colours for past and future, opacity falloff by distance and **In Front** drawing.\n- Per-object or per-collection onion skin, with an automatic refresh when you scrub the timeline.\n\n### Retiming and spacing\n- **Insert Frames** and **Remove Frames** at the playhead to push or pull everything after it.\n- **Retime Range** scales the selected keys to a new length; **Space Evenly** distributes keys at equal intervals.\n- **Stagger** offsets selected bones by a set number of frames for overlapping action and follow-through.\n- **Hold** duplicates the current pose a few frames later for a moving hold.\n- **Snap to Frames** fixes subframe keys, and **Stepped Preview** toggles ones, twos or threes for a quick blocking check.\n\n### Pose clipboard\n- **Copy Pose** and **Paste Pose**, plus **Paste Flipped** that mirrors left and right using standard bone naming.\n- **Eight pose slots** per character with thumbnails and names, stored inside the .blend file.\n- **Paste Relative** applies the difference between two poses, and **World Space Copy** keeps feet and hands planted.\n\n### Motion paths\n- One-click **motion paths** for selected bones, head or tail, in a range around the current frame.\n- Frame dots, highlighted keyframes and optional frame numbers to check arcs and spacing.\n- **Auto Update** after each edit and quick colour presets per bone group.\n\n---\n\n## Screenshots\n\n**Tween sliders**: a breakdown key created at frame 22 with Tween at -35%, ghosts of the neighbouring keys shown in the viewport.\n\n<p align=\"center\"><img src=\"docs/01-tween-sliders.png\" alt=\"Tweenery tween and blend to neighbor sliders in Blender\" width=\"100%\"></p>\n\n**Graph Editor smoothing**: a noisy mocap curve cleaned with the low-pass filter and decimated from 312 to 46 keys.\n\n<p align=\"center\"><img src=\"docs/02-graph-editor-smooth.png\" alt=\"Tweenery F-curve smoothing in the Blender Graph Editor\" width=\"100%\"></p>\n\n**Onion skin**: three past and three future frames of a jump, coloured and faded by distance.\n\n<p align=\"center\"><img src=\"docs/03-onion-skin.png\" alt=\"Tweenery onion skin ghosting in Blender\" width=\"100%\"></p>\n\n**Retiming in the Dope Sheet**: a hold stretched by four frames and arm bones staggered for overlap.\n\n<p align=\"center\"><img src=\"docs/04-retime-dope-sheet.png\" alt=\"Tweenery retiming tools in the Blender Dope Sheet\" width=\"100%\"></p>\n\n**Pose clipboard**: copy a pose, paste it flipped and keep eight named pose slots per character.\n\n<p align=\"center\"><img src=\"docs/05-pose-clipboard.png\" alt=\"Tweenery pose clipboard in Blender\" width=\"100%\"></p>\n\n**Motion paths**: the hip arc of a jump with frame dots and keyframes highlighted.\n\n<p align=\"center\"><img src=\"docs/06-motion-paths.png\" alt=\"Tweenery motion paths in Blender\" width=\"100%\"></p>\n\n**Preferences**: slider shortcuts, overshoot and onion skin defaults.\n\n<p align=\"center\"><img src=\"docs/07-preferences.png\" alt=\"Tweenery add-on preferences\" width=\"100%\"></p>\n\n---\n\n## Your first polish pass\n\n1. **Block it.** Key your main poses (contact, down, passing, up) on a character rig. Turn on **Stepped Preview → Twos** in the Tweenery tab to judge timing.\n2. **Break it down.** Go to a frame between two poses, choose **Tween** and drag toward the pose you want to favour. Repeat for each breakdown.\n3. **Check arcs.** Click **Motion Paths → Selected Bones**. Wobbly arcs show up instantly; fix them with **Blend to Neighbor** on the offending frames.\n4. **Watch spacing.** Enable **Onion Skin** with **Keyframes only** and a step of 2. Ghosts bunch up where the motion eases and spread out where it is fast.\n5. **Retime.** Select the hold, use **Insert Frames** (+4) to let the pose breathe, and **Stagger** the arm chain by 2 frames for overlap.\n6. **Spline and clean.** Switch keys to Bezier, open the Graph Editor and run **Gentle Smooth** on the noisy channels, then **Clean Keys** to drop redundant keys.\n7. **Save poses.** Store the best key poses in the **Pose Clipboard** slots so you can reuse them in the next shot, flipped if needed.\n\n---\n\n## Panel reference\n\n| Section | Main controls | What they do |\n|---|---|---|\n| **Sliders** | Tween, Blend to Neighbor, Push / Pull, Ease, Blend to Default, Blend Offset | Create breakdowns and inbetweens on selected bones or objects |\n| **Curves** | Smooth, Gentle Smooth, Low-pass, Decimate, Clean Keys, Match Slopes | Clean and simplify F-curves in the Graph Editor |\n| **Onion Skin** | Before / After, Step, Keyframes only, Colours, Opacity, In Front | Show ghosts of nearby frames in the 3D viewport |\n| **Retime** | Insert / Remove Frames, Retime Range, Space Evenly, Stagger, Hold, Snap | Change timing without touching poses |\n| **Pose Clipboard** | Copy, Paste, Paste Flipped, Paste Relative, 8 slots | Reuse and mirror poses across frames and shots |\n| **Motion Paths** | Selected Bones, Head / Tail, Range, Frame numbers, Auto Update | Visualise arcs and spacing |\n| **Preferences** | Slider shortcuts, overshoot, snapping step, default colours | Tailor the add-on to your workflow |\n\n---\n\n## FAQ\n\n**Does Tweenery change my rig?**\nNo. It only reads and writes keyframes on the channels you select. Constraints, drivers and bone hierarchies are left alone.\n\n**Will the animation play without the add-on?**\nYes. Every result is a normal Blender keyframe. Onion skins and motion path colours are display only.\n\n**Does it work with objects, not only armatures?**\nYes. Sliders, curve tools and retiming work on any animated object, camera or shape key channel. Pose tools need an armature.\n\n**Can I use the sliders with shortcuts?**\nYes. Hold **Alt + 1…6** in the viewport, Graph Editor or Dope Sheet and move the mouse left or right. Shortcuts can be changed in Preferences.\n\n**Does onion skin slow down playback?**\nGhosts are cached per frame and refreshed only when keys change. On heavy characters use **Keyframes only** or a larger step.\n\n**Can I clean motion capture with it?**\nYes. The low-pass filter and decimate tools are designed for dense mo"
+    },
+    "brief": {
+      "summary": "Tweenery 是一款辅助制作和打磨关键帧动画的 Blender 插件。",
+      "problem": "减少制作中间帧、调整动画节奏和清理曲线时的重复操作。",
+      "highlights": [
+        "可以用滑块在两个关键帧之间创建中间姿势。",
+        "可以显示前后帧的影像，检查动作衔接。",
+        "可以平滑动作捕捉曲线，减少多余关键帧。"
+      ],
+      "target_users": [
+        "角色动画师",
+        "游戏动画师",
+        "动作捕捉数据处理人员"
+      ],
+      "why_trending": "本周首次收录，已有 102 个 Star，近期有代码推送。",
+      "caveat": "发布包面向 Windows x64，需要 Blender 4.2 或更高版本。",
+      "category": "动画",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "veymasriahrad1987/tweenery-anim",
+      "score": 90,
+      "category": "动画",
+      "reason": "提供 Blender 动画插帧与曲线工具",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 100,
+      "ranking_score": 60.0,
+      "direct_use": "Blender 动画师可调整插帧、曲线、时间和姿势。",
+      "evidence": "Animator toolkit for Blender: tween and blend-to-neighbor sliders, ease curves, F-curve smoothing, onion skin ghosting, retiming, pose clipboard and motion paths in one sidebar tab."
+    }
+  },
+  {
+    "repository": {
+      "rank": 17,
+      "full_name": "hypit-ai/hypit",
+      "url": "https://github.com/hypit-ai/hypit",
+      "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
+      "language": "TypeScript",
+      "total_stars": 33092,
+      "forks": 3910,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agentic-ai",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "compiler",
+        "dsl",
+        "ffmpeg",
+        "generative-ai",
+        "llm",
+        "markup-language",
+        "monorepo",
+        "plugin-system",
+        "programming-language",
+        "text-to-video",
+        "typescript",
+        "video",
+        "video-automation",
+        "video-clone",
+        "video-editing",
+        "video-generation"
+      ],
+      "license_name": "",
+      "created_at": "2026-07-29T18:49:19Z",
+      "updated_at": "2026-12-10T14:35:40Z",
+      "pushed_at": "2026-12-10T14:22:50Z",
+      "open_issues": 130,
+      "homepage": "https://hypit.ai",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/public/hypit-logo-light.svg\">\n    <img alt=\"Hypit\" src=\"./docs/public/hypit-logo-dark.svg\" width=\"400\" height=\"122\">\n  </picture>\n</p>\n\n<h3 align=\"center\">Clone any viral video with AI agents</h3>\n<p align=\"center\">1 command, 100 variants, 100M views.</p>\n\n<p align=\"center\">\n  <a href=\"https://hypit.ai\"><strong>Demo</strong></a>\n  &nbsp;&bull;&nbsp;\n  <a href=\"https://hypit.ai/quickstart/\"><strong>Quickstart</strong></a>\n  &nbsp;&bull;&nbsp;\n  <a href=\"https://hypit.ai/guide/develop/\"><strong>Develop</strong></a>\n  &nbsp;&bull;&nbsp;\n  <a href=\"./README.zh-CN.md\"><strong>简体中文</strong></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/229030\"><img alt=\"Trendshift #1 Repository of the Day\" src=\"https://trendshift.io/api/badge/trendshift/repositories/229030/daily\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/229030\"><img alt=\"Trendshift #1 TypeScript Repository of the Day\" src=\"https://trendshift.io/api/badge/trendshift/repositories/229030/daily?language=TypeScript\"></a>\n  <a href=\"https://trendshift.io/repositories/229030?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-229030\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/229030/weekly?language=TypeScript\" alt=\"hypit-ai/hypit | Trendshift TypeScript Weekly\" width=\"250\" height=\"55\"></a>\n</p>\n\n<p align=\"center\">\n  <img alt=\"Stars\" src=\"https://img.shields.io/github/stars/hypit-ai/hypit?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars\">\n  <a href=\"./package.json\"><img alt=\"Node 22.15+\" src=\"https://img.shields.io/badge/Node.js-22.15%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white\"></a>\n  <a href=\"./package.json\"><img alt=\"pnpm 10.33\" src=\"https://img.shields.io/badge/pnpm-10.33-F69220?style=flat-square&logo=pnpm&logoColor=white\"></a>\n  <a href=\"./package.json\"><img alt=\"TypeScript 5.9\" src=\"https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white\"></a>\n  <a href=\"./LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/badge/License-Apache--2.0%20with%20conditions-E3B341?style=flat-square\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://hypit.ai\"><img alt=\"Visit our website\" src=\"https://img.shields.io/badge/Visit%20our%20website-DF3C68?style=for-the-badge&logo=hypit&logoColor=white\"></a>\n  <a href=\"https://discord.gg/85hnyQnxpn\"><img alt=\"Join our Discord\" src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\"></a>\n  <a href=\"https://t.me/hypitai\"><img alt=\"Join our Telegram\" src=\"https://img.shields.io/badge/Join%20our%20Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white\"></a>\n  <a href=\"https://x.com/hypitai\"><img alt=\"Follow @hypitai on X\" src=\"https://img.shields.io/badge/Follow%20%40hypitai-000000?style=for-the-badge&logo=x&logoColor=white\"></a>\n</p>\n\n<p align=\"center\">\n  ⭐ <em>Help more people find Hypit and grow the community. Star this repo!</em>\n</p>\n\n## Hypit\n\nHypit gives AI agents (Claude Code, Codex...) a language and system to create video. Drop in a video, and your agent clones it as a complete workflow: footage, captions, B-roll and effects, all anchored to words instead of seconds.\n\n**To be clear:** cloning a video is the fastest way in, not the only one. You can start from our templates, or just describe the video you want and your agent writes the workflow from scratch. Generation models are optional too: a workflow can compile captions, motion graphics and code-rendered visuals into a finished video without calling a generation model or incurring its service charges.\n\n![SVML source and live video preview](https://github.com/user-attachments/assets/981c28e8-ddab-4164-85bc-03b5d71275dc)\n\n<p align=\"center\"><em>SVML source on the left, with the corresponding video rendered live on the right.</em></p>\n\n## Install once\n\n```bash\nnpx skills add hypit-ai/hypit -g\n```\n\nThis installs the Skill. On first use, your agent checks for the Hypit executable and helps prepare\nit if needed. Your video project can live anywhere.\n\nHypit is free to use; your Coding Agent and model services have their own accounts and charges.\nHypiHub is our recommended hosted model service. You can also use your own API or local models;\ntell your agent the service name and API documentation so it can set up the appropriate connection.\n\n[Agent environments and entry partners](./docs/guide/agents.md) ·\n[Model and deployment services](./docs/guide/service-partners.md)\n\n## Examples\n\n### UGC\n\n[Generation source](examples/ranking-football/reference.svml) · [Run and production notes](examples/ranking-football/README.md)\n\n<table>\n  <tr>\n    <th width=\"16%\">Reference</th>\n    <td width=\"28%\"></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/f573bdac-62da-4b5d-825d-54d5880a7026\" controls muted></video></td>\n    <td width=\"28%\"></td>\n  </tr>\n  <tr>\n    <th width=\"16%\">Clones</th>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/3ffd9951-e423-4a48-ad8f-5c596627be69\" controls muted></video></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/eb62372d-2464-4a4b-83ee-41e227f99a8e\" controls muted></video></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/9ba050f6-355d-460c-b684-7344cf49c051\" controls muted></video></td>\n  </tr>\n  <tr>\n    <td colspan=\"4\"><p><b>\"GOAT DEBATE\"</b> — a 20-second football tier list that puts Ronaldo in D and Messi in S. Two Seedance 2 Mini 720p trolling A-rolls, a 2K goth girl portrait and ten 1K brain-rot B-rolls by GPT Image 2, WhisperX word alignment, a sound-synced ranking board, color-box karaoke captions, buttery-smooth animation and catchy background music, concurrently rendered in 64 headless Chromium processes.</p><p>Three clones included: swap the narrator to banana cat, flip the rankings and Ronaldo becomes GOAT, or replace all players with tech founders — same viral structure, different viral video.</p><p>Total cost: <b>$1.15</b>.</p></td>\n  </tr>\n</table>\n\n### Podcast\n\n[Generation source](examples/podcast/reference.svml) · [Run and production notes](examples/podcast/README.md)\n\n<table>\n  <tr>\n    <th width=\"16%\">Reference</th>\n    <td width=\"28%\"></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/22df72b8-4831-4eb6-957d-676ae9b04f2d\" controls muted></video></td>\n    <td width=\"28%\"></td>\n  </tr>\n  <tr>\n    <th width=\"16%\">Clones</th>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/9c14c5ae-bd12-4961-9d57-a46d3a2154c6\" controls muted></video></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/f44c653b-f520-4715-9530-4c2f42114387\" controls muted></video></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/92f9bf8b-4f83-4d9b-a0e8-ca27fab2cc94\" controls muted></video></td>\n  </tr>\n  <tr>\n    <td colspan=\"4\"><p><b>\"DAILY CREATINE\"</b> — an 18-second podcast clip where a muscle barbie forces creatine on a skinny college kid. Three confrontational A-rolls and an aspirational lifestyle B-roll by Seedance 2 Mini 720p, two 2K AI character portraits and three 1K montage panels by GPT Image 2, WhisperX word alignment, split-screen interview layout, speaker-aware karaoke captions, a product-handoff moment and background music, concurrently rendered in 64 headless Chromium processes.</p><p>Three clones included: swap both hosts to Pepe and Doge arguing about doggy arms, replace the creatine with retinol where a pretty boy roasts a tomboy's pores, or ditch the physical product for a CheatGPT app where a himbo jock out-GPAs a PhD student — same podcast format, three ad verticals.</p><p>Total cost: <b>$1.07</b>.</p></td>\n  </tr>\n</table>\n\n### Street Interview\n\n[Generation source](examples/interview/reference.svml) · [Run and production notes](examples/interview/README.md)\n\n<table>\n  <tr>\n    <th width=\"16%\">Reference</th>\n    <td width=\"28%\"></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/666ad535-3231-44fb-b9bc-271817ae79de\" controls muted></video></td>\n    <td width=\"28%\"></td>\n  </tr>\n  <tr>\n    <th width=\"16%\">Clones</th>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/c39a0425-2dcb-4709-b894-6a9423d351e3\" controls muted></video></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/8f71552c-0ad1-4d29-8c4e-3b937ab7c887\" controls muted></video></td>\n    <td width=\"28%\"><video src=\"https://github.com/user-attachments/assets/d9cab2e7-e08b-48ef-8d25-bc28ca9efc17\" controls muted></video></td>\n  </tr>\n  <tr>\n    <td colspan=\"4\"><p><b>\"NICE RIDE\"</b> — a 26-second street interview where a mob wife drops three rules for making her first million. Three A-rolls by Seedance 2 Mini 720p, one 2K AI character portrait by GPT Image 2, WhisperX word alignment, head-tracked speaker-colored captions driven by face bounding boxes from Google Video Intelligence and YOLOv8 AnimeFace, a sound-synced emoji reveal board with color flashes and reveal sound effects, plus background music, concurrently rendered in 64 headless Chromium processes.</p><p>Three clones included: swap hosts to Wojak and Chad, translate everything to Spanish with exactly the same punchlines, or swap the Lambo for an F1 car where Ada explains to Leon how driving Uber led to an accidental Grand Prix win — same three-stage reveal, distinct street-interview remixes.</p><p>Total cost: <b>$1.09</b>.</p></td>\n  </tr>\n</table>\n\n## Use the Hypit skill\n\nThe `/hypit` skill is available to coding agents. Start a session in any empty or existing project\ndirectory and ask it to create videos for you:\n\n```text\n/hypit Clone this video: /path/to/video.mp4, and replace the ranking content with a comparison of Hypit (official website: hypit.ai) with other AI video products.\n```\n\nOr start without a reference video:\n\n```text\n/hypit Make a ranking video that puts Hypit in S tier.\n```\n\nYour agent can check the environment, request the credentials the video needs, generate the material, and build the finished composition.\n\n### **👉 [Get 100 FREE AI Avatars with unique voices](https://drive.google.com/drive/u/2/folders/18J9Fz7mkU3OQNJ-2Res3eIyFQ2cemIK5)**\n\n## Why Hypit\n\n- **Clone any video:** drop in a video, get the whole workflow — footage, captions, B-roll, effects. Not a script breakdown.\n- **One workflow, 100 variants:** reuse the composition and existing material; generate the parts that change.\n- **Pluggable components:** swap the host without touching the captions. Use an installed package, adapt an example, or write your own.\n- **Open source:** no Hypit seat pricing, per-render fees or added watermark. Model-service usage is billed by the service you choose.\n\n## What Hypit Can Build\n\nDrop in a video and your agent clones the whole workflow — or describe what you want and it writes one from scratch. Either way you get an editable, re-runnable composition, not a one-off render.\n\n- **Paid social ads** — clone a winning ad from the Meta Ad Library, swap in your product, ship 50 hook variants the same day. When it fatigues in two weeks, re-run with fresh openings; the body never changes.\n- **Viral clones** — any TikTok, Reel, or Short becomes a template. Swap the host, the hook, the product, the language, the aspect ratio.\n- **TikTok Shop and affiliate videos** — one format that converts, a new SKU every day. Swap the product, the price, the CTA; the structure that worked stays untouched.\n- **AI UGC and talking heads** — narration, word-level captions, B-roll, comment stickers, beat-synced cuts, all wired automatically.\n- **Podcast and interview clips** — split-screen layouts, speaker-aware captions, reaction overlays.\n- **Code-rendered videos** — visuals driven entirely by front-end code, rendered loca"
+    },
+    "brief": {
+      "summary": "Hypit 是一个让 AI 智能体制作和改编视频的工具。",
+      "problem": "减少复刻视频时逐项处理画面、字幕和效果的工作。",
+      "highlights": [
+        "可以参考现有视频，替换人脸、文字和补充画面",
+        "可以从模板或文字描述出发制作视频",
+        "可以用一条命令生成多个视频版本"
+      ],
+      "target_users": [
+        "视频创作者",
+        "短视频运营人员"
+      ],
+      "why_trending": "项目累计获得 33092 个 Star，近期有代码推送，本周首次收录。",
+      "caveat": "模型服务可能收费；许可证附有条件，使用前需查看。",
+      "category": "创作者自动化",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "hypit-ai/hypit",
+      "score": 90,
+      "category": "创作者自动化",
+      "reason": "自动化替换视频元素并批量生成版本",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0,
+      "direct_use": "视频创作者可批量替换人脸、台词和补充画面，生成视频变体。",
+      "evidence": "Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views."
+    }
+  },
+  {
+    "repository": {
+      "rank": 4,
+      "full_name": "loopx-project/loopx",
+      "url": "https://github.com/loopx-project/loopx",
+      "description": "The control plane for 24/7 always-on agents. Turn long-horizon goals into verifiable results across Codex, Claude Code, and custom runtimes—from local SQLite to team scale.",
+      "language": "Python",
+      "total_stars": 6838,
+      "forks": 650,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agent-control-plane",
+        "agent-harness",
+        "agentic-software",
+        "ai-agents",
+        "always-on-agents",
+        "auto-research",
+        "autonomous-agents",
+        "claude-code",
+        "codex",
+        "context-engineering",
+        "local-first",
+        "long-horizon-agents",
+        "multi-agent",
+        "rsi"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-05-31T14:58:56Z",
+      "updated_at": "2026-12-10T10:30:52Z",
+      "pushed_at": "2026-12-10T14:39:01Z",
+      "open_issues": 259,
+      "homepage": "https://loopx-project.github.io/loopx/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<h1 align=\"center\">LoopX 2.0</h1>\n\n<a href=\"https://trendshift.io/repositories/102379\"><img src=\"https://trendshift.io/api/badge/repositories/102379\" alt=\"LoopX — #1 on GitHub Trending, tracked by Trendshift\" width=\"220\" height=\"48\"></a>\n\n**Start with one goal. Keep long-running agent work verifiable.**\n\nTell your agent what you want to accomplish. LoopX preserves goals,\nprogress, decisions and verifiable results so work can continue across sessions.<br>\n<sub>An open, harness-neutral control plane for 24/7 always-on agents across Codex, Claude Code, DeepSeek Harness and other runtimes—scaling from local SQLite workflows to multi-agent teams.</sub>\n\n[![Release](https://img.shields.io/github/v/release/loopx-project/loopx?color=brightgreen)](https://github.com/loopx-project/loopx/releases/latest) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![TypeScript core](https://img.shields.io/badge/core-TypeScript-3178C6?logo=typescript&logoColor=white)](docs/architecture/rfcs/typescript-control-plane-migration-v0.md) [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)\n\n[![Local-first state](https://img.shields.io/badge/local--first-state-brightgreen.svg)](docs/public-private-boundary.md) [![Loop Agents](https://img.shields.io/badge/status-loop%20agents%20supported-brightgreen.svg)](docs/product/release-readiness.md) [![GitHub contributors](https://img.shields.io/github/contributors-anon/loopx-project/loopx?color=blue)](https://github.com/loopx-project/loopx/graphs/contributors) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/XmGgQyCFZd) [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/loopx-project/loopx)\n\n[Get started](#quick-start) · [Why LoopX](#why-loopx) · [24/7 Always-On](#always-on-agents) · [See it in action](#see-loopx-in-action) · [Evidence](#evidence) · [Contribute](#contributing) · [Docs](https://loopx-project.github.io/loopx/docs/) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)\n\n</div>\n\nhttps://github.com/user-attachments/assets/6d459488-4834-40ef-90bc-d6649c4f0ef1\n\n<p align=\"center\"><sub><b>60-second overview</b> — one sentence sets a long-horizon goal across Codex, Claude Code, Gemini &amp; DeepSeek; LoopX keeps Todos, replanning, human sign-off, and 3% first-read session recovery verifiable across 200+ hour runs (community film by <a href=\"https://x.com/lemomo_ai\">@lemomo_ai</a> · <a href=\"#see-loopx-in-action\">more product recordings below</a>).</sub></p>\n\n---\n\n<a id=\"quick-start\"></a>\n\n## Start with one goal\n\n**1. Install LoopX once.** Requires Python 3.11+ and\nNode.js 24.21.0+ (Node.js 24 LTS).\n\n```bash\npython3 -m pip install --upgrade loopx && loopx workflow-skills --install\n```\n\n[Install options and upgrades](docs/guides/installing-loopx.md)\n\n**2. Tell your Agent the outcome.** Restart your Agent host, open your project,\nthen send one natural-language goal:\n\n```text\n$loopx speed up this project's slowest workflow; compare approaches and verify the gains\n```\n\nLoopX turns that into a visible plan, decisions that need you, and verification\nas needed. Claude Code uses `/loopx <complex task>`; see\n[host setup](#start-from-your-agent) for other runtimes. Prefer a guided first\nrun? [Choose a task below](#try-loopx).\n\n## 📰 News\n\n<!-- Curate major product/architecture releases, research findings, consequential\n     engineering lessons and substantive community milestones. Each needs a public\n     source and a distinct reader takeaway; version bumps or PR merges alone are\n     not news. Keep both languages aligned, newest first, using verified publication\n     dates (UTC). -->\n\n- **2026-11-01 · 📘 [Progressive context delivery for 24/7 agents](https://loopx-project.github.io/loopx/blog/context-delivery/)** — Compaction-cycle structured deltas and progressive views cut control-plane bytes across 213 model-facing wakes (`32.5%` single-layer progressive view; `3.0%` body / `5.0%` CLI stacked first-read entry across 112 in-cycle continuations) while preserving lossless baseline recovery.\n- **2026-10-25 · 🤝 [Long-horizon agent research: collaborators welcome](https://loopx-project.github.io/loopx/blog/edgebench-feedback-and-memory/)** — Exploring **breakthroughs in long-horizon outcomes under equal budgets**, through feedback, replanning and reproducible evaluation on EdgeBench and real-world tasks. Academic labs and industry teams are welcome to collaborate, comparing outcomes and total cost. [Discuss collaboration](https://github.com/loopx-project/loopx/discussions).\n- **2026-10-20 · 🚀 [LoopX 2.0](https://github.com/loopx-project/loopx/releases/tag/v2.0.0)** — A shared TypeScript state layer and long-horizon research workbench. [Migration guide](docs/product/releases/v2.0.0.md) · [Engineering story](https://loopx-project.github.io/loopx/blog/typescript-control-plane-refactor/).\n- **2026-10-14 · 🤖 [Agentic software](https://loopx-project.github.io/loopx/blog/semantic-software-development/)** — Connecting goals, evidence and human feedback to engineering delivery.\n- **2026-10-02 · 🧠 [Long-horizon bootstrapping & RSI](https://loopx-project.github.io/loopx/blog/long-horizon-rsi/)** — Four months of developing LoopX with LoopX: public project history and a design perspective on system-level self-improvement.\n- **2026-09-18 · 🧪 [LoopX × LHTB](https://loopx-project.github.io/loopx/benchmarks/lhtb/)** — A 46-task, same-model study provides empirical support for **trading more compute for better outcomes**: LoopX 1.0.3 Heartbeat continued runs reach mean reward 17.3% above Plain Codex and 10.6% above native Goal.\n- **2026-09-06 · 🎉 [LoopX 1.0](https://github.com/loopx-project/loopx/releases/tag/v1.0.0)** — A Personal Agent Workspace to follow agent work, act on decisions, and inspect delivered results across sessions. [Workspace guide](https://github.com/loopx-project/loopx/blob/v1.0.0/docs/guides/personal-workspace-user-guide.md).\n- **2026-08-02 · ⏱️ [200+ hour trajectories shared on X](https://x.com/huangruiteng/status/2083904257494024425)** — Early owner-run examples spanning 200+ elapsed hours drew broad attention on X, showing work across execution, waits, human decisions and recovery. [Trajectories and limits](#open-source-issue-fix).\n\n[All releases](https://github.com/loopx-project/loopx/releases)\n\n<a id=\"how-it-works\"></a>\n\n## Why LoopX\n\nYou should not have to learn LoopX internals before the first useful action.\nThe default path is goal-first: describe the outcome, let the Agent prepare the\nplan, and inspect the machinery only when a decision or debugging need calls\nfor it.\n\nAn agent can finish a task in one session. Long-running work is harder:\nobjectives change, owner decisions appear, evidence goes stale, and agents\nhand work to peers. A timer can keep a loop running without making it useful.\n\n- **Continue without starting over.** Keep the Goal, accepted requirements,\n  decisions and evidence across sessions and restarts.\n- **[Coordinate without dropping context.](https://loopx-project.github.io/loopx/blog/agent-facing-kanban/#walkthrough)** Connect delegated work, dependent\n  artifacts, review and returned results while keeping responsibility explicit.\n- **Judge progress by what changed.** Inspect deliverables, supporting and\n  refuting evidence, costs and the next decision—not just activity.\n\nYour Agent runtime supplies the model and tools. LoopX’s durable state layer\npreserves goals, acceptance, decisions, ownership and evidence across sessions\nand runtimes for engineering, research and operations. Agents and people use\nthose facts to reassess what to do next. Human authorization still governs\nprotected actions.\n\n<a id=\"learn-loopx\"></a>\n\n| What you want to do | Start here |\n| --- | --- |\n| Keep a coding or research agent working across sessions | [Install and start](#quick-start) |\n| Manage personal projects, schedules and decisions in one place | [Personal Agent Workspace](#meet-the-personal-agent-workspace) |\n| Wire up a 24/7 always-on agent without hand-rolling infra | [24/7 Always-On Agent Control Plane](#always-on-agents) |\n| Let agents collaborate and deliver verifiable results | [Agent collaboration guide](docs/product/use-cases/cross-runtime/README.md) |\n\nLoopX keeps the durable work state in one compact layer:\n\n<picture>\n  <source media=\"(max-width: 640px)\" srcset=\"docs/assets/harness-neutral.en.mobile.svg\">\n  <img src=\"docs/assets/harness-neutral.en.svg\" alt=\"Your harness runs the turn. LoopX carries the work.\" width=\"1200\">\n</picture>\n\nAgent runtimes execute the work. LoopX keeps the state that lets engineering,\nresearch, discovery, and operations loops continue across runs. It is not\nanother agent framework or a provider-specific orchestration runtime.\n\n<details>\n<summary>Advanced: how the control layer works and where it fits</summary>\n\n<picture>\n  <source media=\"(max-width: 640px)\" srcset=\"docs/assets/control-plane-board.en.mobile.svg\">\n  <img src=\"docs/assets/control-plane-board.en.svg\" alt=\"Advanced view of a governed state transition, not just a timer.\" width=\"1200\">\n</picture>\n\nA useful mental model is an\n**[agent-native Kanban for long-running work](docs/development/control-plane-course/00-concept-primer.md)**.\nCards carry identity, authority, evidence, and continuation. Moves are validated\noperators such as claim, gate, monitor, and writeback. The board is a\nprojection; LoopX state remains the source of truth.\n\nRegistered agents are peers. Claims, leases, task boundaries, capabilities, and\ntyped continuation decide who acts next; no durable leader identity is\nrequired.\n\nLoopX is useful when you run:\n\n- multi-day engineering, research, benchmark, or experiment objectives;\n- issue and PR loops that must preserve scope, evidence, and review state;\n- recurring heartbeat or monitor work;\n- projects with owner, safety, publication, or private-data gates;\n- peer-agent teams where ownership, leases, and handoff matter;\n- creator, research, or operations workflows whose progress must remain\n  legible to a non-engineering operator.\n\nLoopX is not an autonomous production controller. Dangerous permissions,\npublishing, production writes, and final ownership stay with the human.\n\n</details>\n\n<a id=\"always-on-agents\"></a>\n\n### Building 24/7 Always-On Agents Without Hand-Rolling the 5 Subsystems\n\n[Anthropic's *Building always-on agents*](https://claude.com/resources/articles/building-always-on-agents)\nnotes that effective persistent agents spend most of their wall-clock life\nasleep at zero tokens and wake for bounded runs across five surrounding\nsubsystems: **Event Inbox**, **Timers**, **Memory**, **Permissions**, and an\n**Outbox**. In practice, teams often re-build fragile glue—cron scripts, JSON\nqueues, prompt compaction, and ad-hoc approval checks—for every agent host, only\nto hit silent staleness, duplicate writes, or noisy status spam by week two.\n\nLoopX packages that open, harness-neutral control layer so the runtimes you\nalready use (Codex CLI, Claude Code, DeepSeek Harness, or custom runners) can\noperate 24/7 with explicit durability and human gates:\n\n| Always-on primitive | LoopX control-plane subsystem | What it prevents in multi-week runs |\n| --- | --- | --- |\n| **Event Inbox** | Single-flight **Goal / Todo / Hard Lease** queue, async app inbox, and connected Lark / GitHub listeners | Duplicate workers mutating the same repo state; dropped human inputs mid-run |\n| **Timers & Wakeups** | **Guarded Heartbeat** and safe recurring presets (`daily-triage`, `changelog-draft`, `pr-watch`; inspect via `loopx preset list`) | Blind cron loops burning tokens when nothing changed or a gate is still waiting on a human |\n| **Memory & Compaction** | [`Decision Context`](loopx/capabilities/decision_context/README.md) source tracking, compaction-cycle **Progressive + Delta** [`context_delivery`](https://loopx-project.github.io/loopx/blog/context-delivery/) (`32.5%` vi"
+    },
+    "brief": {
+      "summary": "LoopX 帮助 AI 智能体跨会话持续执行长期任务。",
+      "problem": "减少长期任务中目标、进度和决策丢失，让成果有据可查。",
+      "highlights": [
+        "可以让编码或研究任务跨会话继续",
+        "可以查看任务计划、决策和验证依据",
+        "可以协调多个智能体分工和交接"
+      ],
+      "target_users": [
+        "AI 编程工具用户",
+        "智能体开发者",
+        "研究团队"
+      ],
+      "why_trending": "本周首次收录，已有 6838 Star，近期仍有代码更新。",
+      "caveat": "安装需要 Python 3.11 及以上和 Node.js 24.21.0 及以上。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "loopx-project/loopx",
+      "score": 90,
+      "category": "Harness / Jev",
+      "reason": "提供持续运行 Agent 的控制平面",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0,
+      "direct_use": "开发者可管理持续运行的 Agent，将长期目标交给不同运行时执行。",
+      "evidence": "The control plane for 24/7 always-on agents. Turn long-horizon goals into verifiable results across Codex, Claude Code, and custom runtimes—from local SQLite to team scale."
+    }
+  }
+]
