@@ -1,0 +1,576 @@
+[
+  {
+    "repository": {
+      "rank": 2,
+      "full_name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "language": "TypeScript",
+      "total_stars": 9411,
+      "forks": 595,
+      "stars_today": 1926,
+      "source": "trending",
+      "history_label": "热度再升",
+      "star_gain": 5172
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "launch-video",
+        "motion-design",
+        "remotion"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-09-28T22:57:22Z",
+      "updated_at": "2026-12-22T06:52:13Z",
+      "pushed_at": "2026-12-19T21:40:49Z",
+      "open_issues": 43,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<h1 align=\"center\">\n  <a href=\"https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4\">\n    <img src=\"https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif\" alt=\"Cinetic v3 · Motion design for coding agents. A wall of moving pictures folds into the Cinetic mark.\" width=\"752\">\n  </a>\n</h1>\n\n<p align=\"center\">\n  <a href=\"https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4\"><b>Watch with sound</b></a> · 60 seconds · 1080p60 ·\n  <a href=\"https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.en.vtt\">Captions</a> ·\n  <a href=\"https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md\">Credits</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/sponsors/Leonxlnx\"><img src=\".github/sponsor.svg\" alt=\"Sponsor Leon Lin on GitHub\"></a>\n</p>\n\n**Cinetic v3** is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film **and the code to change it**.\n\nThis one-minute showcase was made with Studio. The clips are examples of films you can make.\n\n<p align=\"center\">\n  <a href=\"#install-studio\">Install Studio</a> ·\n  <a href=\"examples/jump\">Try the edit</a> ·\n  <a href=\"examples/launch\">Study the cut</a> ·\n  <a href=\"docs/studio.md\">Field guide</a>\n</p>\n\n## Install Studio\n\nChoose one installation method. For the standalone skill, run this in your terminal.\n\n```sh\nnpx skills add Leonxlnx/cinetic --skill cinetic-studio\n```\n\nOr copy [`skills/cinetic-studio`](skills/cinetic-studio) into your agent’s skills directory. The [v3 download](https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0) contains the same folder as a ZIP and a `.skill` file. Pick one. Keep the folder name and contents intact.\n\n### Codex and Claude Code plugins\n\nBoth plugins include Studio and the [Cinetic 2 Remotion kit](docs/setup.md). For new films, ask your agent to use Cinetic Studio. Existing projects can continue using `cinetic`.\n\n**Codex CLI** · Run these commands in your terminal.\n\n```sh\ncodex plugin marketplace add Leonxlnx/cinetic\ncodex plugin add cinetic@cinetic\n```\n\n**Claude Code** · Run these commands one at a time inside Claude Code.\n\n```text\n/plugin marketplace add Leonxlnx/cinetic\n/plugin install cinetic@cinetic\n```\n\n### Rendering locally\n\n**Tools** · The direction guides work with your renderer. The bundled local tools use Python 3.10+ and FFmpeg with libx264 and ffprobe. For the full set, run this in the film project’s Python environment.\n\n```sh\npython -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless\n```\n\n[Setup details and first commands](docs/studio.md#start-small) · [Read the skill](skills/cinetic-studio/SKILL.md) · [Using your own renderer](skills/cinetic-studio/references/tools.md) · [What’s new](CHANGELOG.md)\n\n## Inside the launch film\n\n**Change one word at 00:46.** In [the Jump example](examples/jump), change `ink = \"Cobalt\"` to `ink = \"Coral\"`. Render a single frame to check the palette, then watch the word jump and scatter ink across the page.\n\n**See how the cut works.** [Follow the edit map](examples/launch) to rehearse the copy, inspect a handoff frame by frame or listen for the moment the drawing hits the paper. For a seamless animation, try [the four-second loop](examples/loop).\n\n## Try a brief\n\n> Use $cinetic-studio to make a 20-second feature film for our translator. Show how the same invitation changes when you write to a friend instead of a new client. Deliver the movie with music, sound effects, credits and editable source.\n\nA good cut can leave “Zeit?” still while “Haben Sie” becomes “Hast du”. The viewer sees formal German become familiar in one glance. The product only needs to open long enough to show how to change the tone.\n\n> Use $cinetic-studio to explain why we don’t see a solar eclipse every month. Show me what the Moon’s shadow does. Make the answer clear without sound.\n\n> Use $cinetic-studio to make a launch film for our page editor. Use the river in our brochure to show how the new text wrap works.\n\nStudio can start without a reference. If you have one, tell the agent which moment to study. It can compare the timing and movement in local files while building original artwork. The default landscape format is 1920 × 1080 at 60 fps. Specify another size or running time in the brief.\n\n## Inside v3\n\n| Creative decision | What Studio gives the agent |\n| --- | --- |\n| What should move first? | [Launch direction](skills/cinetic-studio/references/launch.md) and a [timed script rehearsal](skills/cinetic-studio/references/tools.md#play-the-words-before-there-is-a-movie) |\n| What stays in place through a cut? | [Lettering and motion](skills/cinetic-studio/references/type-and-vfx.md) with measured baselines, outlines and spacing |\n| How can one shot become another? | [Eight compositing effects](skills/cinetic-studio/references/effects.md) with runnable examples, masks and timing |\n| Which score works with the picture? | [A local listening room](skills/cinetic-studio/references/tools.md#listen-against-one-picture) for matching levels, switching tracks and checking effects alone |\n| Where does the edit slow down? | [Pace review](skills/cinetic-studio/references/effects.md#review-the-weak-seconds), [side-by-side playback](skills/cinetic-studio/references/tools.md#compare-two-moments) and [export checks](skills/cinetic-studio/references/tools.md#review-a-delivered-file) |\n\n### See the effects in motion\n\nFrom a checkout, render a silent test and a contact sheet with the optional dependencies installed. These commands write to `out/` in the current directory.\n\n```sh\npython skills/cinetic-studio/scripts/fx_preview.py --sheet out/FX.png --movie out/FX.mp4\npython skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --tail 1\n```\n\nTry `tempo.py` on a rough cut next. Play the quietest passage against the busiest one. Decide whether the viewer needs that pause before trimming it. [Explore the field guide](docs/studio.md) for worked examples.\n\n## Contributing\n\nRun `python evals/studio.py` to test an isolated copy of Studio, including the compositor, lettering, audio comparisons, encoding and export review. Add `--pack cinetic-studio.zip` to save the tested folder at a new path. CI also checks the existing Remotion kit. [Development notes](docs/studio-previews.md) cover the seven previews. [Release checks](docs/release/README.md) explain how to build and verify the downloads locally.\n\n## License\n\n[MIT](LICENSE) © 2026 Leonxlnx. The Studio sound catalog links to recordings under their own terms. Check the license for each recording and include any required credits with your film. The launch film and its third-party assets are separate from the skill package.\n"
+    },
+    "brief": {
+      "summary": "Cinetic 是一款让编程智能体通过代码制作动态视频的技能。",
+      "problem": "帮助创作者从创意简述出发，制作可修改的宣传片和演示视频。",
+      "highlights": [
+        "可以根据产品简述制作发布视频或功能演示",
+        "可以制作配乐、动画和解说视频并保留可编辑代码",
+        "可以检查视频节奏、比较画面并核查导出文件"
+      ],
+      "target_users": [
+        "产品创作者",
+        "动态设计师",
+        "编程智能体用户"
+      ],
+      "why_trending": "今日新增 1926 个 Star，热度再升。",
+      "caveat": "本地渲染需要安装相关工具；使用音频素材时需检查各自许可。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "Leonxlnx/cinetic",
+      "score": 95,
+      "category": "AI Agent / Skills",
+      "reason": "动态图形制作技能，生成可修改影片",
+      "generated_by_ai": true,
+      "velocity_score": 100,
+      "freshness_score": 70,
+      "ranking_score": 83.0,
+      "direct_use": "创作者可让编码 Agent 根据需求编写脚本、制作动画并剪辑输出影片。",
+      "evidence": "Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export."
+    }
+  },
+  {
+    "repository": {
+      "rank": 5,
+      "full_name": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "language": "Python",
+      "total_stars": 133580,
+      "forks": 15001,
+      "stars_today": 1640,
+      "source": "trending",
+      "history_label": "连续上榜",
+      "star_gain": 1712
+    },
+    "details": {
+      "topics": [
+        "ai",
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-04-09T21:40:26Z",
+      "updated_at": "2026-12-22T06:50:41Z",
+      "pushed_at": "2026-12-22T06:46:32Z",
+      "open_issues": 25,
+      "homepage": "https://voicestudio.sh",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n  <h1><sub><img src=\"docs/logo.png\" alt=\"\" width=\"36\" height=\"36\" /></sub> VoiceStudio</h1>\n  <p>\n    <a href=\"https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/28176\" alt=\"Trendshift badge showing where VoiceStudio ranks among trending repositories\" width=\"220\" height=\"48\" /></a>\n  </p>\n  <h2>AI voice studio. On your device.</h2>\n  <h3>Clone, design, dub, dictate, transcribe and narrate in 646 languages.</h3>\n  <p>Runs on your laptop, desktop, servers, phone, tablets and more</p>\n  <p>\n    <a href=\"https://voicestudio.sh/?utm_source=github&utm_medium=readme&utm_campaign=project\">Website</a> ·\n    <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\">Download</a> ·\n    <a href=\"#get-started\">Get started</a> ·\n    <a href=\"#documentation\">Docs</a> ·\n    <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project\">VoiceStudio Pro</a> ·\n    <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project\">VoiceStudio Cloud</a>\n  </p>\n  <!-- README_LANGUAGES_START -->\n  <a id=\"readme-languages\"></a>\n  <p><sub>\n    <strong lang=\"en\">🇬🇧 English</strong> · <a href=\"docs/readme/README_CN.md\" lang=\"zh-CN\">🇨🇳 简体中文</a> · <a href=\"docs/readme/README_JA.md\" lang=\"ja\">🇯🇵 日本語</a> · <a href=\"docs/readme/README_KO.md\" lang=\"ko\">🇰🇷 한국어</a> · <a href=\"docs/readme/README_RU.md\" lang=\"ru\">🇷🇺 Русский</a> · <a href=\"docs/readme/README_AR.md\" lang=\"ar\">🇸🇦 العربية</a> · <a href=\"docs/readme/README_DE.md\" lang=\"de\">🇩🇪 Deutsch</a> · <a href=\"docs/readme/README_ES.md\" lang=\"es\">🇪🇸 Español</a> · <a href=\"docs/readme/README_FR.md\" lang=\"fr\">🇫🇷 Français</a> · <a href=\"docs/readme/README_HI.md\" lang=\"hi\">🇮🇳 हिन्दी</a><br />\n    <a href=\"docs/readme/README_ID.md\" lang=\"id\">🇮🇩 Bahasa Indonesia</a> · <a href=\"docs/readme/README_IT.md\" lang=\"it\">🇮🇹 Italiano</a> · <a href=\"docs/readme/README_NL.md\" lang=\"nl\">🇳🇱 Nederlands</a> · <a href=\"docs/readme/README_PL.md\" lang=\"pl\">🇵🇱 Polski</a> · <a href=\"docs/readme/README_PT.md\" lang=\"pt\">🇵🇹 Português</a> · <a href=\"docs/readme/README_TH.md\" lang=\"th\">🇹🇭 ไทย</a> · <a href=\"docs/readme/README_TR.md\" lang=\"tr\">🇹🇷 Türkçe</a> · <a href=\"docs/readme/README_TW.md\" lang=\"zh-TW\">🇹🇼 繁體中文</a> · <a href=\"docs/readme/README_UK.md\" lang=\"uk\">🇺🇦 Українська</a> · <a href=\"docs/readme/README_VI.md\" lang=\"vi\">🇻🇳 Tiếng Việt</a>\n  </sub></p>\n  <!-- README_LANGUAGES_END -->\n\n\n  <p>\n    <a href=\"https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a\" alt=\"CI\" /></a>\n    <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\"><img src=\"https://img.shields.io/github/v/release/debpalash/VoiceStudio?style=flat-square&amp;labelColor=27272a&amp;color=52525b\" alt=\"Latest release\" /></a>\n    <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-AGPL--3.0-52525b?style=flat-square&amp;labelColor=27272a\" alt=\"AGPL-3.0\" /></a>\n    <a href=\"https://supermetry.com\"><img src=\"https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudio\" alt=\"views\" /></a>\n    <a href=\"https://discord.gg/bzQavDfVV9\"><img src=\"https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white\" alt=\"Join Discord\" /></a>\n  </p>\n  <p>\n    <sub>Strategic sponsors</sub>      <a href=\"https://github.com/debpalash/OpenGTM?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/opengtm-dark.svg\" /><img src=\"docs/sponsors/opengtm.svg\" alt=\"OpenGTM\" height=\"32\" align=\"middle\" /></picture></a>\n    <a href=\"https://github.com/debpalash/Opal?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/opal-dark.svg\" /><img src=\"docs/sponsors/opal.svg\" alt=\"Opal\" height=\"32\" align=\"middle\" /></picture></a>\n    <a href=\"https://github.com/velixio/supermetry?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/supermetry-dark.svg\" /><img src=\"docs/sponsors/supermetry.svg\" alt=\"Supermetry\" height=\"32\" align=\"middle\" /></picture></a>\n      ·   <sub>Special sponsor</sub> \n    <a href=\"https://spicrawl.com?utm_source=voicestudio&amp;utm_medium=github_readme&amp;utm_campaign=special_sponsor&amp;utm_content=logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/spicrawl-dark.svg\" /><img src=\"docs/sponsors/spicrawl.svg\" alt=\"Spicrawl\" height=\"32\" align=\"middle\" /></picture></a>\n  </p>\n  <br />\n</div>\n\n<p align=\"center\">\n  <a href=\"docs/media/electron/voicestudio.mp4\">\n    <picture>\n      <source media=\"(prefers-reduced-motion: reduce) and (max-width: 768px)\" srcset=\"docs/media/electron/voice-cloning.webp\" />\n      <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/media/electron/voice-cloning.png\" />\n      <img src=\"docs/media/electron/voicestudio.gif\" alt=\"A tour of the app: voice cloning, voice design, dubbing, and model management\" width=\"100%\" />\n    </picture>\n  </a><br />\n  <sub>Demo workspace · Default dark theme · <a href=\"docs/media/electron/voicestudio.mp4\">Watch the HD tour</a></sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\"><img src=\"https://img.shields.io/badge/Download-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff\" alt=\"Download\" height=\"24\" /></a>\n  <a href=\"#get-started\"><img src=\"https://img.shields.io/badge/Get%20started-27272a?style=for-the-badge\" alt=\"Get started\" height=\"24\" /></a>\n  <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge\"><img src=\"https://img.shields.io/badge/VoiceStudio%20Pro-27272a?style=for-the-badge\" alt=\"VoiceStudio Pro\" height=\"24\" /></a>\n  <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge\"><img src=\"https://img.shields.io/badge/VoiceStudio%20Cloud-27272a?style=for-the-badge\" alt=\"VoiceStudio Cloud\" height=\"24\" /></a>\n</p>\n\n## What you can do\n\nCreate local instrumental tracks or songs with [ACE Music](https://acemusic.ai)\nin **Music → Make Music**. See the [setup and model terms](docs/engines/ace-music-flash.md).\n\n<table>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/voice-cloning.png\"><img src=\"docs/media/electron/voice-cloning.webp\" alt=\"Voice cloning workspace with the bundled demo voice\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/audio-quality.md\">Voice cloning</a></strong><br />\n      Turn a clean reference recording into speech in a familiar voice.\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/dubbing.png\"><img src=\"docs/media/electron/dubbing.webp\" alt=\"Video dubbing workspace\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/electron-dubbing.md\">Video dubbing</a></strong><br />\n      Translate and dub videos with speech timed to the original.\n    </td>\n  </tr>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/voice-design.png\"><img src=\"docs/media/electron/voice-design.webp\" alt=\"Describe a voice in the voice design workspace\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/electron-voice-design.md\">Voice design</a></strong><br />\n      Describe a voice in words and generate it.\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/models.png\"><img src=\"docs/media/electron/models.webp\" alt=\"Install and manage local speech models\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/downloading-models.md\">Local models</a></strong><br />\n      Choose your engines and download only the models you need.\n    </td>\n  </tr>\n</table>\n\n<details>\n<summary><strong>More screenshots</strong></summary>\n\n<table>\n  <tr>\n    <td width=\"50%\"><a href=\"docs/media/electron/overview.png\"><img src=\"docs/media/electron/overview.webp\" alt=\"Workspace overview\" width=\"100%\" /></a><br /><strong>Workspace overview</strong></td>\n    <td width=\"50%\"><a href=\"docs/media/electron/model-packs.png\"><img src=\"docs/media/electron/model-packs.webp\" alt=\"Model packs\" width=\"100%\" /></a><br /><strong>Model packs</strong></td>\n  </tr>\n</table>\n\n</details>\n\n- **Dictate & transcribe** — A floating dictation widget and local transcription\n- **Narrate & batch** — Stories, audiobooks and queued jobs\n- **Connect & automate** — Local API, MCP, reusable recipes and watch folders. In **Settings → Sharing & Remote Access**, choose MCP access separately for the PIN-protected LAN share (on by default) and private Tailscale Serve (off by default).\n\nStart with **VoiceStudio** (default, powered by k2-fsa/OmniVoice), or pick from dozens of other engines in the Model Manager. See the [features & engine catalog](docs/feature-catalog.md).\n\n<p align=\"center\"><a href=\"https://discord.gg/bzQavDfVV9\"><img src=\"docs/assets/discord-community.svg\" alt=\"Come say hello! Join us on Discord\" height=\"64\" /></a></p>\n\n## Pro and Cloud\n\nEverything above is free, runs on your own hardware and needs no account. Pro and Cloud are optional.\n\n<table>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\"><img src=\"docs/assets/voicestudio-pro.svg\" alt=\"\" width=\"56\" height=\"56\" align=\"middle\" /></a>&nbsp;&nbsp;<strong><a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">VoiceStudio Pro</a></strong><br /><br />\n      For paid client work across more than one machine.\n      <ul>\n        <li>A Commercial License for VoiceStudio's code in your client work, emailed to you</li>\n        <li>One user on up to 3 devices at once</li>\n        <li>Send jobs to your other GPUs while your projects stay local</li>\n        <li>New features and fixes first</li>\n      </ul>\n      <sub>Closed-source build, account required, 7-day full refund. The AGPL-3.0 app stays free, including commercial use under its terms. Neither licence covers model weights: the default OmniVoice weights are non-commercial (CC-BY-NC), so check each model's licence in the Model Manager before client work.</sub><br /><br />\n      <strong><a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">See Pro plans →</a></strong>\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\"><img src=\"docs/assets/voicestudio-cloud.svg\" alt=\"\" width=\"56\" height=\"56\" align=\"middle\" /></a>&nbsp;&nbsp;<strong><a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">VoiceStudio Cloud</a></strong><br /><br />\n      A hosted voice and dubbing API, coming soon. No GPU needed.\n      <ul>\n        <li>Speech, voice design and voice cloning with consent</li>\n        <li>Dubbing, transcription and audiobooks</li>\n        <li>Usage and credits by day or project</li>\n        <li>Long jobs that run on their own</li>\n      </ul>\n      <sub>Not available yet: join early access for free usage credits. The desktop app stays free and local.</sub><br /><br />\n      <strong><a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">J"
+    },
+    "brief": {
+      "summary": "VoiceStudio 是一款可在本地运行的开源语音创作工具。",
+      "problem": "帮助用户制作配音、转录语音和生成有声读物。",
+      "highlights": [
+        "可以用参考录音克隆声音并生成语音",
+        "可以翻译视频并制作配音",
+        "可以转录语音或制作有声读物"
+      ],
+      "target_users": [
+        "视频创作者",
+        "有声读物创作者",
+        "语音工具用户"
+      ],
+      "why_trending": "今日新增 1640 Star，且连续上榜。",
+      "caveat": "项目采用 AGPL-3.0 许可，使用前需留意许可条款。",
+      "category": "语音 / 配音",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "debpalash/VoiceStudio",
+      "score": 95,
+      "category": "语音 / 配音",
+      "reason": "本地语音克隆、配音与有声书制作",
+      "generated_by_ai": true,
+      "velocity_score": 98,
+      "freshness_score": 40,
+      "ranking_score": 78.0,
+      "direct_use": "创作者可在本地克隆声音、为视频配音并制作有声书。",
+      "evidence": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
+    }
+  },
+  {
+    "repository": {
+      "rank": 17,
+      "full_name": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+      "language": "HTML",
+      "total_stars": 12690,
+      "forks": 1367,
+      "stars_today": 505,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 505
+    },
+    "details": {
+      "topics": [],
+      "license_name": "MIT",
+      "created_at": "2026-02-03T10:10:55Z",
+      "updated_at": "2026-12-22T06:52:01Z",
+      "pushed_at": "2026-12-21T09:29:42Z",
+      "open_issues": 25,
+      "homepage": "https://designcode.io",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# Agent Skills\n\nThese are the skills I open sourced from my landing pages, games and films. Give a linked `SKILL.md` to Codex, Claude Code or Cursor with the page or scene you want to build.\n\nAt [DesignCode](https://designcode.io), I teach courses on using AI tools to build apps and games.\n\n![Exuvia in the rain and Folvra’s coin handoff above Saltmere’s coastal atlas and the Cloud Pass motorbike ride](assets/landing-page-skills.gif)\n\n## Skills from the cover\n\n| Try the page | How I made it | Open-source skills |\n| --- | --- | --- |\n| [Exuvia](https://threeui.com/exuvia) | I used GPT-6.2 Astra on Extra High to code a 3D robot that follows the cursor and scans the interface. Rain collects on the glass buttons and drips off. | [Project Scan UI](agent-skills/web-design/project-scan-ui/SKILL.md) · [Rain on Controls](agent-skills/web-design/rain-on-controls/SKILL.md) |\n| [Folvra](https://threeui.com/folvra) | I designed the ledger with Seedream 5.0 Pro, then used Seedream 5.5 for transparent PNG layers. The layers let me animate the drawings and reveal their ink on hover. | [Animate Ink Landscapes](agent-skills/web-design/animate-ink-landscapes/SKILL.md) · [Reveal Ink on Hover](agent-skills/web-design/reveal-ink-on-hover/SKILL.md) |\n| [Saltmere](https://threeui.com/saltmere) | A coastal field station with 3D instruments, a crane that dissolves into particles and interactive terrain maps. I had a working prototype in 30 minutes. The finished page took about 20 hours of agent time over four days. | [Hover Particle Dissolve](agent-skills/3d/hover-particle-dissolve/SKILL.md) · [Interactive Topography](agent-skills/3d/interactive-topography/SKILL.md) |\n| [Cloud Pass](https://threeui.com/cloud-pass) | I built an endless Three.js motorcycle ride over a few days. Short stretches of road repeat while the distant hills move slowly. A scroll-controlled fisheye widens the view around the rider. | [Endless Riding Parallax](agent-skills/3d/endless-riding-parallax/SKILL.md) · [Scroll Fisheye Dolly Zoom](agent-skills/3d/scroll-fisheye-dolly-zoom/SKILL.md) |\n\n## Rain Hollow\n\nI built *Rain Hollow*, an old-school Diablo-inspired game with procedural dungeons, using Astra 6.3. I used Muse Video 2 to study how the bosses move, then rebuilt the attacks in Three.js.\n\n1. [Game Bosses](agent-skills/game-development/game-bosses/SKILL.md) — Give the Keywarden a chain you can dodge, block or stop with a gate. Build four fights with different ways to win.\n2. [Video to Animations](agent-skills/game-development/video-to-animations/SKILL.md) — Turn a five-second clip into a playable throw. Keep the grip on the chain and stagger the Rogue’s seven knives.\n3. [Procedural Dungeons](agent-skills/game-development/procedural-dungeons/SKILL.md) — Generate five kinds of floors and test every path, including the second bridge across a flooded cave.\n\n[How I built Rain Hollow](RAIN-HOLLOW.md) · [Install all three and replay the fight](RAIN-HOLLOW.md#use-the-three-skills)\n\n## Room 07 · Five Three.js skills\n\nExplore [Room 07](https://mengto.com/) or [install all five skills together](ROOM-07.md#use-the-skills). Each skill includes a scene from the room and a working code example.\n\n1. [Build a cyberpunk room](agent-skills/3d/build-a-cyberpunk-room/SKILL.md) — Light the desk with a warm lamp and the cool glow of a passing train.\n2. [Build readable 3D books](agent-skills/3d/build-readable-3d-books/SKILL.md) — Pick up a book and turn its pages without stretching the print.\n3. [Inspect a game cartridge](agent-skills/3d/inspect-game-cartridges/SKILL.md) — Lift a cartridge from the shelf, rotate it 360° and put it back in its slot.\n4. [Model retro consoles](agent-skills/3d/model-retro-consoles/SKILL.md) — Recreate worn plastic, curved controller cables and a beige Pentium PC with a CRT monitor.\n5. [Animate the sign above the bed](agent-skills/3d/animate-a-station-sign/SKILL.md) — Sweep between Japanese lettering, Tokyo weather and air quality on a glowing sign.\n\n## Alderford game skills\n\nI spent 7 days building *Alderford*, an isometric ARPG. These are the three skills behind the spells, the characters and the work it took to make the world feel real.\n\n1. [Game VFX](agent-skills/game-development/game-vfx/SKILL.md) — Study a spell in Muse Video 2, then build it in three.js. Make lightning travel through water and hit only the creatures touching it.\n2. [Character Rig](agent-skills/game-development/character-rig/SKILL.md) — Rig Tripo3D characters in separate parts. Keep a sword in its grip, fit a troll’s armor and plant eight spider feet on a staircase.\n3. [AAA Realism Persistence](agent-skills/game-development/aaa-realism-persistence/SKILL.md) — Play the same encounter, compare frames and fix what still looks wrong. Check the camera, lighting, rain, trees and water on the way back.\n\n## From project history to a YouTube tutorial\n\nAlderford was already playable when I made the first Git commit. To show how I got there, I went back to my first prompt and the correction I sent when the game looked blurry on my Retina display.\n\n1. [Create Project History](agent-skills/workflow/create-project-history/SKILL.md) · Save the prompts, corrections, tools, models, assets and sources in a private `HISTORY.md`. The [example](agent-skills/workflow/create-project-history/references/example.json) keeps two identical prompts because they refer to different screenshots.\n2. [Plan a YouTube Tutorial](agent-skills/video-editing/plan-youtube-tutorial/SKILL.md) · Turn those decisions into a `Tutorial.MD` with five hands-on chapters, three-screen previews from real captures and spoken dialogue. Try the [30-minute timing example](agent-skills/video-editing/plan-youtube-tutorial/references/example.json).\n\n## Halcyon pixel game skills\n\nThree skills from *Halcyon*, a 2D pixel art souls-like I built in the browser. Each one includes a starter you can open and play with no install. Its art is drawn in code.\n\n1. [Pixel game](agent-skills/game-development/pixel-game/SKILL.md) — Roll, parry and riposte an enemy that warns you before it swings, with hit pauses, stamina and damage numbers.\n2. [Pixel game shaders](agent-skills/game-development/pixel-game-shaders/SKILL.md) — Send a ripple through the wall when a player picks a class, then add bloom, lens bends and a light map.\n3. [Animated pixel backgrounds](agent-skills/game-development/animated-pixel-backgrounds/SKILL.md) — Bring a still scene to life with rain, reflections, swaying ivy and lightning.\n\n## Tideworks game skills\n\nThree techniques from *Tideworks · Last Tram*, with a frame from the game and a working example in each skill.\n\n1. [Build a Japanese driving town](agent-skills/game-development/build-japanese-driving-towns/SKILL.md) — Lay out a port, tram street and hillside temple along a driveable route.\n2. [Build a custom car garage](agent-skills/game-development/build-custom-car-garages/SKILL.md) — Preview paint and wheels, save a build per car and take it onto the road.\n3. [Animate a liquid-chrome wordmark](agent-skills/procedural-film/animate-chrome-wordmarks/SKILL.md) — Turn three beads of metal into supplied lettering with a distance-field shader.\n\n## Cinder Flight landing page skills\n\nFive techniques from the portrait hero, each with a frame from the finished page and a reusable implementation.\n\n1. [Black Liquid Glass](agent-skills/ui/black-liquid-glass/SKILL.md) — Refract the moving scene through dark buttons and let ink pool on their top edges.\n2. [Sculpt Wax Seals](agent-skills/3d/sculpt-wax-seals/SKILL.md) — Press a mark into wax with a rolled rim that moves and catches backlight.\n3. [Stage 3D Portraits](agent-skills/3d/stage-3d-portraits/SKILL.md) — Fit the hand, fan and eyelids for a shoulder-cropped character with limited orbit.\n4. [Light Shallow-Focus Groves](agent-skills/3d/light-shallow-focus-groves/SKILL.md) — Frame the subject with real trees, canopy shadows and depth-aware lens blur.\n5. [Fold Origami Lettering](agent-skills/web-design/fold-origami-lettering/SKILL.md) — Trace folded-paper letters, preserve open counters and animate individual creases.\n\n## Recently added\n\n- **Dec 10 · Kyoto Machiya Tea-Loft.** Start a 3D scene as a 1:1 archival floorplan that reveals in wet ink and folds up into the live room, pair it with a hand-painted dry-brush calligraphy heading, and scroll through each part of the 3D scene as the time of day shifts. [3D Floorplan Intro](agent-skills/3d/3d-floorplan-intro/SKILL.md) · [Ink Brush Heading](agent-skills/web-design/ink-brush-heading/SKILL.md) · [Scroll 3D Scene Tour](agent-skills/3d/scroll-3d-scene-tour/SKILL.md)\n\n- **Dec 7 · Weekly Project Roundup.** Reuse four launch videos in a 4K60 grid and write one post with a live demo link for each experiment. [Weekly Project Roundup](agent-skills/video-editing/weekly-project-roundup/SKILL.md)\n\n- **Dec 5 · Bellwater.** Cast from shore, grow crops and cook what you bring home. Each skill includes a small JavaScript example with tests. [Fishing](agent-skills/game-development/build-game-fishing/SKILL.md) · [Farming](agent-skills/game-development/build-game-farming/SKILL.md) · [Cooking](agent-skills/game-development/build-game-cooking/SKILL.md)\n- **Dec 5 · Exuvia.** Bend a moving scene through wet glass, give falling snow depth, and time a robot’s eye beam to the reveal of an inspection panel. [Refract Rain Glass](agent-skills/web-design/refract-rain-glass/SKILL.md) · [Render Depth Snow](agent-skills/web-design/render-depth-snow/SKILL.md) · [Project Scan UI](agent-skills/web-design/project-scan-ui/SKILL.md)\n- **Dec 5 · Techniques Short.** Turn a finished project into a vertical “how I made this” video. Show each technique on the working demo, with the original prompt and captions timed to the narration. [Techniques Short](agent-skills/video-editing/techniques-short/SKILL.md)\n- **Dec 4 · Stillhertz.** Relight a portrait on hover, send a ripple through a photo grid or draw a map in wet ink as it scrolls into view. [Relight Windblown Portraits](agent-skills/web-design/relight-windblown-portraits/SKILL.md) · [Create Photo Grid Ripples](agent-skills/web-design/create-photo-grid-ripples/SKILL.md) · [Paint Ink on Scroll](agent-skills/web-design/paint-ink-on-scroll/SKILL.md)\n- **Dec 4 · Brackenmere.** Build first-person sword and spell controls, then show the player’s position on an illustrated map. [First-Person Spellblade](agent-skills/game-development/build-first-person-spellblade/SKILL.md) · [Elemental Spells](agent-skills/game-combat/build-elemental-spells/SKILL.md) · [Wayfinder HUD](agent-skills/game-development/build-wayfinder-hud/SKILL.md)\n- **Dec 4 · What the Hand Remembers.** Animate a hand gripping a prop, stage a first-person camera move and carry a cut through a reflection. [Eight procedural filmmaking skills](agent-skills/procedural-film/README.md)\n- **Dec 2 · Folvra.** Draw a landscape in ink, then reveal the linework under a painted illustration as the pointer moves. [Animate Ink Landscapes](agent-skills/web-design/animate-ink-landscapes/SKILL.md) · [Reveal Ink on Hover](agent-skills/web-design/reveal-ink-on-hover/SKILL.md)\n\n[Browse all skills by category](agent-skills/) · [Runnable demos and recreation prompts](DEMOS.md) · [Screenshot gallery](SCREENSHOTS.md)\n\n<details>\n<summary>Earlier capture and prompting workflows</summary>\n\n1. **[Video to Super Prompt](agent-skills/codex/video-to-superprompt/SKILL.md)**\n   Turns a screen recording of a design, landing page, or animation into a super detailed prompt that Fable 5 can use to one-shot HTML.\n2. **[HTML to Interaction Prompts](agent-skills/codex/html-to-interaction-prompts/SKILL.md)**\n   Turns an existing HTML page, like an Aura Build page, into reusable prompts for one section, one animation, one button, one hover state, or one WebGL effect.\n3. **[Stitched Full Page Capture](agent-skills/codex/stitched-full-page-capture/SKILL.md)**\n   Captures the entire landing page instead of only the hero, giving your agent a full-page reference for structure, pacing, and v"
+    },
+    "brief": {
+      "summary": "面向设计师和开发者的 AI 编程助手技能集。",
+      "problem": "帮助用户借助 AI 编程助手复用网页、游戏和视频制作中的方法。",
+      "highlights": [
+        "可以为网页添加雨滴、悬停动画和互动地形。",
+        "可以制作游戏地牢、首领战和像素背景。",
+        "可以把项目制作过程整理成视频教程计划。"
+      ],
+      "target_users": [
+        "网页设计师",
+        "游戏开发者",
+        "视频教程创作者"
+      ],
+      "why_trending": "今日新增 505 个 Star，本周首次收录。",
+      "caveat": "使用时需将对应技能文件和制作目标交给 AI 编程助手。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "MengTo/Skills",
+      "score": 90,
+      "category": "AI Agent / Skills",
+      "reason": "提供页面、游戏与场景制作技能",
+      "generated_by_ai": true,
+      "velocity_score": 82,
+      "freshness_score": 40,
+      "ranking_score": 71.5,
+      "direct_use": "设计师可将开源技能交给编码 Agent，辅助构建页面或场景。",
+      "evidence": "Give a linked `SKILL.md` to Codex, Claude Code or Cursor with the page or scene you want to build."
+    }
+  },
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "description": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+      "language": "Python",
+      "total_stars": 5847,
+      "forks": 546,
+      "stars_today": 115,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 115
+    },
+    "details": {
+      "topics": [
+        "3d-models",
+        "agent-skills",
+        "ai-agents",
+        "ai-art",
+        "blender",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "game-development",
+        "generative-ai",
+        "image-generation",
+        "maya",
+        "mcp",
+        "model-context-protocol",
+        "skills-sh",
+        "unity",
+        "unreal-engine",
+        "video-generation",
+        "zbrush"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-08-12T10:08:49Z",
+      "updated_at": "2026-12-22T06:51:45Z",
+      "pushed_at": "2026-12-20T18:02:05Z",
+      "open_issues": 62,
+      "homepage": "https://www.skills.sh/scenario-labs/skills",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <a href=\"https://scenario.com\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <img src=\"./resources/scenario-logo.png\" height=\"84\" alt=\"Scenario\" />\n  </a>\n  <br />\n</p>\n<div align=\"center\">\n  <h1>\n    Scenario Agent Skills\n  </h1>\n  <a href=\"https://skills.sh/scenario-labs/skills\">\n    <img alt=\"skills.sh\" src=\"https://skills.sh/b/scenario-labs/skills\" />\n  </a>\n  <a href=\"https://github.com/scenario-labs/skills/releases\">\n    <img alt=\"Latest release\" src=\"https://img.shields.io/github/v/release/scenario-labs/skills\" />\n  </a>\n  <a href=\"https://github.com/scenario-labs/skills/actions/workflows/ci.yml\">\n    <img alt=\"CI\" src=\"https://github.com/scenario-labs/skills/actions/workflows/ci.yml/badge.svg?branch=main\" />\n  </a>\n  <a href=\"https://scorecard.dev/viewer/?uri=github.com/scenario-labs/skills\">\n    <img alt=\"OpenSSF Scorecard\" src=\"https://img.shields.io/ossf-scorecard/github.com/scenario-labs/skills?label=openssf+scorecard&style=flat\" />\n  </a>\n  <a href=\"LICENSE\">\n    <img alt=\"License MIT\" src=\"https://img.shields.io/badge/license-MIT-blue\" />\n  </a>\n  <a href=\"https://mcp.scenario.com/docs\">\n    <img alt=\"MCP documentation\" src=\"https://img.shields.io/badge/documentation-mcp-black.svg\" />\n  </a>\n  <a href=\"https://docs.scenario.com\">\n    <img alt=\"API documentation\" src=\"https://img.shields.io/badge/documentation-api-black.svg\" />\n  </a>\n  <a href=\"https://help.scenario.com\">\n    <img alt=\"App documentation\" src=\"https://img.shields.io/badge/documentation-app-black.svg\" />\n  </a>\n  <a href=\"https://x.com/scenario_gg\">\n    <img alt=\"Follow on X\" src=\"https://img.shields.io/twitter/url.svg?label=%40scenario_gg&style=social&url=https%3A%2F%2Fx.com%2Fscenario_gg\" />\n  </a>\n  <br />\n  <br />\n</div>\n\nAgent Skills that teach AI coding agents (Claude Code, Cursor, Codex, Copilot, and 70+ others) how\nto create production-ready content with [Scenario](https://scenario.com) through the\n[Scenario MCP server](https://mcp.scenario.com): images, video, audio, textures, skyboxes, 3D\nassets, and custom-trained models, for games, entertainment, and any creative vertical.\n\nThe expert tools at the bottom of the list work differently: teams of skills that drive DCC (digital\ncontent creation) software and game engines installed on your machine (ZBrush, Blender, Maya, 3ds\nMax, Unreal Engine, Unity, Godot, Roblox Studio, After Effects), distilled from expert tutorials,\nconference talks, and official documentation. They need the application, not the Scenario MCP\nserver, and each family folder's README records how it was built and how far it was verified.\n\nSkills follow the [Agent Skills](https://agentskills.io) format.\n\n## Install\n\n**Everything for Scenario.** Every Scenario skill, without the expert tools: the default for working\nthrough the Scenario MCP.\n\n```bash\n# Every Scenario skill, without the expert tools\nnpx skills add scenario-labs/skills --skill scenario scenario-inspiration scenario-image scenario-multi-reference scenario-product-shots scenario-brand-kit scenario-image-editing scenario-text-overlay scenario-storyboards scenario-comic-creator scenario-mangaka scenario-game-assets scenario-sprite-animation scenario-side-view-game-kit scenario-blender-2d-animation scenario-textures scenario-skyboxes scenario-3d scenario-video-to-motion scenario-patina-retexture scenario-orbit-views scenario-walkable-room scenario-playable-ads scenario-video scenario-video-editing scenario-video-color-grade scenario-seedance-music-video scenario-kinetic-music-video scenario-chatgpt-pet-create scenario-chatgpt-pet-update scenario-seedance-storyboard scenario-seedance-drafts scenario-happywan-films scenario-video-ads scenario-game-ua-ads scenario-ugc scenario-fan-cam scenario-reel-recast scenario-audio scenario-video-assembly scenario-motion-loops scenario-kinetic-film scenario-caption-studio scenario-consistency scenario-identity-library scenario-model-training scenario-asset-analysis scenario-quality-gate scenario-refine-loop scenario-model-comparison scenario-delete-restore scenario-formats scenario-workflows scenario-workflow-authoring scenario-moderation scenario-report scenario-team-admin scenario-admin-analytics scenario-task-tracking scenario-gpt-image scenario-mai-image scenario-seedream scenario-gemini-image scenario-reve scenario-ideogram scenario-grok-imagine-image scenario-luma-image scenario-minimax-video scenario-gemini-omni scenario-grok-imagine-video scenario-veo scenario-seedance scenario-kling scenario-vidu scenario-wan scenario-runway scenario-luma-video scenario-minimax-music scenario-elevenlabs scenario-ace-step scenario-sonilo scenario-meshy scenario-rodin scenario-sparc3d scenario-3d-worlds scenario-ad-variants scenario-thumbnails\n```\n\n**By role or goal.** [INSTALL.md](INSTALL.md) groups the skills by job, from 2D artist to producer,\nand by outcome, from game art to ChatGPT pets, with one command each.\n\n**Expert tools.** A family installs as one set, since its specialists import the lead skill's\nscripts: select its \"Expert tools\" group in the installer menu, or run the command in its family\nREADME ([ZBrush](skills/dcc/zbrush/README.md), [Blender](skills/dcc/blender/README.md),\n[Maya](skills/dcc/maya/README.md), [Unreal Engine](skills/game-engines/unreal/README.md),\n[Unity](skills/game-engines/unity/README.md), [Godot](skills/game-engines/godot/README.md),\n[Roblox Studio](skills/game-engines/roblox/README.md), [3ds Max](skills/dcc/3dsmax/README.md),\n[After Effects](skills/dcc/after-effects/README.md)).\n\n**Scenario for Blender.** The `scenario-blender` skill, for the extension's local MCP server,\ninstalls from the [extension's repository](https://github.com/scenario-labs/blender-plugin).\n\n**Pick, or install one skill.**\n\n```bash\n# Pick from the installer menu, grouped by topic (it opens with nothing preselected: select before pressing enter)\nnpx skills add scenario-labs/skills\n\n# A single skill\nnpx skills add scenario-labs/skills --skill scenario\n```\n\n**Pin a reviewed release.** The commands above fetch the latest copy of each skill from `main`. To\ninstall a reviewed state instead, pin both the installer and the commit, taken from a release's tag.\nRun it again with a newer commit to move.\n\n```bash\nnpx skills@1.7.4 add scenario-labs/skills#<commit> --skill <name>\n```\n\nThe menu's topic groups cannot be selected from the command line: the CLI matches `--skill` against\nexact skill names only, and a group flag is an open request upstream\n([vercel-labs/skills#992](https://github.com/vercel-labs/skills/issues/992)). From a script or CI,\nrun the default command above or a role command from INSTALL.md with `-y`, which skips every prompt.\n\nThe Scenario skills need the Scenario MCP server connected:\n\n```bash\nclaude mcp add --transport http scenario https://mcp.scenario.com/mcp\n```\n\nOr add `https://mcp.scenario.com/mcp` to any MCP client and sign in with a Scenario account (OAuth),\nor use an [API key](https://app.scenario.com/settings/api). Full setup lives in the `scenario`\nskill.\n\n## Staying up to date\n\nReleases are how changes become visible: every feature, fix, and documentation change merged to\n`main` lands in the next release, staged by release-please as an open release PR. Merging that PR\ntags a version, updates `CHANGELOG.md` in this repository, publishes a\n[GitHub release](https://github.com/scenario-labs/skills/releases), and posts the notes to the\n[Scenario changelog](https://www.scenario.com/changelog).\n\n- To learn that a skill changed, watch this repository's releases (Watch, then Custom, then Releases\n  on GitHub) or check any of the changelog pages above. An entry scoped to a single skill carries\n  that skill's name; changes spanning several skills appear under broader scopes such as `skills`.\n- To pull the changes, run `npx skills update` where you installed, or re-run your original\n  `npx skills add` command.\n- To stay on a reviewed state, pin the install (see [Install](#install)).\n\n## Skills\n\n### Getting started\n\nConnect the Scenario MCP server and learn the core generation loop every other skill builds on.\n\n| Skill                                | Use it for                                                                                                  |\n| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |\n| [scenario](skills/scenario/SKILL.md) | Connecting to the Scenario MCP and the core generation loop: discover, schema, run, wait, display, download |\n\n### Finding a direction\n\nTurn a blank brief into references, options someone can choose between, and a moodboard the next\nbatch runs from.\n\n| Skill                                                        | Use it for                                                                                                            |\n| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |\n| [scenario-inspiration](skills/scenario-inspiration/SKILL.md) | Finding a direction before generating: serendipity, reference hunting, A/B/C/D concept options, moodboard collections |\n\n### Images\n\nGenerate and edit images: model choice, sizing, references, masked edits, post-processing tools, and\nletter-perfect text overlay cards.\n\n| Skill                                                                | Use it for                                                                                                                      |\n| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |\n| [scenario-image](skills/scenario-image/SKILL.md)                     | Text-to-image and image editing: model choice, sizing fields, prompt limits, reference images, masked inpainting                |\n| [scenario-multi-reference](skills/scenario-multi-reference/SKILL.md) | One image composed from several references, each with one job (subject, place, pose, style, palette), leaks checked             |\n| [scenario-product-shots](skills/scenario-product-shots/SKILL.md)     | Product photography from a real photo: packshots, lifestyle scenes, relighting, label-fidelity gates                            |\n| [scenario-brand-kit](skills/scenario-brand-kit/SKILL.md)             | Visual identities: SVG logos and wordmarks, palette and type specs, gated variants and applications, the filed kit              |\n| [scenario-image-editing](skills/scenario-image-editing/SKILL.md)     | Tool-model image edits: 3D LUT grades, effects, expand and reframe, resize, slicing, layers, background removal                 |\n| [scenario-text-overlay](skills/scenario-text-overlay/SKILL.md)       | Letter-perfect text overlays: templated transparent PNG cards (taglines, CTAs, legal supers, rich cards) to composite           |\n| [scenario-storyboards](skills/scenario-storyboards/SKILL.md)         | Comic pages, storybooks, and pre-viz storyboards: script first, one run per panel, a locked cast, lettering in post             |\n| [scenario-comic-creator](skills/scenario-comic-creator/SKILL.md)     | Comics and graphic novels from a gift story to a book: guided intake, style round, cast sheets, whole pages, tiered review, PDF |\n| [scenario-mangaka](skills/scenario-mangaka/SKILL.md)                 | Manga on top of the comic skill: right-to-left pages, screentone, effect lines, 4-koma, manga lettering and SFX                 |\n| [scenario-thumbnails](skills/scenario-thumbnails/SKILL.md)           | Finished video covers with character fidelity, exact copy and small-preview readability                                         |\n\n### Game art and 3D\n\nSprites, icons, tilesets, textures, skyboxes, 3D models, and walkable spaces for games, the web, and\ninteractive scenes.\n\n| Skill                            "
+    },
+    "brief": {
+      "summary": "一套让 AI 智能体协助制作多媒体内容的技能。",
+      "problem": "帮助创作者选择生成模型、预估费用，并借助智能体操作创作软件。",
+      "highlights": [
+        "可以通过 Scenario 生成图片、视频和音频",
+        "可以制作游戏素材，并保持角色和品牌形象一致",
+        "可以让智能体协助操作 Blender、Unity 等软件"
+      ],
+      "target_users": [
+        "游戏开发者",
+        "多媒体创作者",
+        "AI 智能体用户"
+      ],
+      "why_trending": "今日新增 115 个 Star，本周首次收录。",
+      "caveat": "Scenario 技能需连接其服务并登录或使用 API 密钥。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "scenario-labs/skills",
+      "score": 95,
+      "category": "AI Agent / Skills",
+      "reason": "创作素材生成与软件操作技能集",
+      "generated_by_ai": true,
+      "velocity_score": 63,
+      "freshness_score": 40,
+      "ranking_score": 69.2,
+      "direct_use": "创作者可通过 Agent 技能和 Scenario MCP 生成图片、视频、音频及三维素材。",
+      "evidence": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity."
+    }
+  },
+  {
+    "repository": {
+      "rank": 3,
+      "full_name": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "total_stars": 7241,
+      "forks": 633,
+      "stars_today": 1839,
+      "source": "trending",
+      "history_label": "热度再升",
+      "star_gain": 4083
+    },
+    "details": {
+      "topics": [
+        "3dmm",
+        "digital-human",
+        "gnm",
+        "parametric-model"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-03-23T14:54:38Z",
+      "updated_at": "2026-12-22T06:52:07Z",
+      "pushed_at": "2026-12-21T22:18:10Z",
+      "open_issues": 63,
+      "homepage": "https://google.github.io/GNM/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<h1 align=\"center\">GNM: Generative aNthropometric Model and Ecosystem</h1>\n\n<h3 align=\"center\">\n  [ <a href=\"https://google.github.io/GNM/\">🌐 Project Webpage</a> ]\n</h3>\n\n![GNM Teaser Image](assets/readme/gnm_logo.png)\n\nWelcome to the **GNM Ecosystem** repository. GNM - pronounced as genome\n(/ˈdʒiː.noʊm/) in reference to the human genome - strives to be the most\naccurate and complete 3D parametric human model.\n\n3D Morphable Models (3DMMs) are widely used across computer vision, computer\ngraphics, and generative AI for representing human geometry and appearance. GNM\nintroduces a state-of-the-art family of parametric statistical human models and\nits associated perception stack.\n\nOur roadmap includes releasing a comprehensive suite of statistical models\ncomplemented by perception and analysis technology. Our open-source release\ncurrently includes **GNM Shape** (**GNM Head**, our high-fidelity statistical 3D\nmodel of the human head, and a preview of **GNM Body**, our unified 3D model of\nthe full human body, head, and hands) and **GNM Head Prediction**, our monocular\ninference and fitting suite.\n\nThe ecosystem is released under the Apache 2.0 permissive license suitable for\nboth non-commercial and commercial applications.\n\n## News\n\n  - [2026-12-21]: 🧍🏃🧘 We are proud to release a preview of the human body model! Check it out on our [webpage](https://google.github.io/GNM/body/index.html) and start building now with the [GNM Body guide](gnm/shape/README_BODY.md)!\n  - [2026-12-17]: ❄️🎄 The GNM Ecosystem keeps growing just in time for the holidays! Say hello to [GNM Prediction](gnm/prediction/README.md), the very first release in our perception stack — explore it and more on our [webpage](https://google.github.io/GNM/)!\n  - [2026-07-28]: Official [technical report](https://arxiv.org/abs/2607.23687) for the GNM Head released! 🚀🚀🚀\n\n## GNM Ecosystem Packages\n\nHere we list all the available GNM packages:\n\n| Package | Description | Status | Teaser |\n| :---: | :--- | :---: | :---: |\n| **[GNM Shape](gnm/shape/README.md)** | Parametric 3D statistical human shape models covering **[GNM Head](gnm/shape/README_HEAD.md)** (head and face geometry with controllable skin, eyeballs, teeth, and tongue, plus semantic parameter sampling) and **[GNM Body (Preview)](gnm/shape/README_BODY.md)** (unified full body, head, and hands geometry with decoupled skeletal and soft-tissue identity, facial expressions, and articulated pose). Includes multi-framework backend support for **NumPy**, **JAX**, **PyTorch**, and **TensorFlow**. <br><br>*Technical report (GNM Head)*: [GNM Head: A Generative aNthropometric Model of the human head](https://arxiv.org/abs/2607.23687) | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Head teaser](gnm/shape/assets/readme/gnm_head_teaser.gif)<br>![GNM Body teaser](gnm/shape/assets/readme/gnm_body_demo.gif) |\n| **[GNM Head Prediction](gnm/prediction/README.md)** | Inference and optimization suite for the GNM Ecosystem, which converts unconstrained RGB images and monocular video into expressive 3D GNM Head meshes. | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Prediction teaser: Input Video to 2D Landmarks, Fitted 3D GNM Head, and OpenXR Character](gnm/prediction/assets/teaser.png) |\n\n## Repository Structure\n\n```text\ngnm/\n├── gnm/\n│   ├── prediction/         # GNM Head Prediction inference and optimization suite\n│   └── shape/              # GNM Shape parametric 3D human model library\n├── assets/readme/          # Ecosystem documentation assets\n├── docs/                   # Project website (GitHub Pages)\n├── conftest.py             # Pytest configuration for parsing absl flags\n├── CONTRIBUTING.md         # Contribution guidelines\n├── LICENSE                 # Apache 2.0 license\n├── pyproject.toml          # Root package build & optional dependency configuration\n└── README.md               # Ecosystem overview & installation guide\n```\n\n## Installation\n\n### 1. Environment\n\nGNM requires **Python 3.12+** (tested with Python 3.12 and 3.13). Before\ninstalling, create and activate a clean virtual environment using your preferred\ntool (e.g. mamba/conda, venv, uv, etc.):\n\n```bash\nmamba create -n gnm python=3.12\nmamba activate gnm\n```\n\n### 2. Runtime Prerequisites (LLVM and `ffmpeg`)\n\nGNM Prediction uses Mitsuba for 3D mesh and avatar rendering\n(`GNMMeshVisualizer`, `GNMStudioVisualizer`, `OpenXRAvatarVisualizer`, and the\nGMR and Fitter examples). By default, Mitsuba runs on Dr.Jit's `llvm_ad_rgb` CPU\nbackend, which requires LLVM (unless you pass `device=RenderDevice.GPU` on an\nNVIDIA CUDA GPU):\n\n*   **Linux:** Nothing special is usually needed; system LLVM (e.g., from\n    graphics/Mesa packages) is typically picked up automatically. On minimal or\n    headless containers without LLVM, install a packaged LLVM >= 15 (such as\n    `sudo apt-get install libllvm18`).\n*   **macOS:** Install Homebrew LLVM and point `DRJIT_LIBLLVM_PATH` to\n    `libLLVM.dylib`:\n\n    ```bash\n    brew install llvm\n    export DRJIT_LIBLLVM_PATH=\"$(brew --prefix llvm)/lib/libLLVM.dylib\"\n    ```\n\n*   **Windows:** The PyPI `drjit`/`mitsuba` wheels do not bundle `LLVM-C.dll`.\n    Install `libllvm-c19` via `mamba`/`conda` (`conda-forge` packages\n    `LLVM-C.dll` in `libllvm-c19`, not `libllvm19`, and places it on `PATH` by\n    default):\n\n    ```powershell\n    mamba install -n gnm -c conda-forge libllvm-c19\n    ```\n\n    If needed, set\n    `$env:DRJIT_LIBLLVM_PATH = \"<env_path>\\Library\\bin\\LLVM-C.dll\"`.\n    Alternatively, use the official Windows LLVM installer\n    (`winget install -e --id LLVM.LLVM`) and set\n    `$env:DRJIT_LIBLLVM_PATH = \"C:\\Program Files\\LLVM\\bin\\LLVM-C.dll\"`.\n*   **Video I/O:** The video examples use `mediapy`, which requires `ffmpeg` on\n    `PATH` (e.g., `brew install ffmpeg` on macOS, `sudo apt-get install ffmpeg`\n    on Ubuntu/Debian, or `mamba install -n gnm -c conda-forge ffmpeg` on\n    Windows).\n*   **Kaggle downloads (optional):** Loading checkpoints with\n    `GNMRemoteSource.KAGGLE` requires `pip install kagglehub`.\n\n### 3. Install GNM\n\nInstall the full ecosystem using the commands below. If you prefer to install\nthe independent ecosystem components, please see instructions on their\ndesignated README pages.\n\n```bash\ngit clone https://github.com/google/gnm.git\ncd gnm\npip install -e \".[all]\"\n```\n\n## Citation\nIf you use any part of the GNM Ecosystem in your work, please consider citing\nthe corresponding package. Relevant bibtex entries are listed below as well as\nwithin the individual packages.\n\n**GNM Head**\n\n```bibtex\n@article{ploumpis2026gnmhead,\n  title={GNM Head: A Generative aNthropometric Model of the human head},\n  author={Ploumpis, S. and Bednarik, J. and Zoss, G. and Guseinov, R. and Prasso, L. and Chandran, P. and Boyne, O. and Choutas, V. and Bolkart, T. and Wang, D. and Chai, M. and Qiu, D. and Winberg, S. and Rainer, G. and Bridgeman, L. and Helminger, L. and Collins, E. and Vicini, D. and Riviere, J. and Boetzel, Y. and Koumis, A. and Moschoglou, S. and Busch, J. and Herrera, C. and Still, J. and Ysebert, S. and Lincoln, P. and Escolano, S. O. and Rhemann, C. and Wood, E. and Beeler, T. and Zafeiriou, S.},\n  year={2026},\n  eprint={2607.23687},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2607.23687},\n}\n```\n\n## Contributing\nWe'd love to accept your patches and contributions to this project! See\n[CONTRIBUTING.md](CONTRIBUTING.md) for more information on how to get started\nand how we handle external contributions.\n\n## License\nThis project is licensed under the Apache License, Version 2.0. See the\n[LICENSE](LICENSE) file for details.\n"
+    },
+    "brief": {
+      "summary": "GNM 是一个开放的参数化三维人体模型生态。",
+      "problem": "帮助开发者表示和调整人体几何形状，并从图像或视频生成三维头部模型。",
+      "highlights": [
+        "可以调整三维头部的皮肤、眼球、牙齿和舌头",
+        "可以用单张图像或单摄像头视频生成三维头部网格",
+        "可以用身体模型预览版调整姿势和面部表情"
+      ],
+      "target_users": [
+        "三维角色开发者",
+        "计算机视觉研究者",
+        "数字人开发者"
+      ],
+      "why_trending": "今日新增 1839 个 Star，身体模型预览版近期发布。",
+      "caveat": "身体模型仍为预览版；运行需要 Python 3.12 及以上。",
+      "category": "3D / VTuber",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "google/GNM",
+      "score": 75,
+      "category": "3D / VTuber",
+      "reason": "提供参数化人体模型与头部拟合工具",
+      "generated_by_ai": true,
+      "velocity_score": 100,
+      "freshness_score": 40,
+      "ranking_score": 68.5,
+      "direct_use": "图形开发者可用参数化人体模型表达人类几何与外观。",
+      "evidence": "3D Morphable Models (3DMMs) are widely used across computer vision, computer\ngraphics, and generative AI for representing human geometry and appearance."
+    }
+  },
+  {
+    "repository": {
+      "rank": 7,
+      "full_name": "dha-aa/ae-motion",
+      "url": "https://github.com/dha-aa/ae-motion",
+      "description": "After Effects MCP server for Claude and other AI assistants: build, animate, preview and render motion graphics in a live Adobe After Effects project. 79 tools for comps, layers, keyframes, springs, text reveals, transitions, masks, effects, layout, 3D cameras, beat-synced audio and checked aerender renders.",
+      "language": "TypeScript",
+      "total_stars": 24,
+      "forks": 2,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "adobe",
+        "adobe-after-effects",
+        "after-effects",
+        "ai-agents",
+        "ai-tools",
+        "animation",
+        "anthropic",
+        "automation",
+        "claude",
+        "claude-code",
+        "extendscript",
+        "generative-ai",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "motion-design",
+        "motion-graphics",
+        "typescript",
+        "video-editing",
+        "video-production"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-10-07T06:01:18Z",
+      "updated_at": "2026-12-21T19:54:16Z",
+      "pushed_at": "2026-12-22T06:48:07Z",
+      "open_issues": 0,
+      "homepage": "https://dha-aa.vercel.app/blog/building-ae-motion.html",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# AE Motion MCP: an After Effects MCP server for Claude\n\n[![AE Motion MCP on Glama](https://glama.ai/mcp/servers/dha-aa/ae-motion/badges/score.svg)](https://glama.ai/mcp/servers/dha-aa/ae-motion)\n\nAsk Claude to make animations in After Effects, and it makes them in your project. AE Motion MCP is a free,\nopen-source MCP server for Adobe After Effects: it works with Claude Code, Claude Desktop and other MCP clients, on\nmacOS and Windows.\n\nhttps://github.com/user-attachments/assets/4734d955-5c97-4644-a387-f05d4dc0e2f6\n\nhttps://github.com/user-attachments/assets/c05af0f1-3f7e-4a31-84ef-cbc0fb87006d\n\n**Full video:** [watch on YouTube](https://youtu.be/XZhw3wOFpBU?si=aVW5Yp-KPTFF2jAl)\n\n## How it works\n\nClaude can't use After Effects by itself. This project gives it a way in, with two parts:\n\n1. **A small program on your computer** that Claude talks to.\n2. **A panel inside After Effects** that does what the program asks.\n\nYou type *\"make a 5 second title that slides in\"*. Claude tells the program, the program tells the panel, and the\npanel makes the comp, layers and keyframes in your open project. They are normal After Effects layers: you can edit\nthem, and undo anything.\n\n## What you need\n\n- After Effects 2022 or newer, on a Mac or Windows PC\n- Claude Code or Claude Desktop\n\n## Install with Claude (easiest)\n\n1. Paste this into Claude Code, or the **Code** tab of the Claude desktop app:\n\n   ```text\n   Install the After Effects MCP server from https://github.com/dha-aa/ae-motion. Follow its INSTALL.md.\n   ```\n\n   Claude installs everything. If your computer is missing something it needs (Node.js or git), Claude asks you\n   first, then installs it. Claude asks your permission before each command it runs on your computer: that is\n   normal, allow them. (Claude follows [INSTALL.md](INSTALL.md), the step-by-step version written for AI agents.)\n\n2. Do the two steps below in After Effects, then tell Claude you're done. Claude checks that everything works.\n\n## Install by hand\n\n1. Install [Node.js](https://nodejs.org) and [git](https://git-scm.com).\n2. Open a terminal and run:\n\n   ```bash\n   git clone https://github.com/dha-aa/ae-motion.git\n   cd ae-motion\n   node scripts/update.ts\n   ```\n\n3. Do the two steps below in After Effects.\n4. Check it: run `node scripts/check.ts --ae` in the same folder. It tells you if anything is missing.\n\n## The two steps in After Effects\n\nBoth ways of installing end with these. Only you can do them.\n\n1. **Allow scripts.** Open **After Effects > Settings > Scripting & Expressions** (on Windows: **Edit > Preferences >\n   Scripting & Expressions**; older Mac versions say **Preferences** instead of **Settings**) and turn on **Allow\n   Scripts to Write Files and Access Network**.\n2. **Open the panel.** Restart After Effects, then open **Window > Extensions > AE Motion MCP**. Keep it open while\n   you work (dock it, and it opens by itself next time).\n\nThen restart Claude Desktop, or start a new Claude Code session. Now ask in any chat, with your project open in After\nEffects: *\"Create a 1920x1080 comp, 5 seconds, with a title that slides in, and show me a frame.\"*\n\n## What Claude can do in After Effects\n\n79 tools, grouped by what they're for, plus a helper that loads them on demand in apps that start with fewer. You\nnever call them yourself: ask in plain words, and Claude picks the right ones.\n\n| Area | Ask for things like | Tools |\n|---|---|---|\n| **Look around** | \"What's in this project?\" | `get_project` `get_comp` `get_layer` `list_properties` `get_keyframes` `find_effects` |\n| **Project and comps** | \"Make a 1080x1920 comp for Reels\" | `open_project` `save_project` `create_comp` `set_comp` `import_footage` `set_item` `delete_item` |\n| **Layers** | \"Add a title and a logo, parent the logo to it\" | `add_layer` `set_layer` `link_layers` `replace_source` `delete_layer` `duplicate_layer` `reorder_layer` `precompose` |\n| **Timeline and editing** | \"Cut 3s to 5s out and close the gap\" | `split_layer` `delete_range` `insert_time` `shift_layers` `sequence_layers` `align_to_markers` `trim_comp` `set_playhead` `add_marker` `update_marker` `list_markers` `delete_marker` |\n| **Masks and mattes** | \"Reveal the text through a wipe\" | `add_mask` `set_track_matte` |\n| **Layout and design** | \"Center the title and give it a soft shadow\" | `align_layers` `set_anchor` `add_shape` `add_layer_style` `text_to_shapes` |\n| **Animation and effects** | \"Ease the logo in, then add a glow\" | `set_property` `set_keyframes` `edit_keyframes` `copy_animation` `set_expression` `add_property` `apply_effect` `edit_effect` `apply_preset` `set_text` `get_text` `find_fonts` `stagger` `add_shape_modifier` |\n| **Ready-made motion** | \"Pop the cards in with a spring\" | `animate` `text_reveal` `transition` `review_motion` |\n| **3D and camera** | \"Orbit the camera around the product\" | `get_camera` `set_camera` `camera_move` `camera_shake` `camera_rig` `set_3d` `set_light` `set_3d_view` |\n| **Audio** | \"Cut the clips to the beat, duck the music under the voice\" | `beat_markers` `audio_react` `find_sound_cues` `add_sfx` `duck_music` |\n| **Preview and render** | \"Show me frame 2s, then render an MP4\" | `preview_frame` `render_start` `render_status` `render_cancel` |\n| **Power tools** | \"Check for updates\" | `guide` `batch` `check_for_updates` `run_jsx` (off unless you turn it on) |\n\nHow each one works: [docs/tools.md](docs/tools.md).\n\n## Contributing\n\nBug reports, ideas and code are all welcome.\n\n- **Found a bug?** [Open an issue](https://github.com/dha-aa/ae-motion/issues) with your After Effects version, Mac\n  or Windows, what you asked Claude, and what `node scripts/check.ts --ae` prints.\n- **Want to change the code?** Start with [CONTRIBUTING.md](CONTRIBUTING.md): it gets you set up in three commands,\n  and the tests run without After Effects.\n- **Working with an AI agent?** Point it at [AGENTS.md](AGENTS.md): it says what to read first.\n\nIf ae-motion saves you time, a star on GitHub helps other editors find it.\n\n## Need more?\n\nProblems, updating, uninstalling and all the settings: [docs/setup.md](docs/setup.md).\n\n## License\n\n[MIT](LICENSE)\n"
+    },
+    "brief": {
+      "summary": "让 Claude 等 AI 助手在 After Effects 中制作动画。",
+      "problem": "让用户用自然语言操作合成、图层和关键帧，减少手动制作步骤。",
+      "highlights": [
+        "可以用文字要求制作滑入的标题动画",
+        "可以按音乐节拍剪辑素材并调整配乐",
+        "可以预览指定画面并渲染视频"
+      ],
+      "target_users": [
+        "动态图形设计师",
+        "视频创作者",
+        "AE 动画制作者"
+      ],
+      "why_trending": "本周首次收录，总计 24 星，仓库近期有代码推送。",
+      "caveat": "需要 AE 2022 或更新版本，并开启脚本文件和网络访问。",
+      "category": "动画",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "dha-aa/ae-motion",
+      "score": 95,
+      "category": "动画",
+      "reason": "通过 MCP 操作 AE 制作动态图形",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 58.0,
+      "direct_use": "动态图形创作者可让 AI 助手在 After Effects 中构建、动画化、预览并渲染项目。",
+      "evidence": "After Effects MCP server for Claude and other AI assistants: build, animate, preview and render motion graphics in a live Adobe After Effects project."
+    }
+  },
+  {
+    "repository": {
+      "rank": 5,
+      "full_name": "WhiteTowerAI/ohmygame",
+      "url": "https://github.com/WhiteTowerAI/ohmygame",
+      "description": "The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app. Game canvas.  Bring your own key.",
+      "language": "TypeScript",
+      "total_stars": 6630,
+      "forks": 771,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ai-coding",
+        "ai-coding-agent",
+        "ai-game-design",
+        "ai-game-dev",
+        "ai-game-development",
+        "ai-image",
+        "ai-video",
+        "canvas",
+        "game-ai",
+        "game-assets",
+        "game-development",
+        "gamedev",
+        "open-game",
+        "open-google-playground",
+        "pi-agent",
+        "pi-coding-agent-theme"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-08-11T02:24:24Z",
+      "updated_at": "2026-12-22T06:49:42Z",
+      "pushed_at": "2026-12-22T06:49:22Z",
+      "open_issues": 29,
+      "homepage": "https://ohmygame.ai/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<a href=\"https://ohmygame.ai\"><img src=\"docs/assets/banner.webp\" alt=\"OhMyGame — the open-source studio for making games with AI\" width=\"100%\" /></a>\n\n<p><b>The open-source studio for making games with AI.</b></p>\n\n<p>\n  <a href=\"https://github.com/WhiteTowerAI/ohmygame/releases\"><img alt=\"Release\" src=\"https://img.shields.io/github/v/release/WhiteTowerAI/ohmygame?include_prereleases&style=flat-square&label=release\" /></a>\n  <a href=\"LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square\" /></a>\n  <a href=\"https://discord.gg/TkrgvGQ2Zc\"><img alt=\"Discord\" src=\"https://img.shields.io/badge/discord-join-5865F2?style=flat-square&logo=discord&logoColor=white\" /></a>\n</p>\n\n<p><a href=\"https://trendshift.io/repositories/291307?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-291307\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/291307\" alt=\"WhiteTowerAI%2Fohmygame | Trendshift\" width=\"250\" height=\"55\"/></a></p>\n\n<p><b>English</b> | <a href=\"README.zh-CN.md\">简体中文</a> | <a href=\"README.ja.md\">日本語</a></p>\n\n<p>\n  <a href=\"https://ohmygame.ai\">Website</a> ·\n  <a href=\"https://ohmygame.ai/docs/\">Docs</a> ·\n  <a href=\"https://ohmygame.ai/community/\">Community games</a> ·\n  <a href=\"CHANGELOG.md\">Changelog</a>\n</p>\n\n<p><a href=\"https://ohmygame.ai\"><img src=\"docs/assets/screenshot.webp\" alt=\"OhMyGame: chat with the agent on the left, the game it built running on the right\" width=\"100%\" /></a></p>\n\n</div>\n\nDescribe a game, and the agent designs it, makes the art, writes the code,\nplays it to check it works, and publishes it to a link anyone can open.\nDesign docs, images, video, 3D, and audio live on one canvas next to the code,\ninstead of across five different apps.\n\n> [!NOTE]\n> OhMyGame is in beta. Expect rough edges, and tell us what breaks.\n\n## Download\n\n| Platform                         | Download                                                   |\n| -------------------------------- | ---------------------------------------------------------- |\n| macOS (Apple silicon and Intel)  | [OhMyGame for Mac](https://ohmygame.ai/download/mac)       |\n| Windows (x64)                    | [OhMyGame for Windows](https://ohmygame.ai/download/windows) |\n\nOlder builds and release notes are on [Releases](https://github.com/WhiteTowerAI/ohmygame/releases).\nThe Windows build isn't code-signed yet, so SmartScreen may warn on first install.\n\nOn macOS, open the DMG and drag OhMyGame to Applications or a writable APFS\nexternal drive (choose **OhMyGame → Install omg Command…** to link `omg` and\n`ohmygame` for your terminal). On Linux—or from a terminal on macOS—you can also\ninstall with the script below (on macOS this puts the app in `~/Applications`;\nLinux opens OhMyGame in the browser with `omg open`):\n\n```bash\ncurl -fsSL https://github.com/WhiteTowerAI/ohmygame/releases/latest/download/install.sh | sh\n```\n\nOn Windows, in PowerShell:\n`irm https://github.com/WhiteTowerAI/ohmygame/releases/latest/download/install.ps1 | iex`.\nComing from an earlier OhMyGame? Its last update installs this one and brings\nyour projects, canvas, chats, shared games, keys and settings over; on Windows\nit then uninstalls itself. Its own data folder stays as it was.\n\nOhMyGame ships without a model. On first launch, connect a provider or a\ncoding agent you already use: [first run](https://ohmygame.ai/docs/first-run/).\n\n## Features\n\n- **Let the agent build the game.** The agent drafts the design doc, writes the\n  code, runs the game in a live preview, then plays it and tries a fix when something breaks.\n- **One canvas for every asset.** Generate images, video, 3D models, animation,\n  voices, sound effects, and music with AI, and keep them organized on one\n  canvas, ready to use in your game.\n- **Publish to a link.** Anyone can play it in the browser, and it shows up in\n  the [Community](https://ohmygame.ai/community/). A multiplayer game's rooms,\n  and its players' sign-in, saves, and leaderboards, come with it.\n- **Extend it with plugins.** A plugin can teach the agent new skills, give it\n  new tools, and add panels, agents, and model providers to the app. Official\n  plugins cover Godot, Unity, Unreal Engine, Blender, Aseprite, Tiled, and TapTap Maker:\n  add one from **Discover** in **Plugins**, or with `omg plugin add godot`. Or\n  [make your own](https://ohmygame.ai/docs/plugins/make/).\n- **Add Skills.** A Skill teaches the agent one kind of work, like a pixel\n  style or hit feel. Install one from **Discover** in **Skills**, or from\n  GitHub, a folder, or a ZIP, for every project or for one project. Save one\n  from a conversation that went well, and\n  [publish your own](https://ohmygame.ai/docs/skills/publish/).\n- **Bring your own agent.** Run OhMyGame on the built-in Pi agent with\n  your own model providers' keys, or on Claude Code, Codex, Antigravity or\n  OpenCode. No per-run credits. It works the other way too: use the\n  canvas, media generation, and playtesting from your own agent, with\n  `omg setup` for Claude Code and Codex or `omg mcp` for any other.\n  [Models](https://ohmygame.ai/docs/models/) ·\n  [Agents](docs/engine.md#chats-and-agents)\n- **Use it from anywhere.** One local engine runs everything, and the desktop\n  app, the browser, the `omg` command line, and a phone on the same Wi-Fi are\n  equal ways into it. Whatever you can do, an agent can do too.\n\n<p>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/engine-dark.svg\" />\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/assets/engine-light.svg\" />\n    <img alt=\"OhMyGame's architecture: one engine on your computer, which the desktop app, the browser, the omg command line, a phone and your own agent all reach, running coding agents, plugins, Skills and the game SDK\" src=\"docs/assets/engine-light.svg\" width=\"100%\" />\n  </picture>\n</p>\n\n## What you can make\n\nThree games our team made with OhMyGame:\n\n<table>\n  <tr>\n    <td width=\"33%\"><img src=\"docs/assets/showcase/interactive-film.webp\" alt=\"An interactive film made with OhMyGame\" width=\"100%\" /></td>\n    <td width=\"33%\"><img src=\"docs/assets/showcase/island-builder.webp\" alt=\"An island builder made with OhMyGame\" width=\"100%\" /></td>\n    <td width=\"33%\"><img src=\"docs/assets/showcase/deckbuilding-roguelike.webp\" alt=\"A deckbuilding roguelike made with OhMyGame\" width=\"100%\" /></td>\n  </tr>\n  <tr>\n    <td align=\"center\">Interactive film</td>\n    <td align=\"center\">Island builder</td>\n    <td align=\"center\">Deckbuilding roguelike</td>\n  </tr>\n</table>\n\n**Web games** (Phaser, Three.js, React Three Fiber) are the best place to\nstart. **General games** work with any engine or stack.\nWeb games can be **multiplayer**, from board and card games to realtime arenas,\nplayed online with friends with no server of your own. See\n[Multiplayer](sdk/multiplayer.md).\n[Play what others made](https://ohmygame.ai/community/).\n\n## Documentation\n\nGuides for using OhMyGame are at **[ohmygame.ai/docs](https://ohmygame.ai/docs/)**:\n[install](https://ohmygame.ai/docs/install/),\n[first run](https://ohmygame.ai/docs/first-run/),\n[models](https://ohmygame.ai/docs/models/),\n[Skills](https://ohmygame.ai/docs/skills/), and\n[plugins](https://ohmygame.ai/docs/plugins/).\n\nTechnical references live in this repo under [`docs/`](docs/), such as\n[the engine](docs/engine.md) (running, packaging, agents, the protocol),\n[decisions](docs/decisions.md), the [game SDK](sdk/README.md), the\n[plugin contract](docs/plugins.md), and [Skills](docs/skills.md).\n\n## Build from source\n\nRequires [Bun](https://bun.sh) 1.4.5+, Node.js 22.18+, and Rust.\n\n```bash\ngit clone https://github.com/WhiteTowerAI/ohmygame.git\ncd ohmygame\nbun install --frozen-lockfile\nbun run dev            # builds the CLI, starts the engine, opens the app with hot reload\nbun run check          # typecheck, lint, and tests\n```\n\nPackaging, the desktop app, and releasing are in [the engine](docs/engine.md);\nhow to work in this repo is in [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## Privacy\n\nYour projects and API keys stay on your machine, and prompts go straight to the\nproviders you choose. You only need an account to publish. OhMyGame sends no usage data or crash\nreports; `omg doctor --bundle report.zip` packs a log for a problem report,\nwith tokens and keys taken out.\n\n## Contributing\n\nIssues and pull requests are welcome. Branch from `dev` and open PRs against\n`dev`; `main` holds releases. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick\nup a [`good first issue`](https://github.com/WhiteTowerAI/ohmygame/labels/good%20first%20issue)\nor [`help wanted`](https://github.com/WhiteTowerAI/ohmygame/labels/help%20wanted)\nissue, and report security problems privately through [SECURITY.md](SECURITY.md).\n\n## Community\n\n[Discord](https://discord.gg/TkrgvGQ2Zc) ·\n[QQ group 460706923](https://qun.qq.com/universal-share/share?ac=1&authKey=65LzSf96ttluVSAPzPKJvrsoQ0NSQHPJnhgJImnnqIik9uK64ljVd%2FzkRWb8Xanz&busi_data=eyJncm91cENvZGUiOiI0NjA3MDY5MjMiLCJ0b2tlbiI6InNUNWR3U05OeVlMZEVCK0YxNUNKckplazliYklGRnV6ZUZGM1NlV29vYVdKNGkrR2g2c28zNG1kdDFFcHllczMiLCJ1aW4iOiIyNDUxMjQwODEifQ%3D%3D&data=CQ5T4W2Ac1NWWg56dH_HQwixT7faVMm5Xq5kZsLgx9TDBGxeqs3mwXNLVUpO83oOUobc1qXBosRKYmWnziWboA&svctype=4&tempid=h5_group_info) ·\n[Issues](https://github.com/WhiteTowerAI/ohmygame/issues)\n\n## Star History\n\n<a href=\"https://www.star-history.com/?repos=whitetowerai%2Fohmygame&type=date&legend=top-left\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/svg?repos=whitetowerai/ohmygame&type=date&theme=dark&legend=top-left\" />\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/svg?repos=whitetowerai/ohmygame&type=date&legend=top-left\" />\n    <img alt=\"Star History Chart\" src=\"https://api.star-history.com/svg?repos=whitetowerai/ohmygame&type=date&legend=top-left\" />\n  </picture>\n</a>\n\n## License\n\n[Apache-2.0](LICENSE). The OhMyGame name and logo are not covered by the license.\n"
+    },
+    "brief": {
+      "summary": "OhMyGame 是一个用 AI 辅助制作游戏的开源工作室。",
+      "problem": "减少游戏设计、素材制作、编程和发布时在多个工具间切换的麻烦。",
+      "highlights": [
+        "可以描述游戏，让助手设计、编程并尝试测试",
+        "可以在同一画布生成和整理图片、音频等素材",
+        "可以将游戏发布为链接，供他人在浏览器中游玩"
+      ],
+      "target_users": [
+        "独立游戏开发者",
+        "游戏创作者",
+        "游戏原型设计者"
+      ],
+      "why_trending": "本周首次收录，已有 6630 个 Star，近期仍有代码更新。",
+      "caveat": "项目处于测试阶段，需自行连接模型服务或已有编程助手。",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "WhiteTowerAI/ohmygame",
+      "score": 95,
+      "category": "游戏开发",
+      "reason": "面向个人的 AI 游戏制作工作室",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 53.5,
+      "direct_use": "个人开发者可在一个应用中使用 AI 制作游戏。",
+      "evidence": "The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app."
+    }
+  },
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "Gitruck/cli",
+      "url": "https://github.com/Gitruck/cli",
+      "description": "一条命令，把口播毛片变成可二次精修的剪辑工程。",
+      "language": "TypeScript",
+      "total_stars": 861,
+      "forks": 4,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "agentic-ai",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editing",
+        "ai-video-editor",
+        "claude-code",
+        "claude-skills",
+        "codex-plugin",
+        "codex-skills",
+        "cursor-plugin",
+        "oral-cut",
+        "transcript",
+        "video-animation",
+        "video-editing",
+        "video-editing-tools",
+        "video-editing-workflow"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-06-30T10:12:58Z",
+      "updated_at": "2026-12-22T02:48:06Z",
+      "pushed_at": "2026-12-22T06:47:02Z",
+      "open_issues": 0,
+      "homepage": "https://ai-mcn.tv/gtrk",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<img src=\"assets/readme/wordmark.svg\" alt=\"gtrk CLI\" width=\"420\">\n\n<h1>一句句把片子聊出来</h1>\n\n<p><strong>让你的 AI Agent，把素材做成可以继续精修的视频工程。</strong></p>\n<p>剪口播 · 切高光 · 做解说 · 配画面 · 叠动效 · 上字幕</p>\n\n<p>\n<a href=\"#demo\">观看演示</a> ·\n<a href=\"#quick-start\">快速开始</a> ·\n<a href=\"https://hocassian.feishu.cn/wiki/HCFpwoF7SivIFbkKosgcFMcEnxk\">使用教程</a> ·\n<a href=\"https://github.com/Gitruck/ai-drama-desk\">AI Drama Desk</a> ·\n<a href=\"docs/development.md\">开发文档</a> ·\n<a href=\"README.en.md\">English</a>\n</p>\n\n<p>\n<a href=\"https://www.npmjs.com/package/@gitruck/cli\"><img src=\"https://img.shields.io/npm/v/@gitruck/cli?style=flat-square&color=f43b48\" alt=\"npm 版本\"></a>\n<a href=\"https://nodejs.org/\"><img src=\"https://img.shields.io/badge/Node.js-%E2%89%A520.6-43853d?style=flat-square\" alt=\"Node.js ≥20.6\"></a>\n<a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-f43b48?style=flat-square\" alt=\"MIT\"></a>\n<img src=\"https://img.shields.io/badge/CLI-Windows%20%7C%20macOS%20%7C%20Linux-555?style=flat-square\" alt=\"CLI 支持 Windows、macOS、Linux\">\n</p>\n\n<p><a href=\"https://ai-mcn.tv/gtrk\"><strong>产品主页 ↗</strong></a>　<a href=\"https://cloud.ai-mcn.tv/zh-CN/download\"><strong>下载客户端 ↗</strong></a>　<a href=\"https://cloud.ai-mcn.tv/zh-CN/dashboard\"><strong>获取 API Key ↗</strong></a></p>\n\n</div>\n\n<!-- 中英双份：修改本页须同步 README.en.md，详细参数维护在 docs/reference*.md。 -->\n\n**gtrk 是为 AI Agent 准备的视频创作 CLI。** 在 Codex、Claude Code、Cursor、TRAE 等支持 Skills 的 Agent 里说需求，Agent 调用 gtrk 完成剪辑与装配，你在客户端里看效果、挑素材、调细节。\n\n从一条口播、一场访谈、一篇稿子或一组旅拍素材开始。把粗剪、配画面、动态图、配乐和字幕接成工作流，也可以单独调用其中一个工具。**你负责创意和判断，gtrk 负责执行。**\n\n<a id=\"demo\"></a>\n\n## 每一步都能改，每一层都在轨上\n\n<a href=\"https://www.bilibili.com/video/BV1HAec6fELP/\"><img src=\"assets/readme/editable-project.webp\" alt=\"真实客户端工程：画面预览、动态图与多轨时间线，可逐段精修。点击观看流程速览。\" width=\"100%\"></a>\n\n<p align=\"center\"><strong>在 Agent 里说需求，在客户端里看效果。</strong><br>上图为真实客户端工程。<a href=\"https://www.bilibili.com/video/BV1HAec6fELP/\">▶ 2 分 28 秒，看完整条路</a></p>\n\n| 先看一次实测 | 再看完整制作 |\n| :---: | :---: |\n| [![快速成片演示](assets/readme/quick-mode.webp)](https://www.bilibili.com/video/BV1PcYK6kEEL/) | [![解说全流程演示](assets/readme/narration-tour.webp)](https://www.bilibili.com/video/BV1iZYK6YEew/) |\n| **7 分钟快速模式** · 口播、字卡、BGM、字幕 | **35 分钟解说实战** · 看素材、写稿、配音、配画面 |\n\n<a id=\"quick-start\"></a>\n\n## 安装一次，开始对话\n\n准备一个支持 Skills、能执行本地命令的 AI Agent，以及 **Node.js ≥ 20.6**。\n\n```bash\nnpx @gitruck/cli@latest install\n```\n\n安装器会配置 gtrk、安装配套 Skills，并引导填写 API Key。Key 的获取方式：打开[同合云官网](https://cloud.ai-mcn.tv/zh-CN)，点「注册 / 登录」（登录即开通），进入[「仪表盘」](https://cloud.ai-mcn.tv/zh-CN/dashboard)复制 API Key；调用云端能力需要账户和可用额度。完成后重新打开 Agent 会话，让新 Skills 生效。\n\n把素材文件夹交给 Agent，然后说：\n\n> 帮我把「口播.mp4」做成一期视频，文字稿在同目录。先给我看制作方案。\n\n只想先粗剪，也可以说：\n\n> 把这条口播剪一版，去掉重复和长停顿，给我能在剪映里继续改的工程。\n\n**Windows 与 macOS 推荐同时安装桌面客户端**（macOS 客户端名「即刻创剪」），用于预览和精修：[全套安装指南](https://hocassian.feishu.cn/wiki/HCFpwoF7SivIFbkKosgcFMcEnxk) · [客户端下载](https://cloud.ai-mcn.tv/zh-CN/download)。CLI 支持 Windows、macOS、Linux；桌面客户端现支持 Windows 与 macOS。\n\n<details>\n<summary>直接用命令、检查环境与升级</summary>\n\n```bash\ngtrk oralcut \"./talk.mp4\" --script \"./script.txt\"\ngtrk transcript \"./interview.mp4\"\ngtrk doctor\ngtrk upgrade\n```\n\n音视频处理需要 FFmpeg。用 `gtrk deps status` 检查；缺少时按提示显式运行 `gtrk deps install`。已有配置会保留，需要修改时用 `gtrk init --reconfigure`。\n\n[完整配置与命令参考](docs/reference.md)\n\n</details>\n\n<details>\n<summary>从 Skills 目录或插件市场安装（Claude Code / Codex）</summary>\n\n```bash\n# 通用 skills CLI（skills.sh）\nnpx skills add Gitruck/cli\n\n# Claude Code 插件市场\n/plugin install gtrk --marketplace Gitruck/cli\n\n# Codex 插件市场\ncodex plugin marketplace add Gitruck/cli\ncodex plugin add gtrk@gitruck\n```\n\n以上几种方式都只装 Skills，gtrk CLI 和 API Key 还要另外安装和配置：\n- 从插件市场装的，用 `npx -y @gitruck/cli@latest install --no-skills`。插件已经带了 Skill，不加 `--no-skills` 会再装一份。\n- 用 skills CLI 装的，照常用 `npx @gitruck/cli@latest install`。\n\n插件里的 Skill 跟着插件市场更新，不跟 CLI 走。Claude Code 对第三方插件市场默认不在后台自动更新：在 `/plugin` 的 Marketplaces 里给 `gitruck` 打开自动更新，或手动跑 `/plugin marketplace update gitruck`。\n\n</details>\n\n## 看看它能做什么\n\n下面选用与[产品专页](https://ai-mcn.tv/gtrk)一致的真实案例。点击封面观看成片，口播示例也可打开原片对比。\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/oralcut/webm/fishing_after.webm\"><img src=\"https://api.ai-mcn.tv:9000/cloud/static/assets/showcase/posters/oralcut/fishing_after.webp\" alt=\"器材测评口播成片\" width=\"100%\"></a>\n<strong>口播：从毛片到包装成片</strong><br>\n1:04 → 0:48 · 粗剪、结构图解、器材特写、字幕。<br>\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/oralcut/webm/fishing_before.webm\">看原片</a> · <a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/oralcut/webm/fishing_after.webm\">看成片</a> · <a href=\"https://hocassian.feishu.cn/wiki/Y6Odw4Kz5iPKMxkOOPJc6FyOnpe\">口播教程</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/l2s/webm/huangqin_talking_demo_1_16_9.webm\"><img src=\"https://api.ai-mcn.tv:9000/cloud/static/assets/showcase/posters/l2s/huangqin_talking_demo_1_16_9.webp\" alt=\"双人访谈高光短片\" width=\"100%\"></a>\n<strong>长剪短：让好话题单独成片</strong><br>\n26:29 访谈中的 45 秒高光 · 横竖屏分别制作。<br>\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/l2s/webm/huangqin_talking_demo_1_16_9.webm\">横屏成片</a> · <a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/l2s/webm/huangqin_talking_demo_1_9_16.webm\">竖屏成片</a> · <a href=\"https://hocassian.feishu.cn/wiki/Gls1wTebVi1tpDkeaK8cINqbnMb\">长剪短教程</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/narration/travel/webm/3.webm\"><img src=\"https://api.ai-mcn.tv:9000/cloud/static/assets/showcase/posters/narration/travel_3.webp\" alt=\"黄石国家公园旅拍解说\" width=\"100%\"></a>\n<strong>旅拍：把一组素材讲成故事</strong><br>\n黄石国家公园 · 3:05 · 素材理解、解说、配音与画面。<br>\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/narration/travel/webm/3.webm\">看成片</a> · <a href=\"https://hocassian.feishu.cn/wiki/CjDPwyLMcimfjDk1c2NcSv3unCf\">旅拍教程</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/narration/food/webm/1.webm\"><img src=\"https://api.ai-mcn.tv:9000/cloud/static/assets/showcase/posters/narration/food_1.webp\" alt=\"铁板炒肉定食美食解说\" width=\"100%\"></a>\n<strong>美食：一家店，一顿饭，一条片子</strong><br>\n铁板炒肉定食 · 2:36 · 提炼看点、保留现场、重述故事。<br>\n<a href=\"https://api.ai-mcn.tv:9000/cloud/static/assets/narration/food/webm/1.webm\">看成片</a> · <a href=\"https://hocassian.feishu.cn/wiki/EbY3wo6YhiABCjkhczRcpixVniQ\">美食教程</a>\n</td>\n</tr>\n</table>\n\n[更多题材与前后对照 →](https://ai-mcn.tv/gtrk)\n\n## 从你的素材开始\n\n不用记命令或 Skill 名字，直接描述想做的事。\n\n| 你手上有什么 | 对 Agent 说 | 工作流 |\n| --- | --- | --- |\n| 一条或几条口播，可能还有外录音频 | “把这些口播做成一期，剪掉重录，配上字卡和字幕。” | [口播](https://hocassian.feishu.cn/wiki/Y6Odw4Kz5iPKMxkOOPJc6FyOnpe) |\n| 一篇已经写好的稿子 | “用这篇稿子做条配音视频，先给我选音色。” | [配音](https://hocassian.feishu.cn/wiki/CdpewYDOmialPLkjOmacI97Wnfd) |\n| 播客、课程、访谈或直播回放 | “挑出值得单发的话题，做成几条短片工程。” | [长剪短](https://hocassian.feishu.cn/wiki/Gls1wTebVi1tpDkeaK8cINqbnMb) |\n| 影视、游戏、旅拍或探店素材 | “看完这些素材，提炼看点，写解说并配画面。” | [通用解说](https://hocassian.feishu.cn/wiki/CmtRwmqzYi5dRtkWKgDc7ApWnre) |\n| 录屏和同时录制的人像 | “把录屏合进来，做成讲师画中画。” | [录屏画中画](https://hocassian.feishu.cn/wiki/GO84wbFqOi9W92kzGzpcc3nQnNh) |\n| 一批现场素材，想保留同期声 | “把这批素材做成纪实 Vlog，保留现场声音，再补旁白。” | [Vlog Skill](skills/gtrk-vlog-docu/SKILL.md) |\n| 一个电商单品，要做一批投放素材 | “给这款产品做一批投放视频：先告诉我要导哪些数据，拆竞品、写脚本，再用我拍的素材出片。” | [电商投放](https://hocassian.feishu.cn/wiki/LJo6wiuLNij9yXk9cv8cXC8hned) |\n| 一条爆款参考片，想做一条自己的 | “照这条视频的钩子、结构和节奏讲我的产品，做一条我自己的，别搬它的画面和原话。” | [爆款复刻](https://hocassian.feishu.cn/wiki/KtA4wrF7gibyTWkFMHXcAJRBnSh) |\n\n长剪短保留原声高光；解说会提炼素材并重新讲述。具体流程、交付文件和可选环节见[工作流指南](docs/workflow.md)。\n\n## 为什么用 gtrk\n\n- **在你熟悉的 Agent 里创作。** 配套 Skills 负责组织步骤，CLI 负责执行；也能直接接入脚本和自动化流程。\n- **工程留在手里。** 画面、音频、字幕和动效写进可编辑工程。你可以在客户端继续调整，并按支持范围导出到剪映、Premiere。\n- **用自己的素材，也能找新画面。** 按文稿检索本地素材库或平台素材，将候选铺到时间线上，逐段挑选。\n- **栏目风格可以复用。** 字体、配色、画面语言和创作规则可通过自己的 Skills 与栏目配置延续到下一期。\n\n## 一份工程，贯穿全程\n\n```mermaid\nflowchart LR\n    A[\"你在 Agent 里说需求\"] --> B[\"gtrk CLI 执行\"]\n    B <--> C[\"同合云分析与处理\"]\n    B --> D[\"本地 .gtrk 工程\"]\n    D <--> E[\"客户端预览与精修\"]\n    D --> F[\"CLI 渲染 MP4\"]\n    E --> G[\"导出成片 / 支持的剪辑工程\"]\n```\n\n**有两种对话方式：在客户端里点顶栏「导出」左边的「AI」按钮直接对话（内置 AI，按用量扣积分），或在你自己的 Agent 里对话。** 两条路改的是同一份工程，改完在客户端查看效果、继续精修；也可以用 `gtrk render` 渲染成片。需要云端渲染的动态图会单独计费，缓存可复用。\n\n粗剪阶段的三端工程，与完整包装后的导出支持范围不同；[工作流指南](docs/workflow.md)说明每种交付物在哪打开、哪些效果需要渲染。\n\n客户端精修 `.gtrk` 后，用 `gtrk project export --project <目录>` 导出剪映、Premiere XML、FCPXML 或 OTIO，保留精修时间线；不要重跑 `oralcut`，否则会重新生成粗剪。导出会把 MG 颗粒预渲进 NLE 工程，结构导出按次计费，未命中共享缓存的颗粒按分钟计费；`project init` 仍是 0 积分。只选 `gtrk` 时会保留原生 `beat_track` 并自动跳过颗粒预渲。\n\n别的软件的工程想换一家打开，用 `gtrk project convert <工程文件> --to <格式>`：读进 Premiere XML、FCPXML、OTIO、剪映 / CapCut 草稿或 `.gtrk`，转出任意几种（按次计费，素材不上传）。只迁轨道、片段、素材路径、音量、变速、位置缩放等通用项，转场、特效、调色等不迁，命令逐条列出没迁过去的内容；新版剪映加密草稿请先在剪映里导出 XML。\n\n## AI 情景片段：内置流程或 AI 动画制片工作台\n\n派到 AI 情景动画的段落，制片逻辑固定为 **人设 → 分镜稿 → 分镜图 → 图生视频**。Agent（`/gtrk-ai-drama`）先写人设与分镜稿，再问你走哪条路出片：\n\n| | 整套内置 AI 视频流程 | AI 动画制片工作台 |\n| --- | --- | --- |\n| 在哪做 | 就在对话里，Agent 全程代办，每段出完先给你看 | 单独的桌面程序，逐镜挑图、抽卡 |\n| 出图出片 | 同合云生图 + 生视频，不用配任何第三方 Key；生图缺省 GPT（提示词与参考图经境外模型服务，可换境内引擎） | 默认云端出片（自己的 PixMind Key），也可开本地 ComfyUI |\n| 花费 | 同合云积分：人设图、分镜图按张，视频按秒；先报价再出 | 不扣同合云积分 |\n| 回到工程 | `gtrk ai-drama lay --package` | `gtrk ai-drama lay --desk-project <项目 id>` |\n\n内置流程分三段，每段一条命令，出完先停下让你挑：\n\n```bash\ngtrk ai-drama generate --project ./my-video --stage cast --estimate-only --all-stages --json   # 整条链报价\ngtrk ai-drama generate --project ./my-video --stage cast --json     # 人设图\ngtrk ai-drama generate --project ./my-video --stage frames --json   # 分镜图（挑定的人设图作参考）\ngtrk ai-drama generate --project ./my-video --stage video --json    # 图生视频，按 beat 出回轨包\ngtrk ai-drama lay --project ./my-video --package ai-drama/gen/<slug>/<beat>\n```\n\n出片单 `ai-drama/gen/plan.json` 由 Agent 写；单镜也能直接用 `gtrk tool video_generate`。走工作台时，分镜稿先 `gtrk ai-drama validate` 再导入，导出后凭项目 ID 回填：\n\n```bash\ngtrk ai-drama lay --project ./my-video --desk-project <project-id>\n```\n\n手上没有口播工程、只想做一条 AI 短片时，用 `/gtrk-ai-short`：Agent 先问一次时长、画幅、画风、声音，写好故事与镜头表、报好价再出片。出片单带 `film` 块时 `generate` 不要工程与派单，三段出完一条命令组装成工程，再本地出 mp4：\n\n```bash\ngtrk ai-drama lay --project ./rain-store-ai-short --film --package ai-drama/gen/rain-store/b01\ngtrk render ./rain-store-ai-short/gtrk/project.gtrk --no-particles -o ./rain-store-ai-short/rain-store.mp4\n```\n\n→ [AI 动画制片工作台（下载与教程）](https://ai-mcn.tv/#ai-drama-desk) · [AI Drama Desk README](https://github.com/Gitruck/ai-drama-desk) · [命令参考](docs/reference.md#命令参考)\n\n## 成片之外，也能只做一件事\n\n| 想做什么 | 从这里开始 |\n| --- | --- |\n| 抠像、降噪、人声分离、超分、补帧、图片运镜、视频译制 | [单点工具箱](https://hocassian.feishu.cn/wiki/Uh19wAphailtSqkt6jsclW0Rnie) · `gtrk tool list` |\n| 做一套多尺寸封面 | [封面工作流](https://hocassian.feishu.cn/wiki/AD5bwUAHris75vkWl4DcsvPJntb) |\n| 把一首歌做成频谱视频 | [音乐可视化 Skill](skills/gtrk-music-visualizer/SKILL.md) |\n| 一张照片加一段视频，直出安卓动态照片 / 苹果实况照片 | `gtrk live-photo-pack <照片> --video <视频>` · [单点工具 Skill](skills/gtrk-tools/SKILL.md) · [命令参考](docs/reference.md#gtrk-live-photo-pack-照片---video-视频--动态照片封装)（苹果那对 `.jpg` + `.mov` 须同一次导入，不能设为动态壁纸） |\n| 一批带货片投完了，用投放数据排下一批 | [电商投放工作流](https://hocassian.feishu.cn/wiki/LJo6wiuLNij9yXk9cv8cXC8hned) · `gtrk ads`（纯本地、零计费） |\n| 拆解一条参考视频的包装与节奏 | [参考片精读 Skill](skills/gtrk-ref-reading/SKILL.md) · `gtrk media` |\n| 让 Agent 看编辑器里此刻的工程（选中哪段、某一刻的画面） | `gtrk client state / segment / frame`（客户端开着读活状态，没开读文件）· [命令参考](docs/reference.md#gtrk-client-子命令--读编辑器里的工程) |\n| 给自己的栏目建立视觉风格 | [风格体系 Skill](skills/gtrk-style-maker/SKILL.md) |\n| 接入第三方动画、排版或创作 Skills | [Skill 地图](https://hocassian.feishu.cn/wiki/SxRtwJ0G7inTbQkwckFcZmClnrd) |\n\n## 常见问题\n\n**需要会写代码吗？**\n\n不需要。日常使用可以直接对 Agent 描述需求。安装、配置或费用需要你提供信息时，Agent 会引导你完成。\n\n**开源等于所有服务免费吗？**\n\nCLI 代码采用 MIT 许可证；同合云能力按对应规则计费，你使用的 Agent 和第三方生成服务也可能单独收费。价格与额度以[控制台](https://cloud.ai-mcn.tv/zh-CN/dashboard)和[计费说明](https://hocassian.feishu.cn/wiki/Iq9NwC3briQ2TJkSrzPcm5Jensd)为准。\n\n**原始视频会被上传吗？**\n\n口播粗剪和长剪短工程流程保留本地原片，默认上传提取的音频；开启视觉辅助或智能分屏时上传压缩代理视频。云端直接处理或渲染的工具可能需要上传视频，按具体工具说明执行。\n\n**一定要装桌面客户端吗？**\n\nCLI 可以在 Windows、macOS、Linux 上跨平台独立执行。Windows 与 macOS 桌面客户端（macOS 版「即刻创剪」）用于可视化预览与精修；已有工程也可直接通过 CLI 渲染。剪映、Premiere 的使用取决于对应软件和工程格式的支持情况。\n\n**安装后找不到 Skills，或任务出错怎么办？**\n\n重新打开 Agent 会话，运行 `gtrk doctor` 检查环境；补装用 `gtrk skills install`。任务已有 ID 时优先恢复结果，避免重新提交云端任务。详见[工作流与排障](docs/workflow.md)。\n\n## Star History\n\n<a href=\"https://star-history.com/#Gitruck"
+    },
+    "brief": {
+      "summary": "gtrk 是面向 AI Agent 的视频剪辑命令行工具，可生成可继续精修的工程。",
+      "problem": "减少口播粗剪、素材配画面和字幕制作中的重复操作。",
+      "highlights": [
+        "可以剪掉口播中的重复和长停顿，生成可编辑工程。",
+        "可以从访谈或直播回放中挑选高光，制作短片。",
+        "可以为旅拍素材写解说、配音并搭配画面。"
+      ],
+      "target_users": [
+        "视频创作者",
+        "剪辑人员",
+        "播客制作者"
+      ],
+      "why_trending": "本周首次收录，已有 861 个 Star，近期有代码更新。",
+      "caveat": "调用云端能力需要账户和可用额度；桌面客户端仅支持 Windows 和 macOS。",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "Gitruck/cli",
+      "score": 90,
+      "category": "视频剪辑",
+      "reason": "将口播素材转换为可精修剪辑工程",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0,
+      "direct_use": "视频创作者可用一条命令将口播毛片转换为可二次精修的剪辑工程。",
+      "evidence": "一条命令，把口播毛片变成可二次精修的剪辑工程。"
+    }
+  }
+]
