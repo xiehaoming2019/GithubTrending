@@ -1,0 +1,561 @@
+[
+  {
+    "repository": {
+      "rank": 17,
+      "full_name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "language": "Python",
+      "total_stars": 8945,
+      "forks": 876,
+      "stars_today": 851,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 851
+    },
+    "details": {
+      "topics": [],
+      "license_name": "MIT",
+      "created_at": "2025-12-23T14:04:45Z",
+      "updated_at": "2026-12-24T06:26:40Z",
+      "pushed_at": "2026-12-23T04:26:08Z",
+      "open_issues": 9,
+      "homepage": "https://reverseapi.dev",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png\" alt=\"Reverse API Engineer Banner\">\n  <br><br>\n  <a href=\"https://pypi.org/project/reverse-api-engineer/\"><img src=\"https://img.shields.io/pypi/v/reverse-api-engineer?style=flat&color=e50d75&labelColor=1f1f1f\" alt=\"PyPI\"></a>\n  <a href=\"https://www.python.org/downloads/\"><img src=\"https://img.shields.io/badge/python-3.11+-e50d75?style=flat&labelColor=1f1f1f\" alt=\"Python\"></a>\n  <a href=\"https://opensource.org/licenses/MIT\"><img src=\"https://img.shields.io/badge/license-MIT-e50d75?style=flat&labelColor=1f1f1f\" alt=\"License\"></a>\n  <br>\n\n[![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)\n\n</div>\n\n# Reverse API Engineer\n\n> **Turn websites into APIs.** Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses.\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/rae-agent-steam.gif\" alt=\"Agent mode turning Steam's charts page into an API client\">\n  <br>\n  <em>Agent mode</em>\n</p>\n\n---\n\n## How it works\n\n1. You give it a website and a goal (\"fetch all Apple jobs\").\n2. A browser visits the site, either driven by you or by an AI agent.\n3. Network traffic is captured to a HAR file.\n4. Your configured model reads the traffic and writes a working API client in Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C, or PowerShell.\n\nNo more manually opening DevTools, copying cURL commands, and gluing together a client.\n\n## RAE Desktop preview\n\nWatch RAE Desktop turn an Airbnb search into a Python client that returns 18 New York City stays with prices and ratings.\n\n[![RAE Desktop recording an Airbnb search and running the generated Python client](assets/rae-desktop-demo.gif)](https://reverseapi.dev/demo/desktop-dark.mp4)\n\n[Watch the full-resolution demo (46 seconds, 4.8 MB)](https://reverseapi.dev/demo/desktop-dark.mp4)\n\n## Install\n\n```bash\nuv tool install reverse-api-engineer   # or: pip install reverse-api-engineer\n```\n\nThe secured cryptography dependency no longer supports Intel macOS or 32-bit Windows. Use Linux (including on Intel hardware), Apple Silicon macOS, or 64-bit Windows. Installing on the retired platforms may attempt an unsupported source build requiring Rust and OpenSSL development tools; this is not a supported installation path. Do not downgrade cryptography to restore old wheels. See the [upstream platform changes](https://cryptography.io/en/latest/changelog/#v49-0-0).\n\nAgent mode (the default) captures through Node.js browser tooling: browser MCP\nservers (Playwright or Chrome DevTools), which rae installs once per pinned version\nunder `~/.reverse-api/node`, or the Vercel `agent-browser` CLI. It needs no extra\nPython packages. **Manual mode** drives a local\nPlaywright browser, which ships in the optional `[manual]` extra:\n\n```bash\nuv tool install \"reverse-api-engineer[manual]\"   # or: pip install \"reverse-api-engineer[manual]\"\nplaywright install chromium\n```\n\n### Use it from your coding agent\n\nInstall the skill so Claude Code, Codex, Cursor, OpenCode and other agents know how to drive the CLI:\n\n```bash\nnpx skills add kalil0321/reverse-api-engineer\n```\n\nThen ask your agent for what you need, for example \"get me a typed client for the job search on this careers page\". The skill lives in [`skills/reverse-api-engineer`](skills/reverse-api-engineer/SKILL.md).\n\n## Quick start\n\n```bash\nreverse-api-engineer\n> fetch all apple jobs from their careers page\n\n# Browser opens. Navigate, interact, close when done.\n# → ./scripts/apple_jobs_api/  (api_client.py, README.md, example_usage.py)\n```\n\nCycle modes with **Shift+Tab**:\n\n| Mode | What it does |\n|------|--------------|\n| `manual` | You drive the browser; AI generates the client from captured traffic. |\n| `agent` | An AI agent drives capture autonomously (Playwright or Chrome MCP, or Vercel agent-browser CLI). |\n| `engineer` | Re-run generation on a previous capture (`engineer <run_id>`). In the session it works on your latest run with a HAR, named above the input; `/engineer` picks another. Needs a HAR, so it works on `auto`, `agent-browser` and manual runs, not chrome-mcp runs. |\n\nAgent mode providers:\n- **chrome-mcp** (default for new configs; an existing `config.json` keeps its provider): drives your real Chrome so you keep existing sessions/cookies. Needs Node.js 20.19+; headed runs also need Chrome 146+ open with auto-connect enabled at `chrome://inspect/#remote-debugging`, and someone at the machine to accept Chrome's connection prompt when the run starts. For headed runs, rae checks before launching that Chrome's remote debugging port is reachable (not the Chrome or Node version) and stops with setup steps if it isn't; `agent --dry-run` shows the same check. Headless runs skip it. `--headless` starts a separate headless Chrome without your sessions. For a Chrome on another machine or in a container, set `chrome_browser_url` (or `RAE_CHROME_BROWSER_URL`, or `/settings`) to its DevTools address, e.g. `http://172.17.0.1:9222`; rae attaches there instead of auto-connecting. No HAR file is saved, so `engineer <run_id>` cannot regenerate these runs; run `agent` again instead.\n- **auto**: Playwright MCP, records a HAR and needs no Chrome setup.\n- **agent-browser**: [Vercel agent-browser](https://github.com/vercel-labs/agent-browser) **CLI** (not a Reverse API Engineer browser MCP server). At session start RAE uses whatever `agent-browser` is already on `PATH`, otherwise runs **`npm install -g <pin>`** (same pin as config / `RAE_AGENT_BROWSER_PACKAGE`), prints a yellow notice, validates with **`--help`**, and only then falls back to **`npx -y <pin>`** if npm cannot install. Prompts embed the resolved shell prefix alongside **`skills get core --full`**, **`skills list`**, HAR phases, cloud notes from `agent_browser_notes`. Tune with `agent_browser_npx_package` (optional), env `RAE_AGENT_BROWSER_*`. First Chromium fetch: **`agent-browser install`** (add `--with-deps` on trimmed Linux).\n\n\nOptional sanity checks:\n\n```bash\nagent-browser doctor --offline --quick || true\nagent-browser skills list >/dev/null\n```\n\n## Configuration\n\nSettings live in `~/.reverse-api/config.json` and can be edited via `/settings` in the CLI:\n\n```json\n{\n  \"agent_provider\": \"chrome-mcp\",\n  \"agent_browser_npx_package\": \"agent-browser@0.45.1\",\n  \"agent_browser_notes\": \"\",\n  \"antigravity_model\": \"gemini-4-hydrogen\",\n  \"antigravity_thinking_level\": null,\n  \"claude_code_model\": \"claude-sonnet-4-6\",\n  \"claude_setting_sources\": [],\n  \"ollama_auto_start\": true,\n  \"ollama_base_url\": \"http://127.0.0.1:11434\",\n  \"opencode_auto_start\": true,\n  \"opencode_base_url\": \"http://127.0.0.1:4096\",\n  \"opencode_model\": \"big-pickle\",\n  \"agy_model\": null,\n  \"hermes_max_turns\": null,\n  \"hermes_model\": null,\n  \"hermes_provider\": null,\n  \"opencode_npx_package\": \"@opencode/cli@2.6.6\",\n  \"opencode_provider\": \"opencode\",\n  \"opencode_silence_limit\": null,\n  \"copilot_model\": \"gpt-5\",\n  \"copilot_silence_limit\": null,\n  \"codex_model\": null,\n  \"codex_effort\": null,\n  \"codex_home\": null,\n  \"cursor_model\": \"composer-2.5\",\n  \"output_dir\": null,\n  \"output_language\": \"python\",\n  \"real_time_sync\": true,\n  \"generate_cli\": false,\n  \"generate_mcp\": false,\n  \"sdk\": \"claude\"\n}\n```\n\n- **Models**: Sonnet 5.5, Opus 5.5 (most capable), Opus 4.6 and Haiku 5.5 (fastest). Sonnet 4.6 stays the default until you choose another; it and Haiku 4.5 are still accepted in config and by `--model`. For OpenCode see [models.dev](https://models.dev).\n- **SDK**: `claude` (default), `opencode`, `codex` (OpenAI Codex), `cursor`, `copilot` (GitHub Copilot), `hermes`, `agy` (the Antigravity CLI, on your agy sign-in), or `antigravity` (the Antigravity SDK, with a Gemini API key).\n- **Copilot**: a session runs as long as Copilot keeps sending events. `copilot_silence_limit` (seconds, or `RAE_COPILOT_SILENCE_LIMIT`) sets how long it may send nothing before the session stops; `null` keeps 600 seconds.\n- **Hermes**: engineers a saved capture through the [`hermes` CLI](https://hermes-agent.nousresearch.com/docs) instead of an SDK. It needs Hermes Agent v2026.9.21 or later from the official installer (the PyPI package is older): `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on macOS, Linux and WSL2, `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell on Windows. It needs no API key in rae: the model, the provider and the authentication are your own Hermes configuration. `hermes_model` and `hermes_provider` override which model that configuration runs; leaving them `null` uses whatever Hermes already selects. `hermes_max_turns` overrides the turn cap from your Hermes config. Runs start with `--ignore-rules`, so an `AGENTS.md` or `CLAUDE.md` in the workspace cannot steer the run. Cost is estimated from the token counts the CLI reports, and stays at 0 for a model with no known price. It covers `engineer` only: while `sdk` is `hermes` the `agent` command stops before opening a browser, so capture with `claude`, `opencode`, `copilot` or `cursor`, then switch `sdk` back to `hermes` to engineer that run. `agent --dry-run` reports the same thing.\n- **agy (Antigravity CLI)**: runs through Google's `agy` CLI, on your own agy sign-in (`agy login`): rae needs no API key, and the run counts against your Antigravity plan, so its cost shows as 0. `agy_model` picks another model your account offers (`agy models`); `null` keeps its default. Like the other backends, the run approves agy's tools on its own. It covers `agent` runs too: agy takes MCP servers only from its own configuration, so the run adds rae's browser server there as `rae-browser-<pid>-<run id>` and removes it after, with the tool list agy keeps for it, and a server left by a run that crashed is removed by the next. While the run lasts, your other agy sessions see that server too.\n- **Antigravity with a Gemini API key**: the Antigravity SDK, for engineer and agent runs. Install with `uv tool install \"reverse-api-engineer[antigravity]\"` (or `pip install \"reverse-api-engineer[antigravity]\"`), set `GEMINI_API_KEY`, and set `\"sdk\": \"antigravity\"` (or pick it in `/settings`). Defaults to `gemini-4-hydrogen`; override with `antigravity_model` or `--model`, and optionally set `antigravity_thinking_level` (`\"minimal\"`, `\"low\"`, `\"medium\"`, `\"high\"`, or `\"xhigh\"`).\n- **Claude settings isolation**: Claude sessions don't load your Claude Code settings files, `CLAUDE.md`, hooks, plugins, permission rules or MCP servers, so your personal setup doesn't steer the agent. Organization-managed policy still applies, and Claude Code still reads its own state such as `~/.claude.json` and auto memory. If `~/.claude/settings.json` provides your authentication (`apiKeyHelper`, or Bedrock, Vertex or proxy variables under `env`), set `claude_setting_sources` to the layers to load, e.g. `[\"user\"]` or `[\"user\", \"project\", \"local\"]`. Each layer you list is loaded in full, including its hooks, plugins, permission rules and MCP servers.\n- **Claude auto-compaction** is enabled for isolated sessions even if you turned it off in `~/.claude.json`. RAE leaves that file unchanged and skips the override when you opt into settings with `claude_setting_sources`. To disable auto-compaction for a run, set `DISABLE_AUTO_COMPACT=1` in the environment.\n- **OpenCode setup**: with `sdk: \"opencode\"`, RAE needs OpenCode 2 (tested with 2.6.6). It reuses an existing server or downloads/starts `@opencode/cli@2.6.6` (a pinned release) through `npx`; a global OpenCode installation is not required. An OpenCode 1 server is refused with what to do. Fresh configurations default to the free `opencode/big-pickle` model. `/settings` shows a loading list, then offers a searchable **opencode provider / model** list populated from the server's conne"
+    },
+    "brief": {
+      "summary": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "problem": "该项目围绕“Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：Reverse engineer any website",
+        "主要使用 Python 开发",
+        "许可证：MIT"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "今日新增约 851 个 Star，进入 GitHub Trending。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "kalil0321/reverse-api-engineer",
+      "score": 84,
+      "category": "AI Agent / Skills",
+      "reason": "匹配关键词：codex、claude code、agent",
+      "generated_by_ai": false,
+      "velocity_score": 89,
+      "freshness_score": 20,
+      "ranking_score": 67.2,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 14,
+      "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "language": "Python",
+      "total_stars": 168843,
+      "forks": 17624,
+      "stars_today": 1249,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 1249
+    },
+    "details": {
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex",
+        "command-line",
+        "copilot",
+        "cursor-ai",
+        "html5",
+        "kiro",
+        "landing-page",
+        "mobile-ui",
+        "qoder",
+        "react",
+        "tailwindcss",
+        "trae",
+        "ui-design",
+        "uikit",
+        "windsurf-ai"
+      ],
+      "license_name": "MIT",
+      "created_at": "2025-11-30T11:36:31Z",
+      "updated_at": "2026-12-24T06:25:55Z",
+      "pushed_at": "2026-12-23T16:04:40Z",
+      "open_issues": 128,
+      "homepage": "https://www.uupm.cc/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# [UI UX Pro Max](https://uupm.cc)\n\n<p align=\"center\">\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.az.md\">🇦🇿 Azərbaycanca</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ar.md\">🇸🇦 العربية</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.id.md\">🇮🇩 Bahasa Indonesia</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ja.md\">🇯🇵 日本語</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ko.md\">🇰🇷 한국어</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.vi.md\">🇻🇳 Tiếng Việt</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.zh.md\">🇨🇳 简体中文</a> |\n  <a href=\"README.zh-Hant.md\">🇭🇰 繁體中文</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md\">🇺🇸 English</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.uk.md\">🇺🇦 Українська</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.fr.md\">🇫🇷 Français</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.fa.md\">🇮🇷 فارسی</a> |\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.tr.md\">🇹🇷 Türkçe</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases\"><img src=\"https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue\" alt=\"GitHub Release\"></a>\n  <img src=\"https://img.shields.io/badge/reasoning_rules-194-green?style=for-the-badge\" alt=\"194 Reasoning Rules\">\n  <img src=\"https://img.shields.io/badge/UI_styles-80_searchable-purple?style=for-the-badge\" alt=\"80 searchable UI styles\">\n  <img src=\"https://img.shields.io/badge/python-3.x-yellow?style=for-the-badge&logo=python&logoColor=white\" alt=\"Python 3.x\">\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=green\" alt=\"License\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/ui-ux-pro-max-cli\"><img src=\"https://img.shields.io/npm/v/ui-ux-pro-max-cli?style=flat-square&logo=npm&label=CLI\" alt=\"npm\"></a>\n  <a href=\"https://www.npmjs.com/package/ui-ux-pro-max-cli\"><img src=\"https://img.shields.io/npm/dm/ui-ux-pro-max-cli?style=flat-square&label=downloads\" alt=\"npm downloads\"></a>\n  <a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/stargazers\"><img src=\"https://img.shields.io/github/stars/nextlevelbuilder/ui-ux-pro-max-skill?style=flat-square&logo=github\" alt=\"GitHub stars\"></a>\n  <a href=\"https://paypal.me/uiuxpromax\"><img src=\"https://img.shields.io/badge/PayPal-Support%20Development-00457C?style=flat-square&logo=paypal&logoColor=white\" alt=\"PayPal\"></a>\n</p>\n\nAn AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks.\n\n<p align=\"center\">\n  <a href=\"https://uupm.cc\">\n    <img src=\"screenshots/website.png\" alt=\"UI UX Pro Max\" width=\"800\">\n  </a>\n</p>\n\n<p align=\"center\">\n  <b>If you find this useful, consider supporting the project:</b><br><br>\n  <a href=\"https://paypal.me/uiuxpromax\"><img src=\"https://img.shields.io/badge/PayPal-Donate-00457C?style=for-the-badge&logo=paypal&logoColor=white\" alt=\"PayPal Donate\"></a>\n</p>\n\n<p align=\"center\">\n  <i>Other projects</i><br>\n  <a href=\"https://nextlevelbuilder.io\">NextLevelBuilder.io</a> | <a href=\"https://goclaw.sh\">GoClaw.sh</a> | <a href=\"https://agentkit.best\">AgentKit.best</a> | <a href=\"https://tose.sh\">TOSE.sh</a>\n</p>\n\n---\n\n<p align=\"center\">\n  <span>Check Out Our New Skill:</span>\n  <br/>\n  <a href=\"https://github.com/viettranx/3dviz-pro-max\" target=\"_blank\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cdn.nextlevelbuilder.io/skills/3dviz/wordmark-dark.svg\">\n      <img src=\"https://cdn.nextlevelbuilder.io/skills/3dviz/wordmark.svg\" alt=\"3Dviz Pro Max\" height=\"56\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\"><b>Turn an idea into a 3D scene worth exploring.</b></p>\n\n<p align=\"center\">\n  <img src=\"https://cdn.nextlevelbuilder.io/skills/3dviz/harness-village.gif\" width=\"800\" alt=\"Harness Village: a fantasy village with camera navigation and animated creatures\">\n</p>\n\n<p align=\"center\">\n  <sub><b>Visual inspiration, not a benchmark.</b> An author-supplied project recorded <i>before</i> this skill existed; its UI contains Vietnamese. Historical footage, not an English demo or a runtime test of the skill — see <a href=\"https://github.com/viettranx/3dviz-pro-max/blob/main/docs/demos/README.md\">media provenance</a>.</sub>\n</p>\n\n<p align=\"center\">\n  🤌 Website: <a href=\"https://3dviz.dev/\" target=\"_blank\">https://3dviz.dev/</a>\n</p>\n\n---\n\n## What's New in v2.0\n\n### Intelligent Design System Generation\n\nThe flagship feature of v2.0 is the **Design System Generator** - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds.\n\n```\n+----------------------------------------------------------------------------------------+\n|  TARGET: Serenity Spa - RECOMMENDED DESIGN SYSTEM                                      |\n+----------------------------------------------------------------------------------------+\n|                                                                                        |\n|  PATTERN: Hero-Centric + Social Proof                                                  |\n|     Conversion: Emotion-driven with trust elements                                     |\n|     CTA: Above fold, repeated after testimonials                                       |\n|     Sections:                                                                          |\n|       1. Hero                                                                          |\n|       2. Services                                                                      |\n|       3. Testimonials                                                                  |\n|       4. Booking                                                                       |\n|       5. Contact                                                                       |\n|                                                                                        |\n|  STYLE: Soft UI Evolution                                                              |\n|     Keywords: Soft shadows, subtle depth, calming, premium feel, organic shapes        |\n|     Best For: Wellness, beauty, lifestyle brands, premium services                     |\n|     Performance: cost:low | Accessibility: risk:conditional; verify requirements       |\n|                                                                                        |\n|  COLORS:                                                                               |\n|     Primary:    #E8B4B8 (Soft Pink)                                                    |\n|     Secondary:  #A8D5BA (Sage Green)                                                   |\n|     CTA:        #D4AF37 (Gold)                                                         |\n|     Background: #FFF5F5 (Warm White)                                                   |\n|     Text:       #2D3436 (Charcoal)                                                     |\n|     Notes: Calming palette with gold accents for luxury feel                           |\n|                                                                                        |\n|  TYPOGRAPHY: Cormorant Garamond / Montserrat                                           |\n|     Mood: Elegant, calming, sophisticated                                              |\n|     Best For: Luxury brands, wellness, beauty, editorial                               |\n|     Google Fonts: https://fonts.google.com/share?selection.family=...                  |\n|                                                                                        |\n|  KEY EFFECTS:                                                                          |\n|     Soft shadows + Context-appropriate transitions + Gentle hover states               |\n|                                                                                        |\n|  AVOID (Anti-patterns):                                                                |\n|     Bright neon colors + Harsh animations + Dark mode + AI purple/pink gradients       |\n|                                                                                        |\n|  PRE-DELIVERY CHECKLIST:                                                               |\n|     [ ] No emojis as icons (use SVG: Heroicons/Lucide)                                 |\n|     [ ] cursor-pointer on all clickable elements                                       |\n|     [ ] Interaction timing follows the platform, component, and user preference        |\n|     [ ] Light mode: text contrast 4.5:1 minimum                                        |\n|     [ ] Focus states visible for keyboard nav                                          |\n|     [ ] prefers-reduced-motion respected                                               |\n|     [ ] Text, chips, and badges reflow without clipping or broken labels               |\n|     [ ] Responsive: 375px, 768px, 1024px, 1440px                                       |\n|                                                                                        |\n+----------------------------------------------------------------------------------------+\n```\n\n### How Design System Generation Works\n\n```\n┌─────────────────────────────────────────────────────────────────┐\n│  1. USER REQUEST                                                │\n│     \"Build a landing page for my beauty spa\"                    │\n└─────────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────────┐\n│  2. MULTI-DOMAIN SEARCH (5 parallel searches)                   │\n│     • Product type matching (194 categories)                    │\n│     • Style recommendations (80 searchable; 51 active)          │\n│     • Color palette selection (194 palettes)                    │\n│     • Landing page patterns (34 patterns)                       │\n│     • Typography pairing (74 font combinations)                 │\n└─────────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────────┐\n│  3. REASONING ENGINE                                            │\n│     • Match product → UI category rules                         │\n│     • Apply style priorities (BM25 ranking)                     │\n│     • Filter anti-patterns for industry                         │\n│     • Process decision rules (JSON conditions)                  │\n└─────────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────────┐\n│  4. COMPLETE DESIGN SYSTEM OUTPUT                               │\n│     Pattern + Style + Colors + Typography + Effects             │\n│     + Anti-patterns to avoid + Pre-delivery checklist           │\n└─────────────────────────────────────────────────────────────────┘\n```\n\n### 194 Industry-Specific Reasoning Rules\n\nThe reasoning engine includes specialized rules for:\n\n| Category | Examples |\n|----------|----------|\n| **Tech & SaaS** | SaaS, Micro SaaS, B2B Service, Developer Tool / IDE, AI/Chatbot Platform, Cybersecurity Platform |\n| **Finance** | Fintech/Crypto, Banking, Insurance, Personal Finance Tracker, Invoice & Billing Tool |\n| **Healthcare** | Medical Clinic, Pharmacy, Dental, Veterinary, M"
+    },
+    "brief": {
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "problem": "该项目围绕“An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：An AI skill that provides de",
+        "主要使用 Python 开发",
+        "主题包括：ai-skills、antigravity、claude、claude-code"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "今日新增约 1,249 个 Star，进入 GitHub Trending。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "score": 72,
+      "category": "AI Agent / Skills",
+      "reason": "匹配关键词：ai skill、codex",
+      "generated_by_ai": false,
+      "velocity_score": 94,
+      "freshness_score": 20,
+      "ranking_score": 62.5,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 18,
+      "full_name": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "language": "Python",
+      "total_stars": 11432,
+      "forks": 944,
+      "stars_today": 2957,
+      "source": "trending",
+      "history_label": "连续上榜",
+      "star_gain": 2957
+    },
+    "details": {
+      "topics": [],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-07-21T22:04:12Z",
+      "updated_at": "2026-12-24T06:26:06Z",
+      "pushed_at": "2026-12-23T04:48:08Z",
+      "open_issues": 98,
+      "homepage": "https://docs.nvidia.com/noca/docs/overview",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/readme/noca-dark.svg\">\n    <img src=\"docs/readme/noca-light.svg\" width=\"820\" alt=\"NVIDIA-Labs Open Computer Agent (NOCA)\">\n  </picture>\n</p>\n\n<h3 align=\"center\">Run AI agents across multiple desktops from one terminal.</h3>\n\n<p align=\"center\">\n  <a href=\"https://github.com/NVIDIA\"><img src=\"docs/readme/nvidia.svg\" alt=\"NVIDIA\"></a>\n  <a href=\"https://arxiv.org/abs/2612.29645\"><img src=\"docs/readme/arxiv.svg\" alt=\"arXiv 2612.29645\"></a>\n  <a href=\"https://arxiv.org/pdf/2612.29645\"><img src=\"docs/readme/paper.svg\" alt=\"NOCA paper (PDF)\"></a>\n  <a href=\"https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope\"><img src=\"docs/readme/blog.svg\" alt=\"Blog NVIDIA\"></a>\n  <a href=\"LICENSE\"><img src=\"docs/readme/license.svg\" alt=\"License: Apache 2.0\"></a>\n</p>\n\n<p align=\"center\">\n  <strong>\n  <a href=\"https://nvidia-noca.docs.buildwithfern.com/noca/docs/overview\">Docs</a> &nbsp;·&nbsp;\n  <a href=\"https://nvidia-noca.docs.buildwithfern.com/noca/docs/quickstart\">Quick Start</a> &nbsp;·&nbsp;\n  <a href=\"docs/cli/README.md\">CLI Reference</a> &nbsp;·&nbsp;\n  <a href=\"examples/demos/README.md\">Examples</a> &nbsp;·&nbsp;\n  <a href=\"https://arxiv.org/abs/2612.29645\">Paper</a> &nbsp;·&nbsp;\n  <a href=\"https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope\">Blog</a> &nbsp;·&nbsp;\n  <a href=\"SECURITY.md\">Security</a>\n  </strong>\n</p>\n\n**NOCA** is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes.\n\nNOCA provides the agent and tools to configure, run, and inspect experiments. [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session.\n\nhttps://github.com/user-attachments/assets/e2138b01-bcf1-4cb4-9120-080ea8edf0b7\n\n<p align=\"center\">\n  <sub>An example experiment with eight VMs, eight sandboxes and eight tasks running in parallel, scripted from one terminal.</sub>\n</p>\n\nStart with the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up NOCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the [repeatable examples](examples/demos/README.md).\n\n## Research focus\n\n- **Security controls:** study how sandbox policies, credential separation and tool approvals constrain agent access and actions.\n- **Planning and execution:** investigate how agents turn natural-language goals into actions across graphical applications, browsers and shells.\n- **Model configurations:** compare models used for planning, execution and assessment.\n- **Task analysis:** inspect recorded actions, intermediate state and outcomes to study agent behavior and failure cases.\n\nThe code, setup guides and example runs support experimentation and evaluation.\n\n## Benchmark Results\n\nThese results come from NOCA runs with the models listed below. For OSWorld, the first percentage shows the share of tasks completed in full. The percentage in parentheses includes partial credit.\n\n| Benchmark | Model | Tasks | Metric | Result |\n| --- | --- | ---: | --- | ---: |\n| OSWorld 1.0 | Claude Opus 5.5 | 360 | Full success (partial credit) | **88.1% (90.8%)** |\n| OSWorld 2.1 | Claude Opus 5.5 | 108 | Full success (partial credit) | **44.4% (83.0%)** |\n| WebArena-Verified | Claude Opus 5.5 | 678 of 812 | Pass rate | **76.4%** |\n| MyPCBench | Claude Opus 4.8 | 184 | Perfect tasks | **63.6%** |\n| MyPCBench | GPT-5.6-sol | 184 | Perfect tasks | **60.3%** |\n| WeaveBench | Claude Opus 4.7 | 114 | Pass rate (score ≥ 0.80) | **42.1%** |\n\n## What is in this repository\n\n| Component | What it does | Start here |\n| --- | --- | --- |\n| **CLI** (Go) | Creates and manages VMs and agent sandboxes, routes model requests, and starts and monitors tasks. | [CLI documentation](docs/cli/README.md) |\n| **Agent** (Python) | Experimental planning, tool execution and result assessment with computer, browser and terminal tools. Runs inside an [OpenShell](https://github.com/NVIDIA/OpenShell) sandbox. | [`agent/`](agent/) and [agent documentation](agent/docs/README.md) |\n| **VM services** | HTTPS services on the target machine that let the agent control its screen, browser and terminal. Published as GitHub release archives and installed by the CLI. | [VM usage](docs/cli/README.md#vm-usage) |\n| **Documentation site** | Setup guides, architecture notes and CLI reference, built with Fern from `hosted_docs/`. | [`hosted_docs/`](hosted_docs/README.md) |\n\n## How it works\n\n![NOCA architecture: the operator drives the CLI, which creates an OpenShell sandbox running the agent, which controls the target VM through HTTPS tool services](docs/architecture.svg)\n\n1. You or your automation run CLI commands. The CLI provisions a target VM (Multipass, or your own machine over SSH) and starts the computer, browser and terminal services on it.\n2. The CLI creates an OpenShell sandbox from the agent image and links it to the VM.\n3. The agent in the sandbox calls the VM's services over HTTPS and asks the model endpoint you configured what to do next. The CLI's router keeps provider credentials out of the sandbox.\n4. Task state and execution events are saved for inspection. You can read logs, respond to input requests, review tool approvals and control task execution through the CLI.\n\nSee the [architecture overview](docs/architecture.md) and the [agent architecture](agent/docs/architecture.md) for details.\n\n## Run an experiment\n\nFollow the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up NOCA, run a desktop observation task and inspect the answer and event log.\n\nAfter that, choose a task from the [repeatable examples](examples/demos/README.md). The landing page explains what each example does and links to its task prompt, input files, setup, model settings, and expected result.\n\nFor example, the photo colour-grading task applies the style of an original/edited reference pair to another image.\n\n## The agent\n\nThe agent is a Python package in [`agent/`](agent/), built on [Pydantic AI](https://ai.pydantic.dev). It is published as the container image `ghcr.io/nvidia/noca`, which the CLI pulls and verifies when it creates a sandbox.\n\n- **Agent roles:** a planner proposes steps, executors act through computer, browser or terminal tools, and an assessor evaluates results against task requirements.\n- **Approvals and feedback:** configurable tool approvals and input requests let a researcher inspect actions and provide feedback during a run.\n- **Model configuration:** planning and execution roles can use different OpenAI-compatible endpoints. The assessor uses the planner model configuration. No model weights are bundled.\n- **Tool access:** connect tools from [MCP servers](agent/docs/guides/mcp.md), or send direct controller requests without a model in [Lite mode](agent/docs/guides/lite.md).\n\nTo run the agent on its own, follow the [agent README](agent/README.md).\n\n## Example experiments\n\n### Inspect a recorded run\n\nA real OSWorld 2.1 run of the same colour-grading task is available in the [NOCA traces dataset](https://huggingface.co/datasets/ssam12345/OSWorld-NOCA-Traces). Task `061` in run `weekly-2.1-full-20261119T234636Z-c15bb5c` used agent revision `c15bb5c`. This is a recorded benchmark run, not output from the quickstart or a run of the current release. Dataset access is currently restricted.\n\nAt prediction 7, the [trajectory](https://huggingface.co/datasets/ssam12345/OSWorld-NOCA-Traces/blob/main/osworld-v2/weekly-2.1-full-20261119T234636Z-c15bb5c/runs-a1/061-a1/20261120T090812549453Z/tasks/061/runs/20261120T090812801659Z/tasks/061/traj.jsonl) records a terminal action that saves the edited photo and checks the file. Selected output from that action, which returned code `0`:\n\n```text\n-rw-r--r-- 1 user user 8640099 Nov 20 17:14 IMG_7318_edited.jpg\nJPEG (6048, 8064) RGB 596\n```\n\nSelected fields from the same run's [summary](https://huggingface.co/datasets/ssam12345/OSWorld-NOCA-Traces/blob/main/osworld-v2/weekly-2.1-full-20261119T234636Z-c15bb5c/runs-a1/061-a1/20261120T090812549453Z/tasks/061/runs/20261120T090812801659Z/tasks/061/summary.json):\n\n```json\n{\n  \"score\": 1.0,\n  \"predictions\": 25,\n  \"agent_status\": \"succeeded\",\n  \"terminal_commands\": 7,\n  \"used_requests\": 27\n}\n```\n\nThe summary reports task completion and the benchmark score. This run used terminal operations as well as desktop interactions. For your own runs, inspect [task events](agent/docs/guides/budgets-and-audit.md#audit-traces), the result and saved artifacts.\n\nEach recording shows an individual NOCA run, sped up to about three minutes with the steps captioned on screen. Results depend on the configured model, task and target environment.\n\n### Find where a photo was taken\n\nFrom a single street photo, the agent reads the signs, matches the scene in Google Street View and returns the coordinates.\n\nhttps://github.com/user-attachments/assets/2f68761d-dc42-4a77-93a1-262c21661948\n\n### Book a train trip for two\n\nIt plans a multi-leg rail journey on a booking site while following the traveler's constraints on dates, transfers and cost.\n\nhttps://github.com/user-attachments/assets/d3928f07-ad0a-4bce-8e09-d0762ca12348\n\n### Rebuild a 3D part from a video\n\nIt watches a reference video of a CAD session, then reproduces the part in SolveSpace and saves it.\n\nhttps://github.com/user-attachments/assets/f2dd43c8-aed5-406a-ad79-3860633a15aa\n\n### Resolve co-author comments in Overleaf\n\nIt works through review comments in a shared LaTeX project while other authors are editing.\n\nhttps://github.com/user-attachments/assets/ab6fc91f-66b4-477d-a40b-54a517683398\n\n### Fix a heart-rate monitor circuit board\n\nIn KiCad, it adds the missing analog front-end chip, wires it into the schematic and routes the copper on the board.\n\nhttps://github.com/user-attachments/assets/038f621f-9bc9-4807-9cf4-c246461f04a9\n\n## Documentation\n\n| Topic | Where |\n| --- | --- |\n| CLI commands, configuration, sandboxes and VMs | [CLI documentation](docs/cli/README.md) |\n| Agent install, configuration and architecture | [Agent documentation](agent/docs/README.md) |\n| CLI architecture and task protocol | [Architecture](docs/architecture.md), [CLI protocol](docs/cli-protocol-spec.md) |\n| MCP servers in sandboxes | [MCP support](docs/mcp-support.md) |\n| Signed agent images | [Signed agent](docs/signed-agent.md) |\n| Credential storage, SSH and file transfer | [Credential storage](docs/credential-storage.md), [SSH transport](docs/ssh-transport.md), [VM transfer](docs/vm-transfer.md) |\n| Dev container and local CI | [Dev container](docs/dev-container.md), [Local GitHub Actions](docs/local-github-actions.md) |\n\n## Citation\n\nIf you use NOCA in your research, please cite [our paper](https://arxiv.org/abs/2612.29645).\n\n```bibtex\n@article{li2026noca,\n  title = {{NVIDIA-Labs Open Computer Agent (NOCA)}: Secure, Scalable Computer Use},\n  author = {Li, Xuelin and Pillai, Abhishek and Nayak, Samir Kumar and Chen, Yuan and\n            Shrimali, Samyak and Somayajula, Sanjana and Fu, Michael and Murphy, Kris and Sessions, Nicola},\n  journal = {arXiv preprint arXiv:2612.29645},\n  year = {2026},\n  url = {https://arxiv.org/abs/2612.29645}\n}\n```\n\n## Community\n\n- **Bugs and feature requests:** [GitHub Issues](https://github.com/NVIDIA/NOCA/issues). See [SUPPORT.md](SUPPORT.md) for what we can help with.\n- **Security vulnerabilities:** follow [SECURITY.md](SECURITY.md). Do not open a public issue.\n- **Contributing, conduct and governance:** [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md)"
+    },
+    "brief": {
+      "summary": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "problem": "该项目围绕“NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：NVIDIA Open Computer Agent (",
+        "主要使用 Python 开发",
+        "许可证：Apache-2.0"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "今日新增约 2,957 个 Star，进入 GitHub Trending。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "NVIDIA/NOCA",
+      "score": 60,
+      "category": "AI Agent / Skills",
+      "reason": "匹配关键词：agent",
+      "generated_by_ai": false,
+      "velocity_score": 100,
+      "freshness_score": 40,
+      "ranking_score": 61.0,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "jaisurya-dev-art/rigby2d",
+      "url": "https://github.com/jaisurya-dev-art/rigby2d",
+      "description": "Open-source 2D skeletal animation editor for games and film. AutoRig layered PSDs, animate with meshes, IK and physics, lip-sync from audio, render video, export JSON/.skel. JavaScript, Rust, Godot, Unity and more runtimes. Built-in MCP server for AI assistants. Docs: rigby2d.com/docs",
+      "language": "JavaScript",
+      "total_stars": 694,
+      "forks": 82,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "2d-animation",
+        "ai",
+        "animation",
+        "animation-editor",
+        "cocos-creator",
+        "defold",
+        "film",
+        "game-development",
+        "game-runtime",
+        "gdextension",
+        "godot-engine",
+        "javascript",
+        "lip-sync",
+        "mcp",
+        "psd",
+        "rigging",
+        "rust",
+        "skeletal-animation",
+        "unity-runtime",
+        "unity2d"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-10-13T07:54:59Z",
+      "updated_at": "2026-12-24T05:56:15Z",
+      "pushed_at": "2026-12-24T06:25:30Z",
+      "open_issues": 15,
+      "homepage": "https://rigby2d.com",
+      "archived": false,
+      "default_branch": "develop",
+      "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"branding/logos/rigby2d-logo.svg\">\n    <img src=\"branding/logos/rigby2d-logo-light.svg\" alt=\"Rigby2D\" width=\"400\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <b>English</b> · <a href=\"readme/README.ja.md\">日本語</a> · <a href=\"readme/README.zh-CN.md\">简体中文</a> · <a href=\"readme/README.ko.md\">한국어</a> · <a href=\"readme/README.es.md\">Español</a> · <a href=\"readme/README.pt-BR.md\">Português (Brasil)</a> · <a href=\"readme/README.id.md\">Bahasa Indonesia</a>\n</p>\n\n<h3 align=\"center\">Open-source 2D skeletal animation for games and film.</h3>\n\n<p align=\"center\">\n  Rig your art with bones and meshes, animate it, render it as film, and ship it to any game engine. Free forever.\n</p>\n\n<p align=\"center\">\n  <b>Made for artists. By hand or with AI, your choice.</b> <a href=\"#no-generative-ai-rigby2d-is-a-tool-for-artists\">What that means</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://rigby2d.com/editor/\"><img alt=\"Try it in your browser\" src=\"https://img.shields.io/badge/%E2%96%B6%20Try%20it-in%20your%20browser-b5d3e7?style=for-the-badge&labelColor=0a0a0b\" height=\"34\"></a>\n  <a href=\"https://rigby2d.com/#download\"><img alt=\"Download\" src=\"https://img.shields.io/badge/%E2%AC%87%20Download-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-5ea2ff?style=for-the-badge&labelColor=0a0a0b\" height=\"34\"></a>\n  <a href=\"https://discord.gg/VQZ875eq6s\"><img alt=\"Join our Discord\" src=\"https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=0a0a0b\" height=\"34\"></a>\n  <a href=\"https://x.com/Rigby2d\"><img alt=\"Follow @Rigby2d on X\" src=\"https://img.shields.io/badge/Follow-%40Rigby2d-1d1d1f?style=for-the-badge&logo=x&logoColor=white&labelColor=0a0a0b\" height=\"34\"></a>\n  <br>\n  <sub>Windows · macOS · Linux · or the full editor in your browser, nothing to install</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://rigby2d.com/\">Website</a> · <a href=\"https://rigby2d.com/docs/\">Documentation</a> · <a href=\"https://rigby2d.com/blog/\">Devlog</a> · <a href=\"https://rigby2d.com/addons/\">Add-ons</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://youtu.be/Yqh1_XLBHsU\"><img src=\"https://img.youtube.com/vi/Yqh1_XLBHsU/maxresdefault.jpg\" alt=\"Watch the Rigby2D 0.6 Mammoth trailer on YouTube\" width=\"720\"></a><br>\n  <sub>▶ <a href=\"https://youtu.be/Yqh1_XLBHsU\">Watch the 0.6 Mammoth trailer</a>: every shot made in Rigby2D</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://alternativeto.net/software/rigby2d/about/?utm_source=badge&utm_medium=referral\"><img alt=\"Rigby2D on AlternativeTo\" src=\"https://alternativeto.net/static/badges/badge-compact-dark.svg\" height=\"80\"></a><br>\n  <sub>Listed on AlternativeTo next to Spine, DragonBones and Live2D</sub>\n</p>\n\n<h3 align=\"center\">Plays in the engine you already use</h3>\n\n<table align=\"center\">\n  <tr>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/godot/addons/rigby2d/README.md\"><img src=\"docs/images/engines/godot.svg\" width=\"56\" height=\"56\" alt=\"Godot\"><br><b>Godot</b></a><br><sub>4.3+</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/unity/com.rigby2d.unity/README.md\"><img src=\"docs/images/engines/unity.svg\" width=\"56\" height=\"56\" alt=\"Unity\"><br><b>Unity</b></a><br><sub>2021.3+ · 6</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/defold/README.md\"><img src=\"docs/images/engines/defold.svg\" width=\"56\" height=\"56\" alt=\"Defold\"><br><b>Defold</b></a><br><sub>1.14+</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/cocos/README.md\"><img src=\"docs/images/engines/cocos.svg\" width=\"56\" height=\"56\" alt=\"Cocos Creator\"><br><b>Cocos Creator</b></a><br><sub>3.8</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/phaser/README.md\"><img src=\"docs/images/engines/phaser.svg\" width=\"56\" height=\"56\" alt=\"Phaser\"><br><b>Phaser</b></a><br><sub>3.60+ · 4</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/pixi/README.md\"><img src=\"docs/images/engines/pixijs.svg\" width=\"56\" height=\"56\" alt=\"PixiJS\"><br><b>PixiJS</b></a><br><sub>8 · WebGPU</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/renpy/README.md\"><img src=\"docs/images/engines/renpy.svg\" width=\"56\" height=\"56\" alt=\"Ren'Py\"><br><b>Ren'Py</b></a><br><sub>8.3+</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"docs/runtimes.md#javascript\"><img src=\"docs/images/engines/javascript.svg\" width=\"56\" height=\"56\" alt=\"JavaScript\"><br><b>JavaScript</b></a><br><sub>any engine</sub></td>\n    <td align=\"center\" width=\"104\"><a href=\"runtimes/README.md\"><img src=\"docs/images/engines/rust.svg\" width=\"56\" height=\"56\" alt=\"Rust\"><br><b>Rust</b></a><br><sub>native</sub></td>\n  </tr>\n</table>\n\n<p align=\"center\"><sub>Nine free, open-source runtimes. Each plays the same animation as the editor, frame for frame.</sub></p>\n\n<p align=\"center\">\n  <a href=\"https://upstar.dev/r/jaisurya-dev-art/rigby2d\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://upstar.dev/badge/jaisurya-dev-art/rigby2d/award/gamedev-engines-dark.svg\">\n      <img alt=\"Upstar: #5 Riser Of The Week in Game engines, November 2026\" src=\"https://upstar.dev/badge/jaisurya-dev-art/rigby2d/award/gamedev-engines.svg\" width=\"250\" height=\"55\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <img alt=\"Status: public beta\" src=\"https://img.shields.io/badge/status-public%20beta-blue\">\n  <a href=\"#license\"><img alt=\"License: MIT or Apache-2.0\" src=\"https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg\"></a>\n  <a href=\"https://github.com/jaisurya-dev-art/rigby2d/stargazers\"><img alt=\"GitHub stars\" src=\"https://img.shields.io/github/stars/jaisurya-dev-art/rigby2d?style=flat&logo=github&color=yellow\"></a>\n  <a href=\"CONTRIBUTING.md\"><img alt=\"PRs welcome\" src=\"https://img.shields.io/badge/PRs-welcome-brightgreen.svg\"></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/screenshot.jpg\" alt=\"The Rigby2D 0.6 editor animating the Mammoth demo: viewport with its rig, tree, inspector and dopesheet\" width=\"800\"><br>\n  <sub>The 0.6 editor with the Mammoth demo: its rig in the viewport, the trumpet animation in the dopesheet, the tree and inspector docked on the right.</sub>\n</p>\n\n## Featured in\n\n- **Defold:** shared by the [official Defold account](https://x.com/defold/status/2125677864360325210), with the Rigby2D runtime on the [Defold Asset Portal](https://defold.com/assets/rigby2d/).\n- **Polydium (CG · VFX · Game Daily Briefing):** [Rigby2D — 레이어 PSD를 자동으로 리깅하는 오픈소스 2D 스켈레탈 애니메이션 에디터](https://polydium.net/briefing/8df9db93-0abf-4032-bd88-acbdf95ec431) — featured in the [Polydium Pipeline Briefing](https://polydium.net/briefing) for Korean game and VFX studios.\n- **Portable Linux Apps:** [Rigby2D AppImage for Linux](https://portable-linux-apps.github.io/en/app/rigby2d.html) — listed in the AppImage catalog of the [AM package manager](https://github.com/ivan-hc/AM).\n- **Open-source & AI indexes:** Listed in [Trendshift Top Game Engine Open-Source Projects (2026)](https://trendshift.io/topics/game-engine), [Nicheloom](https://www.nicheloom.com/launches/57217/), and [Context7](https://context7.com/jaisurya-dev-art/rigby2d).\n- **AlternativeTo:** [listed as an alternative](https://alternativeto.net/software/rigby2d/about/) next to Spine and DragonBones.\n\n## Documentation\n\n**[Read the documentation](https://rigby2d.com/docs/)**: guides with screenshots for every part of the editor, the\nruntimes and the MCP server. The pages are also in [`docs/`](docs/).\n\n| Get started | Rig | Animate | Ship and automate |\n| --- | --- | --- | --- |\n| [Installation](https://rigby2d.com/docs/installation.html) | [Importing art](https://rigby2d.com/docs/importing-art.html) | [Animating](https://rigby2d.com/docs/animating.html) | [Export](https://rigby2d.com/docs/export.html) |\n| [Quick start](https://rigby2d.com/docs/quick-start.html) | [AutoRig](https://rigby2d.com/docs/autorig.html) | [Graph editor](https://rigby2d.com/docs/graph-editor.html) | [Runtimes](https://rigby2d.com/docs/runtimes.html) |\n| [The interface](https://rigby2d.com/docs/interface.html) | [Bones and slots](https://rigby2d.com/docs/bones-and-slots.html) | [Poses and faces](https://rigby2d.com/docs/poses-and-faces.html) | [Python scripting](https://rigby2d.com/docs/scripting.html) |\n| [Demo projects](https://rigby2d.com/docs/demos.html) | [Meshes](https://rigby2d.com/docs/meshes.html) · [Constraints](https://rigby2d.com/docs/constraints.html) | [Film](https://rigby2d.com/docs/film.html) · [Scenes](https://rigby2d.com/docs/scenes.html) · [Lip-sync](https://rigby2d.com/docs/lip-sync.html) | [AI assistants (MCP)](https://rigby2d.com/docs/mcp.html) |\n\n## Features\n\n- **AutoRig**: a layered PSD, SVG or Aseprite file becomes an editable rig in one step: bones, joints,\n  bending meshes and IK.\n- **An interface built on one design language**: dock any panel anywhere or into another's tabs, a Rig\n  panel, saved layouts, and themes (Rigby Dark, Mammoth, Mantis, Rigby Light, or your own `.rigbytheme`).\n- **Full rigging toolset**: bones and point bones, weighted meshes with locked points and holes, linked\n  meshes, image sequences, skins, events, clipping and paths, with IK, transform, path, physics and\n  slider constraints that never jump. Test a pose or let the bone wiggle while you paint weights, and\n  move a joint after the rig is built without moving the art.\n- **2.5D turn and warp deformers**: one handle turns and tilts a head in depth, each side can be shaped\n  by hand, and nested lattices bend any mesh. All of it plays in every runtime.\n- **Animation**: Setup and Animate modes, dopesheet with tween lines, graph editor with Bézier handles,\n  onion skinning, pose library, face controls and retargeting between characters.\n- **Film workspace**: 4K, timecode, an animatable camera, audio tracks, viseme lip-sync with on-device\n  Whisper transcription, and **film effects** (drop shadow, light shading, glow, blur, colour grade,\n  particles, motion blur, depth of field), rendered on the GPU to PNG sequences, WebM with alpha and MP4.\n- **Scene composition**: several characters on one stage as actors with NLE-style clips (trim, speed,\n  loops, crossfades, their own audio), painted layers with parallax, and a camera, played in games by\n  the runtimes. See [Scenes](https://rigby2d.com/docs/scenes.html).\n- **Your work is safe**: saves that never leave a half-written file, `.rigby1` backups like Blender's\n  `.blend1`, auto-save, and crash recovery. See [Saving and recovery](https://rigby2d.com/docs/recovery.html).\n- **Preferences and add-ons**: the language (English, Japanese, Simplified and Traditional Chinese, Korean, Spanish,\n  Portuguese, Russian, Italian, Indonesian),\n  interface scale, shortcuts with Reference and Blender-like keys, and an add-on gallery for sandboxed\n  Python add-ons. See [Add-ons](https://rigby2d.com/docs/addons.html).\n- **Coming from other tools**: opens Spine exports (with a migration checker), DragonBones projects and\n  Aseprite files (tags become animations). See [Coming from Spine](https://rigby2d.com/docs/migrating-from-spine.html)\n  and [Coming from DragonBones](https://rigby2d.com/docs/migrating-from-dragonbones.html).\n- **Automation**: Python scripting and the `rigby` command line (convert, validate, export, AutoRig and\n  GPU renders from scripts and CI, see [Command line](https://rigby2d.com/docs/cli.html)). An optional,\n  separate **MCP server** opens the same project files to an AI assistant you choose, if you want one\n  (see [Rigby2D and AI](#no-generative-ai-rigby2d-is-a-tool-for-artists)).\n- **Lossless skeleton JSON (3.8, 4.2, 4.3) and binary `.skel`** with texture atlases, played by nine\n  runtimes: **JavaScript, Phaser, PixiJS, Rust, C++ (Defold), Unity, Godot, Cocos Creator and Python\n  (Ren'Py)**, all checked frame by frame against the editor. *Get runtimes…* in the editor installs them.\n- **Sprite sheets** for engines that play frames: packed with TexturePacker/Aseprite-style JSON, a\n  Defold atlas, or P"
+    },
+    "brief": {
+      "summary": "Open-source 2D skeletal animation editor for games and film. AutoRig layered PSDs, animate with meshes, IK and physics, lip-sync from audio, render video, export JSON/.skel. JavaScript, Rust, Godot, Unity and more runtimes. Built-in MCP server for AI assistants. Docs: rigby2d.com/docs",
+      "problem": "该项目围绕“Open-source 2D skeletal animation editor for games and film. AutoRig layered PSDs, animate with meshes, IK and physics, lip-sync from audio, render video, export JSON/.skel. JavaScript, Rust, Godot, Unity and more runtimes. Built-in MCP server for AI assistants. Docs: rigby2d.com/docs”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：Open-source 2D skeletal anim",
+        "主要使用 JavaScript 开发",
+        "主题包括：2d-animation、ai、animation、animation-editor"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "近期保持活跃，ACG 雷达发现时已有 694 个 Star。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "动画",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "jaisurya-dev-art/rigby2d",
+      "score": 84,
+      "category": "动画",
+      "reason": "匹配关键词：animation、skeletal animation、rigging",
+      "generated_by_ai": false,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 52.5,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 13,
+      "full_name": "sgl-project/sglang-omni",
+      "url": "https://github.com/sgl-project/sglang-omni",
+      "description": "High Performance Serving Runtime For Interactive Super Intelligence System",
+      "language": "Python",
+      "total_stars": 2398,
+      "forks": 986,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "asr",
+        "audio-generation",
+        "cuda",
+        "distributed-inference",
+        "inference",
+        "interactive",
+        "model-serving",
+        "multimodal",
+        "music-generation",
+        "openai-api",
+        "pytorch",
+        "sglang",
+        "speech-recognition",
+        "streaming",
+        "text-to-speech",
+        "tts"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-01-07T06:58:29Z",
+      "updated_at": "2026-12-24T06:02:37Z",
+      "pushed_at": "2026-12-24T06:23:55Z",
+      "open_issues": 1541,
+      "homepage": "https://sgl-project.github.io/sglang-omni/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n<img src=\"https://raw.githubusercontent.com/sgl-project/sglang-omni/main/docs/_static/image/sgl-omni-logo.svg\" alt=\"logo\" width=\"400\"></img>\n\n<p>\n<a href=\"https://pypi.org/project/sglang-omni/\"><img src=\"https://img.shields.io/pypi/v/sglang-omni?style=for-the-badge&logo=pypi&logoColor=white&label=PyPI\" alt=\"PyPI\"></a>\n<a href=\"https://github.com/sgl-project/sglang-omni\"><img src=\"https://img.shields.io/github/stars/sgl-project/sglang-omni?style=for-the-badge&logo=github&label=stars\" alt=\"GitHub stars\"></a>\n<a href=\"https://github.com/sgl-project/sglang-omni/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/sgl-project/sglang-omni?style=for-the-badge\" alt=\"license\"></a>\n<a href=\"https://github.com/sgl-project/sglang-omni/issues\"><img src=\"https://img.shields.io/github/issues-closed-raw/sgl-project/sglang-omni?style=for-the-badge&label=closed%20issues\" alt=\"closed issues\"></a>\n<a href=\"https://github.com/sgl-project/sglang-omni/issues\"><img src=\"https://img.shields.io/github/issues-raw/sgl-project/sglang-omni?style=for-the-badge&label=open%20issues\" alt=\"open issues\"></a>\n<a href=\"https://deepwiki.com/sgl-project/sglang-omni\"><img src=\"https://img.shields.io/badge/Ask-DeepWiki-087fca?style=for-the-badge\" alt=\"Ask DeepWiki\"></a>\n</p>\n\n</div>\n\n--------------------------------------------------------------------------------\n\n<p align=\"center\">\n<a href=\"https://www.sglang.io/blog\"><b>Blog</b></a> |\n<a href=\"https://sgl-project.github.io/sglang-omni/\"><b>Documentation</b></a> |\n<a href=\"#quick-start\"><b>Quick Start</b></a> |\n<a href=\"https://sgl-project.github.io/sglang-omni/index.html\"><b>Cookbook</b></a> |\n<a href=\"https://github.com/sgl-project/sglang\"><b>SGLang</b></a> |\n<a href=\"https://slack.sglang.io\"><b>Join Slack</b></a>\n</p>\n\n<p align=\"center\">\n⭐ <b><a href=\"https://github.com/sgl-project/sglang-omni\">Star SGLang-Omni</a> to help more builders discover open infrastructure for multimodal and speech serving!</b>\n</p>\n\n## News\n\n- [2026/12] 🎙️ [Voxt 2.2.0](./Voxt/README.md) adds controls for splitting recordings and cleaning up transcripts on Mac. Our blog explains how Voxt runs speech recognition and text revision while you dictate. \\[[Blog](https://www.sglang.io/blog/voxt-dictation)\\] \\[[Changelog](./Voxt/CHANGELOG.md)\\]\n- [2026/12] 🚀 SGLang-Omni **v0.3.0** is on [PyPI](https://pypi.org/project/sglang-omni/). Install with `uv pip install --prerelease=allow \"sglang-omni==0.3.0\"`. \\[[Installation](https://sgl-project.github.io/sglang-omni/get_started/installation.html)\\]\n- [2026/11] 🗣️ With **TTS as a tool**, the model calls `tts_start` to speak. If the user interrupts, the runtime stops playback and returns the words the user likely heard in `heard_prefix`. \\[[Blog](https://www.sglang.io/blog/tts-as-a-tool)\\]\n- [2026/11] 🔁 OpenRSI × SGLang-Omni: recursive self-improvement (RSI) scaled to production AI infrastructure, with 14 merged PRs across 8 speech and omni models and +7.6% to +326.5% throughput on H100. \\[[Blog](https://index.openrsi.foundation/blog/2026/openrsi-sglang-omni/)\\]\n- [2026/10] 🗺️ A unified runtime for interactive intelligence: native full-duplex models, turn-based multimodal models, and cascaded systems, coordinated through composable graphs and persistent sessions. \\[[Blog](https://www.sglang.io/blog/omni-interactive-runtime)\\]\n- [2026/10] 🧩 The **Stage–Process–GPU (SPG) topology** lets you group model stages into processes and place them on GPUs without changing the model. \\[[Blog](https://www.sglang.io/blog/spg-topology)\\]\n\n<details>\n<summary>Earlier news</summary>\n\n- [2026/11] 🎙️ [Voxt 2.0](./Voxt/README.md) redefines open-source voice interaction on Mac: voice input, any-to-any translation, and a local AI assistant, with a 92% shorter wait after long dictation than 1.x. \\[[Download](https://github.com/sgl-project/sglang-omni/releases/download/voxt-v2.2.0/Voxt-2.2.0-arm64.dmg)\\] \\[[Changelog](https://github.com/sgl-project/sglang-omni/blob/main/Voxt/CHANGELOG.md)\\]\n- [2026/10] 🐟 Day-0 support for [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3): multi-speaker text-to-speech with voice cloning and natural-language control, streamed on `/v1/audio/speech`. \\[[Blog](https://fish.audio/blog/fish-audio-drama-3/)\\] \\[[Cookbook](https://sgl-project.github.io/sglang-omni/cookbook/fishaudio_drama3.html)\\] \\[[Technical Report](https://github.com/fishaudio/fish-speech/tree/main/docs/assets/Fish_Audio_Drama_3_Technical_Report.pdf)\\]\n- [2026/10] 🎙️ Introducing [Voxt](https://github.com/sgl-project/sglang-omni/tree/main/Voxt), an open-source voice input tool for Mac, now integrating SGLang-Omni for faster local speech recognition on Apple Silicon. Combine ASR with LLM-based text refinement and personal system prompts for accurate technical terminology and personalized voice input, with fully local or remote inference options. [[Download](https://github.com/sgl-project/sglang-omni/releases/download/voxt-v2.2.0/Voxt-2.2.0-arm64.dmg)][[Demo]](https://x.com/GenAI_is_real/status/2109419016205017181)\n- [2026/09] 🐧 Day-0 support for [AuK](https://huggingface.co/tencent/AuK) and [AuK-Flash](https://huggingface.co/tencent/AuK-Flash): text + voice instructions → 24 kHz speech on `/v1/audio/speech`, audio + editing instructions → edited speech on `/generate`. \\[[Cookbook](https://sgl-project.github.io/sglang-omni/cookbook/auk.html)\\]\n- [2026/08] 🎵 Day-0 support for [MiniMax Music 3](https://huggingface.co/MiniMaxAI/MiniMax-Music3): lyrics + caption → 32 kHz stereo song on `/v1/audio/speech`. \\[[Cookbook](https://sgl-project.github.io/sglang-omni/cookbook/minimax_music3.html)\\]\n- [2026/08] 🚀 TTS architecture refactor: shared pipeline state, engine construction, reference encoding, capability metadata, and vocoder scheduling. \\[[Roadmap](https://github.com/sgl-project/sglang-omni/issues/985)\\] \\[[Blog](https://github.com/zhaochenyang20/Awesome-ML-SYS-Tutorial/blob/main/sglang/sglang-omni/tts-refactor.md)\\]\n- [2026/06] 🔥 MOSS-TTS Local Transformer v1.5 on SGLang-Omni with native-streaming 48 kHz speech. \\[[Blog](https://lmsys.org/blog/2026-06-17-moss-tts-local-v15/)\\] \\[[Cookbook](https://sgl-project.github.io/sglang-omni/cookbook/moss_tts_local.html)\\]\n- [2026/06] 🔥 Higgs Audio v3 TTS for real-time, controllable speech. \\[[Blog](https://lmsys.org/blog/2026-06-04-higgs-audio-v3-tts/)\\] \\[[Cookbook](https://sgl-project.github.io/sglang-omni/cookbook/higgs_tts.html)\\]\n\n</details>\n\n## About\n\nSGLang-Omni is a multi-stage serving runtime for omni, speech, and TTS models. Its design target is multi-stage decoding: generation split across heterogeneous stages with different compute patterns, dependency structures, and resource needs. SGLang-Omni owns the pipeline topology, stage lifecycle, inter-stage transport, model-family integration layer, and OpenAI-compatible serving surface, while composing with [SGLang](https://github.com/sgl-project/sglang) for high-performance autoregressive scheduling and model execution where applicable.\n\n- **Multi-stage runtime**: SGLang-Omni models generation as coordinated stages: preprocessing, encoders, autoregressive engines, talkers, decoders, vocoders, and aggregators.\n- **Stage-specialized scheduling**: Each stage runs behind a scheduler matched to its workload, from SGLang-backed autoregressive scheduling to lightweight preprocessing and streaming vocoder loops.\n- **Transport-aware execution**: A control plane coordinates requests while the relay data plane moves tensor payloads across shared-memory, NCCL, NIXL, and Mooncake backends.\n- **API surface**: OpenAI-compatible endpoints expose multimodal chat, speech generation, batch speech, streaming speech, uploaded voices, and transcription.\n\n## What SGLang-Omni Serves\n\n- **Omni chat and speech**: [Qwen3-Omni](https://sgl-project.github.io/sglang-omni/cookbook/qwen3_omni.html), [MiniCPM-o 4.5](https://sgl-project.github.io/sglang-omni/cookbook/minicpm_o.html), [Ming-Omni](https://sgl-project.github.io/sglang-omni/cookbook/ming_omni.html), [Ming-3.0-audio-flash](https://sgl-project.github.io/sglang-omni/cookbook/ming3_audio.html) — multimodal understanding and text/audio replies.\n- **Native full-duplex conversation**: [MiniCPM-o 4.5](https://sgl-project.github.io/sglang-omni/cookbook/minicpm_o.html), [PersonaPlex](https://sgl-project.github.io/sglang-omni/cookbook/personaplex.html), [NemotronLabs VoiceChat](https://sgl-project.github.io/sglang-omni/cookbook/nemotron_voicechat.html), [Haru](https://sgl-project.github.io/sglang-omni/cookbook/haru.html), [AmphionLive-1.0](https://sgl-project.github.io/sglang-omni/cookbook/amphionlive.html) — live listening and speaking over `/v1/realtime`, including camera input with MiniCPM-o. [Full-duplex guide](https://sgl-project.github.io/sglang-omni/developer_reference/full_duplex_guide.html).\n- **Cascaded voice assistants**: Compose ASR → LLM → TTS services into streaming, turn-based conversations with voice activity detection, conversation history, turn taking, and interruption. [Streaming cascade guide](https://sgl-project.github.io/sglang-omni/developer_reference/full_duplex_guide.html#streaming-cascade).\n- **Image and video generation**: [LLaDA2.0-Uni](https://sgl-project.github.io/sglang-omni/cookbook/llada2_uni.html) for text/image understanding, image generation, and editing; [Cosmos3 Nano](https://sgl-project.github.io/sglang-omni/cookbook/cosmos3_nano.html) for interleaved understanding and generation, with native image, video, and action routes.\n- **Music generation**: [MiniMax Music 3](https://sgl-project.github.io/sglang-omni/cookbook/minimax_music3.html) and [YuE2](https://sgl-project.github.io/sglang-omni/cookbook/yue2.html) — lyrics + style → stereo song, at 32 kHz and 48 kHz respectively.\n- **Speech generation**: [Higgs Audio v3](https://sgl-project.github.io/sglang-omni/cookbook/higgs_tts.html), [MOSS-TTS](https://sgl-project.github.io/sglang-omni/cookbook/moss_tts.html), [MOSS-TTS Local](https://sgl-project.github.io/sglang-omni/cookbook/moss_tts_local.html), [Fish Audio Drama 3](https://sgl-project.github.io/sglang-omni/cookbook/fishaudio_drama3.html), [Fish Audio Realtime1-Mini](https://sgl-project.github.io/sglang-omni/cookbook/fishaudio_realtime1_mini.html) (via S2-Pro on `/v1/realtime`), [Fish Speech S2-Pro](https://sgl-project.github.io/sglang-omni/cookbook/fishaudio_s2_pro.html), [Qwen3-TTS](https://sgl-project.github.io/sglang-omni/cookbook/qwen3_tts.html), [Fun-CosyVoice3](https://sgl-project.github.io/sglang-omni/cookbook/fun_cosyvoice3.html), [Voxtral TTS](https://sgl-project.github.io/sglang-omni/cookbook/voxtral_tts.html), [Ming-Omni-TTS](https://sgl-project.github.io/sglang-omni/cookbook/ming_tts.html), [Ming-3.0-TTS](https://sgl-project.github.io/sglang-omni/cookbook/ming3_tts.html), [dots.tts](https://sgl-project.github.io/sglang-omni/cookbook/dots_tts.html), [ZONOS2](https://sgl-project.github.io/sglang-omni/cookbook/zonos2.html) — `/v1/audio/speech`, with batch, streaming, and voice features varying by model.\n- **Instruction-driven speech generation and editing**: [AuK and AuK-Flash](https://sgl-project.github.io/sglang-omni/cookbook/auk.html) — text and voice instructions → speech; audio and editing instructions → edited speech.\n- **Audio transcription**: [Qwen3-ASR](https://sgl-project.github.io/sglang-omni/cookbook/qwen3_asr.html), [Fun-ASR](https://sgl-project.github.io/sglang-omni/cookbook/fun_asr.html), [ARK-ASR](https://sgl-project.github.io/sglang-omni/cookbook/arkasr.html), [Nemotron 3.5 ASR](https://sgl-project.github.io/sglang-omni/cookbook/nemotron3_5_asr.html), [Nemotron Transcribe](https://sgl-project.github.io/sglang-omni/cookbook/nemotron_transcribe.html), [Ming-3.0-ASR](https://sgl-project.github.io/sglang-omni/cookbook/ming3_asr.html), [Cohere Transcribe 2 Nano](https://sgl-project.github.io/sglang-omni/cookbook/cohere_asr_v2.html), experimental [Whisper](https://sgl-project.github.io/sglang-omni/cookbook/whisper_asr.html), and [MOSS-Transcribe-Diarize](http"
+    },
+    "brief": {
+      "summary": "High Performance Serving Runtime For Interactive Super Intelligence System",
+      "problem": "该项目围绕“High Performance Serving Runtime For Interactive Super Intelligence System”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：High Performance Serving Run",
+        "主要使用 Python 开发",
+        "主题包括：asr、audio-generation、cuda、distributed-inference"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "近期保持活跃，ACG 雷达发现时已有 2,398 个 Star。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "语音 / 配音",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "sgl-project/sglang-omni",
+      "score": 72,
+      "category": "语音 / 配音",
+      "reason": "匹配关键词：text-to-speech、tts",
+      "generated_by_ai": false,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 42.0,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 3,
+      "full_name": "ilynthn/MeguLit",
+      "url": "https://github.com/ilynthn/MeguLit",
+      "description": "管理 Galgame、乙女游戏、漫画和小说，也用它们学日语。作品收进一个库，记着读到哪、读了多久；玩日文原版时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that also teaches you Japanese: furigana, translation, click-to-look-up and voice right on the game screen, plus one-click Anki cards. Windows & macOS.",
+      "language": "JavaScript",
+      "total_stars": 105,
+      "forks": 5,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "anki",
+        "furigana",
+        "galgame",
+        "galgame-tool",
+        "game-library",
+        "japanese",
+        "japanese-dictionary",
+        "japanese-language",
+        "japanese-learning",
+        "language-learning",
+        "light-novel",
+        "macos",
+        "manga",
+        "manga-reader",
+        "otome-game",
+        "tauri",
+        "texthook",
+        "visual-novel",
+        "windows"
+      ],
+      "license_name": "GPL-3.0",
+      "created_at": "2026-11-06T10:00:42Z",
+      "updated_at": "2026-12-24T05:43:22Z",
+      "pushed_at": "2026-12-24T06:26:34Z",
+      "open_issues": 20,
+      "homepage": "https://megulit.com",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<a id=\"ja\"></a><a id=\"インストール\"></a><a id=\"機能紹介\"></a><a id=\"the-seed-と-qq-グループ\"></a><a id=\"よくある質問\"></a><a id=\"リポジトリ構成\"></a><a id=\"en\"></a><a id=\"install\"></a><a id=\"features\"></a><a id=\"the-seed-and-the-qq-group\"></a><a id=\"faq-1\"></a><a id=\"repository-layout\"></a>\n\n<div align=\"center\">\n\n简体中文 &nbsp;·&nbsp; [English](README.en.md) &nbsp;·&nbsp; [日本語](README.ja.md)\n\n<img src=\"docs/assets/logo.webp\" width=\"320\" alt=\"MeguLit\">\n\n<h3>Galgame 照玩，日语顺便学了</h3>\n\n**[安装 MeguLit](https://github.com/ilynthn/MeguLit/releases/latest)** &nbsp;·&nbsp; **[官网](https://megulit.com)** &nbsp;·&nbsp; [使用指南](docs/guide-zh.md) &nbsp;·&nbsp; [交流群](#zh-qq)\n\n[![Version](https://img.shields.io/github/v/release/ilynthn/MeguLit?style=flat-square&label=version&color=e0a84b)](https://github.com/ilynthn/MeguLit/releases/latest)\n[![Platform](https://img.shields.io/badge/Windows%2010%20%2F%2011-x64-3b2124?style=flat-square)](#zh-install)\n[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-8b1e2d?style=flat-square)](LICENSE)\n[![QQ 群](https://img.shields.io/badge/QQ%20%E7%BE%A4-1131267542-c8323c?style=flat-square)](https://qm.qq.com/q/C95LXYb5Sg)\n\n<picture>\n<source media=\"(prefers-color-scheme: light)\" srcset=\"docs/images/readme/library-light.webp\">\n<img src=\"docs/images/readme/library.webp\" width=\"100%\" alt=\"MeguLit 的库：最近在读的一行，下面是全部作品\">\n</picture>\n\n</div>\n\n<a id=\"zh\"></a><a id=\"简体中文\"></a><a id=\"它做什么\"></a>\n\n玩日文原版最烦的就是切出去查词，回来都忘了演到哪了\n\n用 MeguLit 就不用切了，注音和翻译都在游戏画面上，哪个词不会点哪个，想背的直接加进 Anki\n\n漫画和小说也是这么看\n\n<a id=\"zh-new\"></a><a id=\"功能展示\"></a><a id=\"现在能做什么\"></a><a id=\"首页\"></a><a id=\"游戏库\"></a><a id=\"书架\"></a>\n\n## 游戏小说漫画都放一个库\n\n选好游戏文件夹它会自己扫，Steam 里的会自己进来\n\n小说漫画拖进来就行，EPUB、PDF、TXT 和漫画压缩包都认\n\n正在看的小说会摊开放在最前面，点一下接着上次那页看\n\n<img src=\"docs/images/readme/bookshelf.webp\" width=\"100%\" alt=\"库里的小说：正在读的两部摊开放着，下面是其余的小说\">\n\n<a id=\"游戏启动\"></a><a id=\"游戏详情\"></a>\n\n点开一部作品，能看到哪天玩过、那天收了哪些词和句子，评价和笔记也写在这里\n\n<img src=\"docs/images/readme/game-detail.webp\" width=\"100%\" alt=\"CLANNAD 的详情页，动态里列着当天收录的生词和台词\">\n\n<a id=\"阅读层\"></a><a id=\"altt-面板\"></a><a id=\"学习\"></a>\n\n## 边玩边学\n\n台词还是在原来的地方，上面多了注音，下面是译文\n\n不会的词点一下就有读音和意思，剧情不会跟着往下走\n\n装了汉化补丁的，译文直接用汉化组翻的\n\n没听清可以再放一遍，有配音就放原声，没配音的用语音合成念\n\n<img src=\"docs/images/readme/reader.webp\" width=\"100%\" alt=\"CLANNAD 的对话框里，日文带着注音，下面是译文，点「側」弹出查词卡\">\n\n<a id=\"发现书籍详情和小说阅读器\"></a>\n\n小说也有注音，点词就能查，整段看不懂就选中翻译\n\n<img src=\"docs/images/readme/novel-reader.webp\" width=\"100%\" alt=\"双页打开的「銀河鉄道の夜」，正在查「望遠鏡」\">\n\n漫画里的字也能点，第一次用会提示你装个识别组件\n\n<img src=\"docs/images/readme/comic.webp\" width=\"100%\" alt=\"漫画的对白上点了「卒業」，旁边是查词卡\">\n\n<sub>漫画：ブラックジャックによろしく 佐藤秀峰</sub>\n\n<a id=\"zh-kana\"></a><a id=\"五十音\"></a><a id=\"个人主页和等级\"></a>\n\n查过的词都收在单词页，还记着是在哪句台词里碰到的\n\n做成 Anki 卡片会带上当时的截图和原声\n\n五十音都不会也没事，可以从五十音学起，后面有从 N5 开始的语法课\n\n<img src=\"docs/images/readme/learning-words.webp\" width=\"100%\" alt=\"单词页：左边是收过的词，右边是这个词的读音、意思和出处的台词\">\n\n<a id=\"zh-install\"></a><a id=\"安装\"></a>\n\n## 安装\n\n1. 到 [Releases](https://github.com/ilynthn/MeguLit/releases/latest) 下载安装包\n2. 打开后按提示装运行组件，要下 565 MB 左右，装完占 1.8 GB 左右\n3. 选好游戏文件夹，等它扫完\n4. 在库里点开一部，点「启动游戏」，记得开**窗口模式**\n\n进了游戏按 <kbd>Alt</kbd> + <kbd>T</kbd> 可以调字体、翻译和位置\n\nWindows 10 和 11 的 x64 都能用，需要 WebView2，缺 Visual C++ 运行库的话安装程序会帮你装\n\n用 Mac 的先看[安装说明](tools/macos/MeguLit-macOS-Install.md)和 [Wine 的限制](docs/macos-wine.md)，发布页有 macOS 包的话按自己的芯片选\n\n<a id=\"支持哪些游戏\"></a><a id=\"zh-seed\"></a>\n\n## 支持哪些游戏\n\n**剧情得是日文的**，菜单是中文没关系\n\nKiriKiri、YU-RIS、Artemis、BGI、Siglus、Ren'Py、Unity 这些常见引擎都支持\n\n同一个引擎的游戏效果也不一定一样，换个版本都可能不同，想查某一部就翻 [The Seed](The%20Seed)\n\n有读不到台词的来[说一声](https://github.com/ilynthn/MeguLit/issues)，写上游戏名和版本就行\n\n<a id=\"faq\"></a><a id=\"常见问题\"></a><a id=\"接下来\"></a><a id=\"日报\"></a><a id=\"社区\"></a><a id=\"教程中心和页面引导\"></a><a id=\"工具\"></a><a id=\"设置\"></a><a id=\"传火碑\"></a><a id=\"账号和自动更新\"></a>\n\n## 文档\n\n每个功能怎么用都在[使用指南](docs/guide-zh.md)里，出了问题先翻[常见问题](docs/guide-zh.md#faq)\n\n<a id=\"最近更新\"></a><a id=\"1445当前版本\"></a><a id=\"1445\"></a><a id=\"1444\"></a><a id=\"1443\"></a><a id=\"1442\"></a><a id=\"1441\"></a><a id=\"1440\"></a><a id=\"recent-updates\"></a><a id=\"最近の更新\"></a>\n\n这版改了什么在[最新版本说明](docs/release-notes.md)，更早的在[历史更新](docs/release-history.md)\n\n<a id=\"从源码构建\"></a><a id=\"仓库结构\"></a>\n\n## 参与开发\n\n报问题、适配游戏、改翻译都欢迎\n\n动手前先看一下[贡献规则](AGENTS.md)，还有[从源码构建](docs/guide-zh.md#从源码构建)和[架构说明](docs/architecture.md)\n\n<a id=\"support\"></a><a id=\"-support-megulit\"></a>\n\nMeguLit 是免费的，代码按 [GPL-3.0-or-later](LICENSE) 开源，觉得好用可以[赞助一点](docs/support.md)\n\n<a id=\"致谢\"></a>\n\n## 用到的项目\n\n致谢：[LunaHook](https://github.com/HIllya51/LunaHook)（文本 Hook）· [JMdict / EDRDG](https://www.edrdg.org/jmdict/j_jmdict.html)（词典）· [SudachiDict](https://github.com/WorksApplications/SudachiDict)（分词）· [KanjiVG](https://kanjivg.tagaini.net/)（© Ulrich Apel，CC BY-SA 3.0，笔顺）· [AivisSpeech](https://aivis-project.com/)（语音）· [Tauri](https://tauri.app/) · [Anki](https://apps.ankiweb.net/) & AnkiConnect · [Tomoyo](https://github.com/46daishi/tomoyo)（最早的灵感）\n\n其他组件和许可证都在 [THIRD-PARTY.md](THIRD-PARTY.md)\n\n<sub>Free code signing provided by <a href=\"https://about.signpath.io\">SignPath.io</a>, certificate by <a href=\"https://signpath.org\">SignPath Foundation</a> · <a href=\"docs/CODE-SIGNING.md\">Code signing policy</a></sub>\n\n<a id=\"zh-qq\"></a>\n\n## 交流群\n\n<a href=\"https://qm.qq.com/q/C95LXYb5Sg\"><img src=\"docs/assets/qq-group-qr.png\" width=\"200\" alt=\"MeguLit QQ 群 1131267542 二维码\"></a>\n\nQQ 群：**1131267542**，手机扫码就能进，也可以[用网页加群](https://qm.qq.com/q/C95LXYb5Sg)\n"
+    },
+    "brief": {
+      "summary": "管理 Galgame、乙女游戏、漫画和小说，也用它们学日语。作品收进一个库，记着读到哪、读了多久；玩日文原版时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that also teaches you Japanese: furigana, translation, click-to-look-up and voice right on the game screen, plus one-click Anki cards. Windows & macOS.",
+      "problem": "该项目围绕“管理 Galgame、乙女游戏、漫画和小说，也用它们学日语。作品收进一个库，记着读到哪、读了多久；玩日文原版时，注音、翻译、查词和朗读直接出现在游戏画面上，一键做成 Anki 卡片。 | A library for visual novels, otome games, manga and novels that also teaches you Japanese: furigana, translation, click-to-look-up and voice right on the game screen, plus one-click Anki cards. Windows & macOS.”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：管理 Galgame、乙女游戏、漫画和小说，也用它们学日",
+        "主要使用 JavaScript 开发",
+        "主题包括：anki、furigana、galgame、galgame-tool"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "近期保持活跃，ACG 雷达发现时已有 105 个 Star。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "AI 绘画 / 漫画",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "ilynthn/MeguLit",
+      "score": 60,
+      "category": "AI 绘画 / 漫画",
+      "reason": "匹配关键词：manga",
+      "generated_by_ai": false,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 40.5,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 16,
+      "full_name": "runboubou/boubou",
+      "url": "https://github.com/runboubou/boubou",
+      "description": "Open-source infrastructure for real-time voice AI. Build apps, games, and robots people can talk to.",
+      "language": "Rust",
+      "total_stars": 103,
+      "forks": 15,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "boubou",
+        "cli",
+        "llama-cpp",
+        "local-ai",
+        "rust",
+        "speech-recognition",
+        "speech-to-speech",
+        "text-to-speech",
+        "voice",
+        "voice-ai",
+        "voice-assistant"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-11-02T04:30:32Z",
+      "updated_at": "2026-12-16T20:50:16Z",
+      "pushed_at": "2026-12-24T06:21:35Z",
+      "open_issues": 56,
+      "homepage": "https://runboubou.com",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <img src=\"assets/boubou-logo.png\" width=\"80\" height=\"80\" alt=\"BouBou toucan\" />\n</p>\n\n<h1 align=\"center\">BouBou</h1>\n\n<p align=\"center\">\n  <strong>Open-source infrastructure for local voice AI.</strong><br />\n  Runs offline after setup. No account or cloud API key required.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://runboubou.com/download/\"><img src=\"assets/install.svg\" width=\"112\" height=\"40\" alt=\"Install BouBou\" /></a>&nbsp;&nbsp;\n  <a href=\"https://discord.gg/boubou\"><img src=\"assets/discord.svg\" width=\"128\" height=\"40\" alt=\"Join Discord\" /></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"assets/boubou-runtime.svg\" width=\"1040\" alt=\"Dictation apps, audiobook readers, games and robots can use BouBou for speech recognition, language models and speech synthesis.\" />\n</p>\n\nBouBou downloads and runs speech and language models on your computer. Apps can use the same local runtime without bundling their own models.\n\n## What you can build\n\n- **Dictation.** Turn a recording into editable text and insert it at the cursor.\n- **Audiobooks.** Narrate a chapter in the reader’s chosen voice and resume from a bookmark.\n- **Games.** Let players talk to characters who know what just happened in the game.\n- **Robots.** Run the models on a nearby computer so a small robot can hold a conversation.\n\n## Connect your app\n\nChoose a pipeline model such as Pocket TTS to use the OpenAI-compatible API. Integrated Liquid models support direct conversations but don’t expose these endpoints.\n\n| Task | Local API | Result |\n| --- | --- | --- |\n| Transcribe a recording | `POST /v1/audio/transcriptions` | Text |\n| Read text aloud | `POST /v1/audio/speech` | WAV or PCM audio |\n| Talk in real time | `WebSocket /v1/realtime` | Live audio and events |\n\n<details>\n<summary>Try it locally with curl</summary>\n\nStart a local server with the BouBou CLI.\n\n```sh\nboubou serve pocket-tts:english_2026-10 --local\n```\n\nOn Linux, this needs an NVIDIA card. Without one, add `--headless --apis speech,transcription` to serve only the two requests below.\n\nOnce the server is ready, open another terminal. Generate a voice line, then transcribe the audio.\n\n```sh\ncurl -fsS http://127.0.0.1:2682/v1/audio/speech \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"input\":\"The last ferry leaves at sunset.\"}' \\\n  -o ferry.wav\n\ncurl -fsS http://127.0.0.1:2682/v1/audio/transcriptions \\\n  -F 'file=@ferry.wav'\n```\n\n</details>\n\nSee `API.md` for connections and authentication, and `docs/openapi.json` for an OpenAPI 3.1 description of the same routes and their failures. On Apple Silicon and x86-64 Linux, [speech-only](docs/service/speech.md) and [transcription-only](docs/service/transcription.md) services load only the selected API's models. Apps that communicate through local files can use the mailbox described in `docs/link.md`.\n\n## Voice as an interface\n\n> **“Mark this spot.”**\n\nAn audiobook player can save a **bookmark**, a game can drop a **map pin**, and a robot can record a **waypoint**.\n\n1. **Context.** Your app chooses what information to share and which tools to offer.\n2. **Conversation.** BouBou interprets speech locally. With Realtime tools enabled on `main`, it can answer directly or propose a tool call.\n3. **Action.** Your app checks permissions, runs approved actions and returns the result. It decides what to remember.\n\n## Contributors\n\n<img src=\"https://contrib.rocks/image?repo=runboubou/boubou&amp;max=1000&amp;columns=12\" alt=\"BouBou contributors\" />\n\nMIT License · © 2026 BouBou\n"
+    },
+    "brief": {
+      "summary": "Open-source infrastructure for real-time voice AI. Build apps, games, and robots people can talk to.",
+      "problem": "该项目围绕“Open-source infrastructure for real-time voice AI. Build apps, games, and robots people can talk to.”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：Open-source infrastructure f",
+        "主要使用 Rust 开发",
+        "主题包括：boubou、cli、llama-cpp、local-ai"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "近期保持活跃，ACG 雷达发现时已有 103 个 Star。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "语音 / 配音",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "runboubou/boubou",
+      "score": 60,
+      "category": "语音 / 配音",
+      "reason": "匹配关键词：text-to-speech",
+      "generated_by_ai": false,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 40.5,
+      "direct_use": "",
+      "evidence": ""
+    }
+  },
+  {
+    "repository": {
+      "rank": 5,
+      "full_name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "language": "Python",
+      "total_stars": 85070,
+      "forks": 7977,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama",
+        "llm",
+        "llms",
+        "openai",
+        "python",
+        "qwen",
+        "reinforcement-learning",
+        "self-hosted",
+        "stable-diffusion",
+        "text-to-speech",
+        "tts",
+        "ui",
+        "unsloth"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2023-11-29T16:50:09Z",
+      "updated_at": "2026-12-24T06:11:47Z",
+      "pushed_at": "2026-12-24T06:26:30Z",
+      "open_issues": 1159,
+      "homepage": "https://unsloth.ai",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<h1 align=\"center\" style=\"margin:0;\">\n  <a href=\"https://unsloth.ai/docs#gh-light-mode-only\"><img alt=\"Unsloth logo\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20black%20text.png\" height=\"76\" style=\"max-width:100%;\"></a>\n  <a href=\"https://unsloth.ai/docs#gh-dark-mode-only\"><img alt=\"Unsloth logo\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20logo%20white%20text.png\" height=\"76\" style=\"max-width:100%;\"></a>\n</h1>\n<h3 align=\"center\" style=\"margin: 0; margin-top: 0;\">\nUnsloth is the first desktop app to run and train models.\n</h3>\n\n<p align=\"center\">\n  <a href=\"#-features\">Features</a> •\n  <a href=\"#-get-started\">Quickstart</a> •\n  <a href=\"#-free-notebooks\">Notebooks</a> •\n  <a href=\"https://unsloth.ai/docs\">Documentation</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://unsloth.ai/docs/desktop\">\n    <img height=\"400\" alt=\"unsloth desktop\" src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth-desktop-qwen4.png\" />\n  </a>\n</p>\n\n## ⚡ Get started\nDownload the native Unsloth Desktop app for your operating system:\n<table>\n  <tr>\n    <td><b>Platform</b></td>\n    <td><b>Link</b></td>\n  </tr>\n  <tr>\n    <td><b>Windows (x64 and ARM64)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>macOS</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>Linux / Ubuntu (deb)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu.deb'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>Linux / Ubuntu (ARM64) (deb)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu-ARM64.deb'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>Linux (AppImage)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Linux.AppImage'>Download</a></td>\n  </tr>\n</table>\n\nDownload from [Unsloth](https://unsloth.ai/download) or [GitHub Releases](https://github.com/unslothai/unsloth/releases).\n\nOr if you prefer to install manually:\n\n#### macOS, Linux, WSL:\n```bash\ncurl -fsSL https://unsloth.ai/install.sh | sh\n```\n\n#### Windows:\n```powershell\nirm https://unsloth.ai/install.ps1 | iex\n```\n#### Docker:\n\nThe [Unsloth Docker image](https://hub.docker.com/r/unsloth/unsloth) `unsloth/unsloth` is available on Docker. [Read guide.](https://unsloth.ai/docs/get-started/install/docker)\n\n#### Homebrew:\n```bash\nbrew install --cask unsloth\n```\n\n#### Winget (Windows):\n```powershell\nwinget install --id UnslothAI.Unsloth -e\n```\nIf endpoint protection blocks `irm ... | iex` on a managed PC, use winget.\n\n#### Community:\n\n- [Discord](https://discord.gg/unsloth)\n- [𝕏 (Twitter)](https://x.com/UnslothAI)\n- [Reddit](https://reddit.com/r/unsloth)\n\n## ⭐ Features\nUnsloth works on **Windows, Linux, WSL** and **macOS**. We support **Multi GPU setups, NVIDIA, AMD, Intel GPUs, CPUs** and the **Vulkan** backend.\n\n### Run & Build with AI\n* Run and train LLMs, MLX, GGUF, NVFP4, FP8, diffusion, decision, embedding, video and audio models: [Qwen4](https://unsloth.ai/docs/models/qwen4), [DeepSeek-V4.1](https://unsloth.ai/docs/models/deepseek-v4.1-flash), [Muse Glimmer 1.5](https://unsloth.ai/docs/models/muse-glimmer), [Qwen3.8-Flash-Next](https://unsloth.ai/docs/models/qwen3.8-next), [Qwen3.8-27B](https://unsloth.ai/docs/models/qwen3.8), [GLM-5.3-Flash](https://unsloth.ai/docs/models/glm-5.3-flash), [Gemma 4](https://unsloth.ai/docs/models/gemma-4), [Qwen-Image-2.1](https://unsloth.ai/docs/models/qwen-image-2.1), [MiniMax-H3](https://unsloth.ai/docs/models/minimax-h3), [FLUX 3](https://unsloth.ai/docs/models/flux-3).\n* **Fast inference:** Custom kernels and automatic MoE/engram offloading for ultra fast Qwen4 (400 tok/s on an RTX 5090), DeepSeek-V4.1 inference.\n* **Agents & Tools:** Use local models with [Claude Code](https://unsloth.ai/docs/basics/claude-code), [Codex](https://unsloth.ai/docs/basics/codex), and [MCP](https://unsloth.ai/docs/basics/mcp), including tool calling and code execution.\n* **Browser & Computer use:** Have local LLMs [edit your desktop](https://unsloth.ai/docs/basics/computer-use), [Edit files & sites](https://unsloth.ai/docs/basics/browser-use), fill out forms, read PDFs\n* **Sandboxing:** [Limit file access](https://unsloth.ai/docs/new/studio/sandboxing-in-unsloth) for commands your model runs.\n* **Search & RAG:** Use private and unlimited web search, deep research, auto-compaction (rolling context window) and RAG.\n* **Image and video:** Run and train [image](https://unsloth.ai/docs/basics/diffusion-image) and video diffusion or multimodal models\n* **Remote & LAN:** Access your local models from any device on [LAN](https://unsloth.ai/docs/basics/lan) or remotely through secure [Cloudflare](https://unsloth.ai/docs/basics/how-to-serve-local-llms-anywhere-secure-remote-access-with-cloudflare-and-unsloth) HTTPS.\n* **API:** Serve models through an [OpenAI compatible API](https://unsloth.ai/docs/basics/api). Connect your ChatGPT/Codex subscription, Claude and [cloud providers](https://unsloth.ai/docs/integrations/connections)\n\n### Train & Deploy\n* **Fine-tuning:** Train LLMs, diffusion, decision, TTS, and embedding models 2× faster with 70% less VRAM with [no accuracy loss](https://unsloth.ai/blog#training)\n* **Complete support:** Supports [reinforcement learning](https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide), LoRA, QLoRA, full fine tuning, pretraining, RL, GRPO, DPO, and FP8.\n* **Export & Deploy:** [Export](https://unsloth.ai/docs/new/studio/export) or Deploy models including [GGUF](https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf), NVFP4, FP8 and more formats.\n* **Datasets:** Build datasets from PDFs, CSVs, DOCX files, and more with [Data Recipes](https://unsloth.ai/docs/new/studio/data-recipe).\n  \n## 🚀 Unsloth Start\n\n[Unsloth Start](https://unsloth.ai/docs/integrations/unsloth-start) connects [Claude Code](https://unsloth.ai/docs/basics/claude-code), [Codex](https://unsloth.ai/docs/basics/codex) and other agents to local models with one command.\n\n```bash\nunsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS\n```\n\nUse `unsloth start claude --lean` or `unsloth start codex --lean` for routine edits on a\nmodel with a smaller context window. Claude Code starts with Bash, Read, Edit, and Write.\nCodex lean mode requires Codex 0.147.0 or newer. It uses shorter instructions and\nskips optional web search, image viewing, and agent delegation tools.\n\n| Agent | Command |\n| --- | --- |\n| Claude Code | `unsloth start claude` |\n| OpenAI Codex | `unsloth start codex` |\n| Visual Studio Code | `unsloth start vscode` |\n| DeepSeek Harness | `unsloth start dsh` |\n| OpenCode | `unsloth start opencode` |\n| Hermes Agent | `unsloth start hermes` |\n| Pi | `unsloth start pi` |\n| OpenClaw | `unsloth start openclaw` |\n\n## 📥 Install\nUnsloth can be used in three ways: **[Unsloth Desktop](https://unsloth.ai/download)**, the desktop app; **[Unsloth Studio](https://unsloth.ai/docs/new/studio/)**, the web UI; or **Unsloth Core**, the code based version.\n\n### Unsloth Desktop (recommended)\n\n<table>\n  <tr>\n    <td><b>Platform</b></td>\n    <td><b>Link</b></td>\n  </tr>\n  <tr>\n    <td><b>Windows (x64 and ARM64)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>macOS</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>Linux / Ubuntu (deb)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu.deb'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>Linux / Ubuntu (ARM64) (deb)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu-ARM64.deb'>Download</a></td>\n  </tr>\n  <tr>\n    <td><b>Linux (AppImage)</b></td>\n    <td><a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Linux.AppImage'>Download</a></td>\n  </tr>\n</table>\n\nFor Desktop's local HTTP port, enter it in Settings > General > Desktop app > Server port and restart the app, or set `UNSLOTH_DESKTOP_PORT=9000` in its launch environment, which takes precedence. Empty uses `8888`. Choose `1024–65515`. If the port is busy, Desktop tries the next 20. It rejects ranges with browser-restricted ports. This covers backend restarts after updates. `unsloth studio -p` and LAN use separate ports.\n\n### Unsloth Studio (web UI)\n\n#### macOS, Linux, WSL:\n```bash\ncurl -fsSL https://unsloth.ai/install.sh | sh\n```\n\n#### Windows:\n```powershell\nirm https://unsloth.ai/install.ps1 | iex\n```\n\n#### Homebrew:\n```bash\nbrew install --cask unsloth\n```\n\n#### Docker\nUse our [Docker image](https://hub.docker.com/r/unsloth/unsloth) ```unsloth/unsloth```. On Linux and Mac, set up GPU access once with\n```bash\ncurl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/docker/install_nvidia_toolkit.sh -o install_nvidia_toolkit.sh && sudo -E bash install_nvidia_toolkit.sh\n```\nFor Windows instructions and more information, read our [Unsloth Docker Guide](https://unsloth.ai/docs/get-started/install/docker).\n\n**Linux / WSL (Bash):**\n```bash\n# for a public Cloudflare HTTPS link: use  -e UNSLOTH_STUDIO_SECURE=1  instead of -p 8000:8000, and  -p 127.0.0.1:8888:8888  instead of -p 8888:8888\ndocker run -d --name unsloth --gpus all --ipc=host \\\n  -p 8000:8000 -p 8888:8888 \\\n  -v \"$PWD\":/workspace/host \\\n  -v unsloth-workspace:/workspace \\\n  -v \"$HOME/.cache/huggingface\":/workspace/.cache/huggingface \\\n  -v unsloth-studio:/opt/unsloth-studio \\\n  unsloth/unsloth && docker logs -f unsloth\n```\nSee [Docker docs](https://unsloth.ai/docs/get-started/install/docker) for more information. For notebooks only, use the `unsloth/unsloth:core` tag; all tags and options are on [Docker Hub](https://hub.docker.com/r/unsloth/unsloth).<br>For **AMD** there is a separate image: [`unsloth/unsloth-rocm`](https://hub.docker.com/r/unsloth/unsloth-rocm).\n\n---\n\n#### Launch\n```bash\nunsloth studio\n```\n\n#### HTTP Secure Deployment\n```bash\nunsloth studio --secure\n```\n\n#### Remote HTTPS & LAN Access\nServer-side tools are on by default - so **be careful**! Keep your password safe, or use `--disable-tools` when exposing Unsloth.\n\n**Global HTTPS Access**:\nCreates a free Cloudflare link that serves Unsloth - you can access the link globally (even on your phone!)\n```bash\nunsloth studio --secure\n```\n`-H 0.0.0.0` and different ports also work:\n```bash\nunsloth studio -H 0.0.0.0 -p 8888\n```\n**LAN Access (home network)**: `Settings > API keys > LAN access`\n\nFor a **reverse proxy or custom domain**, run the proxy on the same machine as Desktop (e.g., Cloudflare Named Tunnel, nginx, or Caddy). Set a comma-separated list of allowed hostnames, then quit and reopen Desktop.\n```bash\nexport UNSLOTH_STUDIO_PROXY_HOSTS=studio.example.com            # Linux: start Unsloth Desktop from this shell\nlaunchctl setenv UNSLOTH_STUDIO_PROXY_HOSTS studio.example.com  # macOS\nsetx UNSLOTH_STUDIO_PROXY_HOSTS studio.example.com              # Windows\n```\nForward the allowed hostname in `Host` or `X-Forwarded-Host`. In cloudflared, leave the HTTP Host Header override unset. Sign in with the password under `Settings > Remote access > Remote password`.\n\nFor HTTPS with your own certificate, set both variables before `unsloth studio` (Docker or systemd). Either `--ssl-certfile` or `--ssl-keyfile` overrides both.\n```bash\nUNSLOTH_STUDIO_SSL_CERTFILE=/path/to/full-chain.pem \\\nUNSLOTH_STUDIO_SSL_KEYFILE=/path/to/private-key.pem \\\nunsloth studio\n```\n\n#### Password management & headless starts\nExposing Unsloth (`--secure`, `--cloudflare`, or a non-loopback `-H`) asks once at the"
+    },
+    "brief": {
+      "summary": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "problem": "该项目围绕“Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.”提供开源实现或相关资源。",
+      "highlights": [
+        "可以用来试用或扩展：Run and train LLMs and diffu",
+        "主要使用 Python 开发",
+        "主题包括：agent、ai、chatgpt、deepseek"
+      ],
+      "target_users": [
+        "希望了解或试用该项目方向的开发者"
+      ],
+      "why_trending": "近期保持活跃，ACG 雷达发现时已有 85,070 个 Star。",
+      "caveat": "当前为规则生成的基础摘要，建议结合 README 判断成熟度。",
+      "category": "语音 / 配音",
+      "generated_by_ai": false,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "unslothai/unsloth",
+      "score": 72,
+      "category": "语音 / 配音",
+      "reason": "匹配关键词：text-to-speech、tts",
+      "generated_by_ai": false,
+      "velocity_score": 0,
+      "freshness_score": 20,
+      "ranking_score": 39.0,
+      "direct_use": "",
+      "evidence": ""
+    }
+  }
+]
