@@ -1,0 +1,563 @@
+[
+  {
+    "repository": {
+      "rank": 8,
+      "full_name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "language": "Go",
+      "total_stars": 61988,
+      "forks": 4803,
+      "stars_today": 433,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 630
+    },
+    "details": {
+      "topics": [
+        "agent",
+        "agent-skills",
+        "code-review",
+        "code-review-assistant",
+        "harness",
+        "repository-level-context"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-05-18T02:16:36Z",
+      "updated_at": "2026-12-27T06:03:26Z",
+      "pushed_at": "2026-12-27T04:48:11Z",
+      "open_issues": 346,
+      "homepage": "https://open-codereview.ai",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n  <a href=\"https://open-codereview.ai\">\n    <img src=\"imgs/logo-core.svg\" alt=\"OpenCodeReview logo\" width=\"180\" />\n  </a>\n  <h1>OpenCodeReview</h1>\n</div>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/41087?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-41087\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <img src=\"https://trendshift.io/api/badge/repositories/41087\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" />\n  </a>\n</p>\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/41087\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/41087/weekly\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" />\n  </a>\n  <a href=\"https://trendshift.io/repositories/41087\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/41087/monthly?language=Go\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" />\n  </a>\n</p>\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/@alibaba-group/open-code-review\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/@alibaba-group/open-code-review?style=flat-square\" /></a>\n  <a href=\"https://github.com/alibaba/open-code-review/actions/workflows/release.yml\"><img alt=\"Build status\" src=\"https://img.shields.io/github/actions/workflow/status/alibaba/open-code-review/release.yml?style=flat-square\" /></a>\n  <a href=\"https://app.codecov.io/gh/alibaba/open-code-review\"><img alt=\"Go test coverage\" src=\"https://img.shields.io/codecov/c/github/alibaba/open-code-review/main?style=flat-square\" /></a>\n  <a href=\"https://github.com/alibaba/open-code-review/blob/main/LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/github/license/alibaba/open-code-review?style=flat-square\" /></a>\n  <a href=\"https://deepwiki.com/alibaba/open-code-review\"><img alt=\"Ask DeepWiki\" src=\"https://img.shields.io/badge/Ask-DeepWiki-blue?style=flat-square\" /></a>\n  <a href=\"https://www.bestpractices.dev/projects/13328\"><img alt=\"OpenSSF Best Practices\" src=\"https://img.shields.io/badge/OpenSSF-Gold-D4AF37?style=flat-square\" /></a>\n</p>\n<p align=\"center\">\n  <a href=\"#supported-platforms\"><img alt=\"Windows\" src=\"https://img.shields.io/badge/Windows-supported-blue.svg\" /></a>\n  <a href=\"#supported-platforms\"><img alt=\"macOS\" src=\"https://img.shields.io/badge/macOS-supported-blue.svg\" /></a>\n  <a href=\"#supported-platforms\"><img alt=\"Linux\" src=\"https://img.shields.io/badge/Linux-supported-blue.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Claude Code\" src=\"https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Codex\" src=\"https://img.shields.io/badge/Codex-supported-blueviolet.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Cursor\" src=\"https://img.shields.io/badge/Cursor-supported-blueviolet.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Kimi Code\" src=\"https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg\" /></a>\n</p>\n<p align=\"center\">\n  English | <a href=\"docs/i18n/README.zh-CN.md\">简体中文</a> | <a href=\"docs/i18n/README.ja-JP.md\">日本語</a> | <a href=\"docs/i18n/README.ko-KR.md\">한국어</a> | <a href=\"docs/i18n/README.ru-RU.md\">Русский</a> | <a href=\"docs/i18n/README.tr-TR.md\">Türkçe</a> | <a href=\"docs/i18n/README.fr-FR.md\">Français</a> | <a href=\"docs/i18n/README.vi-VN.md\">Tiếng Việt</a> | <a href=\"docs/i18n/README.id-ID.md\">Bahasa Indonesia</a> | <a href=\"docs/i18n/README.pt-BR.md\">Português (Brasil)</a>\n</p>\n\n---\n\n## What is Open Code Review?\n\nOpen Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, we incubated it into an open source project for the community. Simply configure a model endpoint to get started.\n\nIt reads Git diffs, sends changed files to a configurable LLM via an agent with tool-use capabilities, and generates structured review comments with line-level precision. The agent can read full file contents, search the codebase, inspect other changed files for context, and produce deep reviews — not just surface-level diff feedback. Beyond diff review, `ocr scan` reviews entire files for auditing unfamiliar codebases or directories that have no meaningful diff.\n\nVisit the [official website](https://open-codereview.ai) for more details.\n\n![Highlights](imgs/highlights-en.png)\n\n## Benchmark\n\n> We continually refine Open Code Review using its performance on the benchmark and real code review tasks from tens of thousands of developers at Alibaba. We balance review quality, token usage, and review time to make the tool practical for everyday use at scale.\n\nWe use [AACR-Bench](https://open-codereview.ai/benchmark) to evaluate code review quality on real pull requests from open-source projects across several programming languages. The dataset combines review comments written by developers with those generated by several AI models. Comments from both sources are cleaned, and senior engineers cross-check the defect annotations.\n\nWe use **Claude Sonnet 5.5** as the judge model for AACR-Bench v2.1, with the default prompt and parameters provided by AACR-Bench. See the [benchmark leaderboard](https://open-codereview.ai/benchmark) for evaluation details across versions.\n\n<a href=\"https://huggingface.co/datasets/Alibaba-Aone/aacr-bench\"><img src=\"https://huggingface.co/favicon.ico\" alt=\"Hugging Face\" width=\"20\" height=\"20\" /> Explore the AACR-Bench dataset on Hugging Face</a>.\n\n| Metric | What it measures | Why it matters |\n|--------|-----------------|----------------|\n| **F1** | Harmonic mean of precision and recall | Best single number for overall review quality |\n| **Precision** | Proportion of reported issues that are real defects | Higher = fewer false alarms to triage |\n| **Recall** | Proportion of real defects that are found | Higher = fewer issues slip through review |\n| **Avg Time** | Wall-clock time per review | Matters for CI pipeline latency |\n| **Avg Token** | Total tokens consumed per review | Directly impacts API cost |\n\n![Benchmark](imgs/benchmark-en.png)\n\n## Why Open Code Review?\n\n### The Problem with General-Purpose Agents\n\nIf you've used general-purpose agents like Claude Code with Skills for code review, you've likely encountered these pain points:\n\n- **Incomplete coverage** — On larger changesets, agents tend to \"cut corners,\" selectively reviewing only some files and missing others.\n- **Position drift** — Reported issues frequently don't match the actual code location, with line numbers or file references drifting off target.\n- **Unstable quality** — Natural-language-driven Skills are hard to debug, and review quality fluctuates significantly with minor prompt variations.\n\nThe root cause: a purely language-driven architecture lacks hard constraints on the review process.\n\n### Core Design: Deterministic Engineering × Agent Hybrid\n\nOpen Code Review's core philosophy is to combine deterministic engineering with an agent, each handling what it does best.\n\n**Deterministic Engineering — Hard Constraints**\n\nFor review steps that *must not go wrong*, engineering logic — not the language model — guarantees correctness:\n\n- **Precise file selection** — Determines exactly which files need review and which should be filtered, ensuring no important change is missed.\n- **Smart file bundling** — Groups related files into a single review unit (e.g., `message_en.properties` and `message_zh.properties` are bundled together). Each bundle runs as a sub-agent with isolated context — a divide-and-conquer strategy that stays stable on very large changesets and naturally supports concurrent review.\n- **Fine-grained rule matching** — Matches review rules to each file's characteristics, keeping the model's attention sharply focused and eliminating information noise at the source. Compared to purely language-driven rule guidance, template-engine-based rule matching is more stable and predictable.\n- **External positioning and reflection modules** — Independent comment-positioning and comment-reflection modules systematically improve both the location accuracy and content accuracy of AI feedback.\n\n**Agent — Dynamic Decision-Making**\n\nThe agent's strengths are concentrated where they matter most — dynamic decisions and dynamic context retrieval:\n\n- **Scenario-tuned prompts** — Prompt templates deeply optimized for code review, improving effectiveness while reducing token consumption.\n- **Scenario-tuned toolset** — Distilled from deep analysis of tool-call traces in large-scale production data — including call frequency distributions, per-tool repetition rates, and the impact of new tools on the overall call chain — resulting in a purpose-built toolset that is more stable and predictable for code review than a generic agent toolkit.\n\n## How to Use\n\n<a id=\"supported-platforms\"></a>\n\n### Prerequisites\n\n- **Operating system:** Windows, macOS, or Linux.\n- **Git >= 2.41** — Open Code Review relies on Git for diff generation, code search, and repository operations.\n\n<a id=\"supported-agents\"></a>\n\n### Agent Skills\n\nUse the skills in Claude Code, Codex, Cursor, Google Antigravity, Kimi Code, or another agent that supports Agent Skills and can run local commands. Both modes require **Git >= 2.41** and the **`ocr` CLI**; only native mode requires an OCR model provider.\n\n#### 1. Install the Skills\n\nRun in the project you want to review, then select the skills you need and your agent in the installer:\n\n```bash\nnpx skills add alibaba/open-code-review\n```\n\nThe skills guide your agent to install `ocr` if it is missing, subject to your environment's permissions. You can also install it ahead of time with `npm install -g @alibaba-group/open-code-review`. Prefer a plugin or manual installation? See the [agent-specific setup guide](plugins/open-code-review/README.md), or copy the desired folders from [`skills/`](skills/) into your agent's skill directory.\n\n#### 2. Choose a Review Mode\n\n| | Native mode | Delegation mode |\n|---|---|---|\n| Skill | [`open-code-review`](skills/open-code-review/SKILL.md) | [`open-code-review-delegate`](skills/open-code-review-delegate/SKILL.md) |\n| Who reviews? | OCR's specialized review agent and pipeline | Your current coding agent, following OCR's review pipeline and guardrails |\n| Model and authentication | OCR's own provider configuration | Your host agent's existing model and authentication |\n| Choose it when | You have a model endpoint for OCR and want its full review pipeline | You have no separate API key, or want to use your existing agent subscription/setup |\n\n**No separate key? Start with delegation mode.** It skips OCR provider setup, not the host agent's own authentication, usage limits, or costs. A host-agent subscription is not automatically an API credential for native mode. In delegation mode, OCR's CLI and skill together provide the review pipeline and guardrails: file selection, rule resolution, coverage requirements, and structured reporting. The host agent performs analysis, positioning, and reporting within that workflow; it does not run OCR's full native pipeline.\n\nFor native mode, configure a provider once with `ocr config provider` and `ocr config model`. Authentication depends on the provider; see [Configuration](https://open-codereview.ai/docs/configuration).\n\n### CLI\n\n#### Install\n\n```bash\nnpm install -g @alibaba-group/open-code-review\n```\n\nAfter installation, the `ocr` command is available globally.\n\nFor other installation methods (install script, GitHub Release binary, from source), see [Installation](https://open-codereview.ai/docs/installation).\n\n#### Quick Start\n\n**1. Configure LLM**\n\nYou must configure an LLM before revi"
+    },
+    "brief": {
+      "summary": "Open Code Review 是一款结合规则与 AI 的代码审查命令行工具。",
+      "problem": "帮助开发者审查代码变更，发现潜在缺陷并定位到具体行。",
+      "highlights": [
+        "可以审查 Git 变更并生成行级评论",
+        "可以扫描整个文件，审查不熟悉的代码",
+        "可以借助内置规则检查空指针和 SQL 注入等问题"
+      ],
+      "target_users": [
+        "软件开发者",
+        "代码审查人员"
+      ],
+      "why_trending": "今日新增 433 Star，本周首次收录。",
+      "caveat": "使用前需配置模型接口，审查结果仍需人工判断。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "alibaba/open-code-review",
+      "score": 88,
+      "category": "AI Agent / Skills",
+      "reason": "面向开发者的 Agent 代码审查工具",
+      "generated_by_ai": true,
+      "velocity_score": 85,
+      "freshness_score": 40,
+      "ranking_score": 71.2,
+      "direct_use": "开发者可使用混合式代码审查工具获得逐行评论。",
+      "evidence": "Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
+    }
+  },
+  {
+    "repository": {
+      "rank": 15,
+      "full_name": "agegr/pi-web",
+      "url": "https://github.com/agegr/pi-web",
+      "description": "Web UI for the pi coding agent",
+      "language": "TypeScript",
+      "total_stars": 9372,
+      "forks": 1423,
+      "stars_today": 157,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 157
+    },
+    "details": {
+      "topics": [],
+      "license_name": "MIT",
+      "created_at": "2026-03-22T13:46:04Z",
+      "updated_at": "2026-12-27T06:05:31Z",
+      "pushed_at": "2026-12-27T06:04:58Z",
+      "open_issues": 9,
+      "homepage": "https://agegr.github.io/pi-web/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# Pi Web\n\n[中文文档](./docs/README.zh-CN.md) | [日本語](./docs/README.ja.md) | [Русский](./docs/README.ru.md)\n\nLocal browser UI for the [pi coding agent](https://github.com/earendil-works/pi). Pi Web uses the same local configuration and session files as pi, so you can browse and resume conversations, run agent turns, configure models and resources, and inspect project files from a browser.\n\n<a href=\"https://agegr.github.io/pi-web/\"><img src=\"https://raw.githubusercontent.com/agegr/pi-web/main/docs/website.svg\" height=\"56\" alt=\"Pi Web website: agegr.github.io/pi-web\"></a>\n\n![Pi Web displaying a pi session with structured Markdown, tool calls, and project navigation](https://raw.githubusercontent.com/agegr/pi-web/main/docs/screenshot2.png)\n\n## Features\n\n- **Session workspace**: browse, resume, rename, export, and delete conversations grouped by project, with running state, context usage, cost, and compaction details.\n- **Two ways to branch**: **New session** creates an independent session file from an earlier message; **Edit from here** creates a branch inside the current session.\n- **Reference another session**: type `#` in the composer, choose a conversation, and include its bounded transcript as historical context in your message.\n- **Project file tools**: browse and upload files, inspect Git diffs, and preview source, Markdown, images, audio, PDFs, and DOCX files with automatic refresh.\n- **Git worktrees**: switch checkouts from the sidebar while keeping sessions from the same repository grouped together.\n- **Web-based configuration**: manage provider login and API keys, models, model tests, plugin packages, and skills without leaving Pi Web.\n- **English, Simplified Chinese, Traditional Chinese, Korean, Russian, and Arabic UI**: Pi Web follows the browser language initially. Change it under Settings → General → Language.\n\n## Quick Start\n\n### Desktop App\n\n| | Download | Requires |\n| --- | --- | --- |\n| **Mac** | [Apple silicon](https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-macos-arm64.zip) · [Intel](https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-macos-x64.zip) | macOS 13.5 or later |\n| **Windows** | [x64](https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-windows-x64.zip) · [Arm64](https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-windows-arm64.zip) | Windows 10 or 11 |\n\n- **Mac**: open the zip, drag **Pi Web** into Applications and open it. The first time, click **Open Anyway** in System Settings → Privacy & Security. See [Pi Web for Mac](./docs/macos-app.md).\n- **Windows**: extract the zip to a folder you keep (not Program Files) and run **Pi Web.exe**. If SmartScreen says \"Windows protected your PC\", click **More info**, then **Run anyway**, once. See [Pi Web for Windows](./docs/windows-app.md).\n\n### From npm\n\nPi Web requires Node.js 22.19.0 or newer. Check your version with `node --version`, then run:\n\n```bash\nnpx @agegr/pi-web@latest\n```\n\nIf no browser opens, go to [http://127.0.0.1:30141](http://127.0.0.1:30141).\n\nTo install the `pi-web` command globally:\n\n```bash\nnpm install -g @agegr/pi-web@latest\npi-web\n```\n\nCommands:\n\n```bash\npi-web version          # print the installed version\npi-web status           # list running servers\npi-web stop [--port N]  # stop a running server\npi-web open [--port N]  # open a running server in the browser\npi-web update [--check] # update a global npm install\n```\n\nTo update, run `pi-web stop`, then `pi-web update`. To uninstall, run `npm uninstall -g @agegr/pi-web`.\n\n## Configuration\n\nOptions of the `pi-web` command. A command-line option overrides its environment variable.\n\n| Option or environment variable | Purpose | Default |\n| --- | --- | --- |\n| `--help`, `-h` | Print startup options and exit | — |\n| `--port <port>`, `-p <port>`, or `PORT` | Server port | `30141` |\n| `--hostname <host>`, `-H <host>`, or `PI_WEB_HOSTNAME` | Bind hostname | `127.0.0.1` |\n| `--no-open` or `PI_WEB_NO_OPEN=1` | Do not open a browser automatically | Browser opens |\n| `PI_WEB_APP_NAME` | Name of the installed PWA | `Pi Web` |\n| `PI_WEB_SKIP_VERSION_CHECK=1` | Disable Pi Web update checks | Unset |\n| `PI_WEB_ALLOWED_HOSTS` | Other hostnames Pi Web answers to, such as a reverse proxy's, comma-separated | Unset |\n| `PI_WEB_FRAME_ANCESTORS` | Origins allowed to embed Pi Web in an iframe, comma-separated | Same origin only |\n| `PI_WEB_WORKTREE_BASE_SUFFIX` | Suffix of the folder new worktrees are created in | `-worktrees` |\n| `PI_WEB_PASSWORD` | Password to sign in with; API clients use Basic Auth with username `pi` | No password |\n| `PI_WEB_IDLE_TIMEOUT_MS` | Milliseconds before an idle session closes; `0` keeps it open | `600000` (10 min) |\n| `PI_WEB_SHUTDOWN_DEADLINE_MS` | Milliseconds extensions get to handle `session_shutdown` | `5000` (5 s) |\n| `PI_CODEMODE_MAX_WORKERS` | Codemode scripts running at once, across all sessions; each may use up to 256 MB | `8` |\n\nFor example:\n\n```bash\npi-web -p 8080 --no-open\nPI_WEB_APP_NAME='Work Pi' pi-web\n```\n\n### Remote Access\n\nAnyone who can reach Pi Web can run commands on your computer through the agent. In the desktop app, choose **Allow Access from Other Devices** in its menu and set a password. From npm, bind to a non-loopback address only with a long random password, and only on a network you trust:\n\n```bash\nPI_WEB_PASSWORD='a-long-random-password' pi-web --hostname 0.0.0.0\n```\n\nThe password does not encrypt the connection. Over the internet, use HTTPS through a reverse proxy, or a VPN; add the proxy's hostname to `PI_WEB_ALLOWED_HOSTS`.\n\nOver plain HTTP the browser opens at most six connections, so many open chats, terminals or previews make requests wait; see [Serving Pi Web over HTTP/2](./docs/http2.md).\n\n### Docker\n\nEach release publishes an image to `ghcr.io/agegr/pi-web`. See [Running Pi Web in Docker](./docs/docker.md).\n\n### HTTP Proxy\n\nModel requests go through the proxy in `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY`.\n\nOn macOS or Linux:\n\n```bash\nHTTP_PROXY=http://127.0.0.1:7890 \\\nHTTPS_PROXY=http://127.0.0.1:7890 \\\nNO_PROXY=localhost,127.0.0.1 \\\nnpx @agegr/pi-web@latest\n```\n\nOn Windows PowerShell:\n\n```powershell\n$env:HTTP_PROXY = \"http://127.0.0.1:7890\"\n$env:HTTPS_PROXY = \"http://127.0.0.1:7890\"\n$env:NO_PROXY = \"localhost,127.0.0.1\"\nnpx @agegr/pi-web@latest\n```\n\n## Notes\n\n- **Shared with pi**: Pi Web uses pi's `~/.pi/agent` (or `PI_CODING_AGENT_DIR`), so sessions, models, settings and sign-ins are the same in both. To share sessions, run Pi Web where pi runs: the same machine, container or WSL.\n- **File access**: the file browser shows only the project folders Pi Web knows about, not the whole disk.\n- **Git worktrees**: see [Worktrees in Pi Web](./docs/worktrees.md).\n- **Web cards for extensions**: a pi extension can draw its tool calls and commands as cards in the chat or a side tab, and keeps its TUI in the pi CLI. Try the two examples, then start a new session; it tells you what to run:\n\n  ```bash\n  pi install npm:@agegr/pi-ask-user\n  pi install npm:@agegr/pi-tic-tac-toe\n  ```\n\n  `/ask-user-demo` has the agent ask you multiple-choice questions in a card; `/tic-tac-toe` opens a board you play against the agent. Writing your own: [Integration Hooks](./docs/integrations.md#web-cards-for-extension-tools-and-commands).\n- **pi plugins**: plugins written for the pi CLI work as they are. How to install them, where they show up, and what differs from the terminal: [Using pi Plugins in Pi Web](./docs/extensions.md).\n- **Integration hooks**: apps that embed Pi Web can replace the session row's context menu, and server-side pi extensions can keep a session from idle shutdown; see [Integration Hooks](./docs/integrations.md).\n\n## Development\n\n```bash\nnpm install\nnpm run dev\n```\n\nThe development server runs at [http://127.0.0.1:30141](http://127.0.0.1:30141). Run the common checks with:\n\n```bash\nnpm test\nnode_modules/.bin/tsc --noEmit\nnpm run lint\n```\n\nDo not run `next build` or `npm run build` during normal development. It writes to `.next/` and can interfere with the development server; leave builds for release work.\n\nBefore starting on a feature, read [Contributing](./CONTRIBUTING.md) for what is in scope and the pull request checklist.\n\nContributor guides: [Internationalization](./docs/i18n.md) and [Release process](./docs/release.md).\n\n## Repository Layout\n\n```text\napp/             Next.js UI and API routes\ncomponents/      React UI components\nhooks/           Client state and interaction hooks\nlib/             Session, agent, model, file, Git, and security logic\npublic/          Static assets and PWA files\nbin/             npm CLI entrypoint and launch option parsing\npackaging/       Desktop apps for macOS and Windows\ndocs/            Focused user and contributor guides\ndemo/            Static browser demo published to GitHub Pages (see demo/README.md)\n```\n\nSee [AGENTS.md](./AGENTS.md) for the development notes and the topic notes in `docs/agents/`.\n\n## License\n\n[MIT](./LICENSE)\n"
+    },
+    "brief": {
+      "summary": "Pi Web 为 pi 编程助手提供本地浏览器界面。",
+      "problem": "让用户通过浏览器管理 pi 会话、模型配置和项目文件。",
+      "highlights": [
+        "可以浏览并继续之前的编程对话",
+        "可以预览项目文件和查看 Git 改动",
+        "可以在网页中配置模型、插件和技能"
+      ],
+      "target_users": [
+        "pi 用户",
+        "软件开发者"
+      ],
+      "why_trending": "今日新增 157 个 Star，本周首次收录。",
+      "caveat": "远程访问时需设置强密码；通过互联网访问还需加密连接。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "agegr/pi-web",
+      "score": 88,
+      "category": "AI Agent / Skills",
+      "reason": "为编程 Agent 提供日常操作界面",
+      "generated_by_ai": true,
+      "velocity_score": 67,
+      "freshness_score": 40,
+      "ranking_score": 66.8,
+      "direct_use": "开发者可在浏览器中恢复会话、运行编程 Agent 并查看项目文件。",
+      "evidence": "Pi Web uses the same local configuration and session files as pi, so you can browse and resume conversations, run agent turns, configure models and resources, and inspect project files from a browser."
+    }
+  },
+  {
+    "repository": {
+      "rank": 6,
+      "full_name": "anthropics/claude-code-action",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "description": "",
+      "language": "TypeScript",
+      "total_stars": 11076,
+      "forks": 2422,
+      "stars_today": 253,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 253
+    },
+    "details": {
+      "topics": [],
+      "license_name": "MIT",
+      "created_at": "2025-05-19T15:26:50Z",
+      "updated_at": "2026-12-27T06:06:24Z",
+      "pushed_at": "2026-12-24T04:04:43Z",
+      "open_issues": 1031,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "![Claude Code Action responding to a comment](https://github.com/user-attachments/assets/1d60c2e9-82ed-4ee5-b749-f9e021c85f4d)\n\n# Claude Code Action\n\nA general-purpose [Claude Code](https://claude.ai/code) action for GitHub PRs and issues that can answer questions and implement code changes. This action intelligently detects when to activate based on your workflow context—whether responding to @claude mentions, issue assignments, or executing automation tasks with explicit prompts. It supports multiple authentication methods including Anthropic direct API (API key or workload identity federation), Amazon Bedrock, Google Vertex AI, and Microsoft Foundry.\n\n## Features\n\n- 🎯 **Intelligent Mode Detection**: Automatically selects the appropriate execution mode based on your workflow context—no configuration needed\n- 🤖 **Interactive Code Assistant**: Claude can answer questions about code, architecture, and programming\n- 🔍 **Code Review**: Analyzes PR changes and suggests improvements\n- ✨ **Code Implementation**: Can implement simple fixes, refactoring, and even new features\n- 💬 **PR/Issue Integration**: Works seamlessly with GitHub comments and PR reviews\n- 🛠️ **Flexible Tool Access**: Access to GitHub APIs and file operations (additional tools can be enabled via configuration)\n- 📋 **Progress Tracking**: Visual progress indicators with checkboxes that dynamically update as Claude completes tasks\n- 📊 **Structured Outputs**: Get validated JSON results that automatically become GitHub Action outputs for complex automations\n- 🏃 **Runs on Your Infrastructure**: The action executes entirely on your own GitHub runner (Anthropic API calls go to your chosen provider)\n- ⚙️ **Simplified Configuration**: Unified `prompt` and `claude_args` inputs provide clean, powerful configuration aligned with Claude Code SDK\n\n## 📦 Upgrading from v0.x?\n\n**See our [Migration Guide](./docs/migration-guide.md)** for step-by-step instructions on updating your workflows to v1.0. The new version simplifies configuration while maintaining compatibility with most existing setups.\n\n## Quickstart\n\nThe easiest way to set up this action is through [Claude Code](https://claude.ai/code) in the terminal. Just open `claude` and run `/install-github-app`.\n\nThis command will guide you through setting up the GitHub app and required secrets.\n\n**Note**:\n\n- You must be a repository admin to install the GitHub app and add secrets\n- This quickstart method is only available for direct Anthropic API users. For AWS Bedrock, Google Vertex AI, or Microsoft Foundry setup, see [docs/cloud-providers.md](./docs/cloud-providers.md).\n\n## 📚 Solutions & Use Cases\n\nLooking for specific automation patterns? Check our **[Solutions Guide](./docs/solutions.md)** for complete working examples including:\n\n- **🔍 Automatic PR Code Review** - Full review automation\n- **📂 Path-Specific Reviews** - Trigger on critical file changes\n- **👥 External Contributor Reviews** - Special handling for new contributors\n- **📝 Custom Review Checklists** - Enforce team standards\n- **🔄 Scheduled Maintenance** - Automated repository health checks\n- **🏷️ Issue Triage & Labeling** - Automatic categorization\n- **📖 Documentation Sync** - Keep docs updated with code changes\n- **🔒 Security-Focused Reviews** - OWASP-aligned security analysis\n- **📊 DIY Progress Tracking** - Create tracking comments in automation mode\n\nEach solution includes complete working examples, configuration details, and expected outcomes.\n\n## Documentation\n\n- **[Solutions Guide](./docs/solutions.md)** - **🎯 Ready-to-use automation patterns**\n- **[Migration Guide](./docs/migration-guide.md)** - **⭐ Upgrading from v0.x to v1.0**\n- [Setup Guide](./docs/setup.md) - Manual setup, custom GitHub apps, and security best practices\n- [Usage Guide](./docs/usage.md) - Basic usage, workflow configuration, and input parameters\n- [Custom Automations](./docs/custom-automations.md) - Examples of automated workflows and custom prompts\n- [Configuration](./docs/configuration.md) - MCP servers, permissions, environment variables, and advanced settings\n- [Experimental Features](./docs/experimental.md) - Execution modes and network restrictions\n- [Cloud Providers](./docs/cloud-providers.md) - AWS Bedrock, Google Vertex AI, and Microsoft Foundry setup\n- [Capabilities & Limitations](./docs/capabilities-and-limitations.md) - What Claude can and cannot do\n- [Security](./docs/security.md) - Access control, permissions, and commit signing\n- [FAQ](./docs/faq.md) - Common questions and troubleshooting\n\n## 📚 FAQ\n\nHaving issues or questions? Check out our [Frequently Asked Questions](./docs/faq.md) for solutions to common problems and detailed explanations of Claude's capabilities and limitations.\n\n## License\n\nThis project is licensed under the MIT License—see the LICENSE file for details.\n"
+    },
+    "brief": {
+      "summary": "Claude Code Action 是用于 GitHub 的代码助手。",
+      "problem": "帮助团队在 GitHub 工作流中回答代码问题、审查变更和处理简单开发任务。",
+      "highlights": [
+        "可以在 PR 评论中询问代码问题",
+        "可以自动审查代码变更并提出建议",
+        "可以处理简单修复、重构和新功能开发"
+      ],
+      "target_users": [
+        "软件开发者",
+        "仓库维护者"
+      ],
+      "why_trending": "今日新增 253 个 Star，本周首次收录。",
+      "caveat": "快捷安装需要仓库管理员权限，且仅适用于直接使用 Anthropic API。",
+      "category": "AI Agent / Skills",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "anthropics/claude-code-action",
+      "score": 90,
+      "category": "AI Agent / Skills",
+      "reason": "直接支持开发者处理代码与仓库任务",
+      "generated_by_ai": true,
+      "velocity_score": 73,
+      "freshness_score": 20,
+      "ranking_score": 66.2,
+      "direct_use": "开发者可在 GitHub PR 和议题中让 Claude 回答问题并修改代码。",
+      "evidence": "A general-purpose [Claude Code](https://claude.ai/code) action for GitHub PRs and issues that can answer questions and implement code changes."
+    }
+  },
+  {
+    "repository": {
+      "rank": 13,
+      "full_name": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "language": "Python",
+      "total_stars": 136174,
+      "forks": 15282,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "连续上榜",
+      "star_gain": 432
+    },
+    "details": {
+      "topics": [
+        "ai",
+        "audiobook",
+        "cuda",
+        "dubbing",
+        "elevenlabs-alternative",
+        "huggingface",
+        "local-first",
+        "mlx",
+        "omnivoice-studio",
+        "speech-to-text",
+        "text-to-speech",
+        "transcription",
+        "translate",
+        "tts",
+        "voice-ai",
+        "voice-cloning",
+        "voice-generation",
+        "voicestudio",
+        "workflow"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-04-09T21:40:26Z",
+      "updated_at": "2026-12-27T06:07:02Z",
+      "pushed_at": "2026-12-27T06:01:51Z",
+      "open_issues": 5,
+      "homepage": "https://voicestudio.sh",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n  <h1><sub><img src=\"docs/logo.png\" alt=\"\" width=\"36\" height=\"36\" /></sub> VoiceStudio</h1>\n  <p>\n    <a href=\"https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/28176\" alt=\"Trendshift badge showing where VoiceStudio ranks among trending repositories\" width=\"220\" height=\"48\" /></a>\n  </p>\n  <h2>AI voice studio. On your device.</h2>\n  <h3>Clone, design, dub, dictate, transcribe and narrate in 646 languages.</h3>\n  <p>Runs on your laptop, desktop, servers, phone, tablets and more</p>\n  <p>\n    <a href=\"https://voicestudio.sh/?utm_source=github&utm_medium=readme&utm_campaign=project\">Website</a> ·\n    <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\">Download</a> ·\n    <a href=\"#get-started\">Get started</a> ·\n    <a href=\"#documentation\">Docs</a> ·\n    <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project\">VoiceStudio Pro</a> ·\n    <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project\">VoiceStudio Cloud</a>\n  </p>\n  <!-- README_LANGUAGES_START -->\n  <a id=\"readme-languages\"></a>\n  <p><sub>\n    <strong lang=\"en\">🇬🇧 English</strong> · <a href=\"docs/readme/README_CN.md\" lang=\"zh-CN\">🇨🇳 简体中文</a> · <a href=\"docs/readme/README_JA.md\" lang=\"ja\">🇯🇵 日本語</a> · <a href=\"docs/readme/README_KO.md\" lang=\"ko\">🇰🇷 한국어</a> · <a href=\"docs/readme/README_RU.md\" lang=\"ru\">🇷🇺 Русский</a> · <a href=\"docs/readme/README_AR.md\" lang=\"ar\">🇸🇦 العربية</a> · <a href=\"docs/readme/README_DE.md\" lang=\"de\">🇩🇪 Deutsch</a> · <a href=\"docs/readme/README_ES.md\" lang=\"es\">🇪🇸 Español</a> · <a href=\"docs/readme/README_FR.md\" lang=\"fr\">🇫🇷 Français</a> · <a href=\"docs/readme/README_HI.md\" lang=\"hi\">🇮🇳 हिन्दी</a><br />\n    <a href=\"docs/readme/README_ID.md\" lang=\"id\">🇮🇩 Bahasa Indonesia</a> · <a href=\"docs/readme/README_IT.md\" lang=\"it\">🇮🇹 Italiano</a> · <a href=\"docs/readme/README_NL.md\" lang=\"nl\">🇳🇱 Nederlands</a> · <a href=\"docs/readme/README_PL.md\" lang=\"pl\">🇵🇱 Polski</a> · <a href=\"docs/readme/README_PT.md\" lang=\"pt\">🇵🇹 Português</a> · <a href=\"docs/readme/README_TH.md\" lang=\"th\">🇹🇭 ไทย</a> · <a href=\"docs/readme/README_TR.md\" lang=\"tr\">🇹🇷 Türkçe</a> · <a href=\"docs/readme/README_TW.md\" lang=\"zh-TW\">🇹🇼 繁體中文</a> · <a href=\"docs/readme/README_UK.md\" lang=\"uk\">🇺🇦 Українська</a> · <a href=\"docs/readme/README_VI.md\" lang=\"vi\">🇻🇳 Tiếng Việt</a>\n  </sub></p>\n  <!-- README_LANGUAGES_END -->\n\n\n  <p>\n    <a href=\"https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main&amp;style=flat-square&amp;label=build&amp;labelColor=27272a\" alt=\"CI\" /></a>\n    <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\"><img src=\"https://img.shields.io/github/v/release/debpalash/VoiceStudio?style=flat-square&amp;labelColor=27272a&amp;color=52525b\" alt=\"Latest release\" /></a>\n    <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-AGPL--3.0-52525b?style=flat-square&amp;labelColor=27272a\" alt=\"AGPL-3.0\" /></a>\n    <a href=\"https://supermetry.com\"><img src=\"https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudio\" alt=\"views\" /></a>\n    <a href=\"https://discord.gg/bzQavDfVV9\"><img src=\"https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white\" alt=\"Join Discord\" /></a>\n  </p>\n  <p>\n    <sub>Strategic sponsors</sub>      <a href=\"https://github.com/debpalash/OpenGTM?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/opengtm-dark.svg\" /><img src=\"docs/sponsors/opengtm.svg\" alt=\"OpenGTM\" height=\"32\" align=\"middle\" /></picture></a>\n    <a href=\"https://github.com/debpalash/Opal?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/opal-dark.svg\" /><img src=\"docs/sponsors/opal.svg\" alt=\"Opal\" height=\"32\" align=\"middle\" /></picture></a>\n    <a href=\"https://github.com/velixio/supermetry?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/supermetry-dark.svg\" /><img src=\"docs/sponsors/supermetry.svg\" alt=\"Supermetry\" height=\"32\" align=\"middle\" /></picture></a>\n      ·   <sub>Special sponsor</sub> \n    <a href=\"https://spicrawl.com?utm_source=voicestudio&amp;utm_medium=github_readme&amp;utm_campaign=special_sponsor&amp;utm_content=logo\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/sponsors/spicrawl-dark.svg\" /><img src=\"docs/sponsors/spicrawl.svg\" alt=\"Spicrawl\" height=\"32\" align=\"middle\" /></picture></a>\n  </p>\n  <br />\n</div>\n\n<p align=\"center\">\n  <a href=\"docs/media/electron/voicestudio.mp4\">\n    <picture>\n      <source media=\"(prefers-reduced-motion: reduce) and (max-width: 768px)\" srcset=\"docs/media/electron/voice-cloning.webp\" />\n      <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/media/electron/voice-cloning.png\" />\n      <img src=\"docs/media/electron/voicestudio.gif\" alt=\"A tour of the app: voice cloning, voice design, dubbing, and model management\" width=\"100%\" />\n    </picture>\n  </a><br />\n  <sub>Demo workspace · Default dark theme · <a href=\"docs/media/electron/voicestudio.mp4\">Watch the HD tour</a></sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\"><img src=\"https://img.shields.io/badge/Download-993f61?style=for-the-badge&amp;logo=github&amp;logoColor=ffffff\" alt=\"Download\" height=\"24\" /></a>\n  <a href=\"#get-started\"><img src=\"https://img.shields.io/badge/Get%20started-27272a?style=for-the-badge\" alt=\"Get started\" height=\"24\" /></a>\n  <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge\"><img src=\"https://img.shields.io/badge/VoiceStudio%20Pro-27272a?style=for-the-badge\" alt=\"VoiceStudio Pro\" height=\"24\" /></a>\n  <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=hero-badge\"><img src=\"https://img.shields.io/badge/VoiceStudio%20Cloud-27272a?style=for-the-badge\" alt=\"VoiceStudio Cloud\" height=\"24\" /></a>\n</p>\n\n## What you can do\n\nCreate local instrumental tracks or songs with [ACE Music](https://acemusic.ai)\nin **Music → Make Music**. See the [setup and model terms](docs/engines/ace-music-flash.md).\n\n<table>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/voice-cloning.png\"><img src=\"docs/media/electron/voice-cloning.webp\" alt=\"Voice cloning workspace with the bundled demo voice\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/audio-quality.md\">Voice cloning</a></strong><br />\n      Turn a clean reference recording into speech in a familiar voice.\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/dubbing.png\"><img src=\"docs/media/electron/dubbing.webp\" alt=\"Video dubbing workspace\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/electron-dubbing.md\">Video dubbing</a></strong><br />\n      Translate and dub videos with speech timed to the original.\n    </td>\n  </tr>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/voice-design.png\"><img src=\"docs/media/electron/voice-design.webp\" alt=\"Describe a voice in the voice design workspace\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/electron-voice-design.md\">Voice design</a></strong><br />\n      Describe a voice in words and generate it.\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"docs/media/electron/models.png\"><img src=\"docs/media/electron/models.webp\" alt=\"Install and manage local speech models\" width=\"100%\" /></a><br />\n      <strong><a href=\"docs/downloading-models.md\">Local models</a></strong><br />\n      Choose your engines and download only the models you need.\n    </td>\n  </tr>\n</table>\n\n<details>\n<summary><strong>More screenshots</strong></summary>\n\n<table>\n  <tr>\n    <td width=\"50%\"><a href=\"docs/media/electron/overview.png\"><img src=\"docs/media/electron/overview.webp\" alt=\"Workspace overview\" width=\"100%\" /></a><br /><strong>Workspace overview</strong></td>\n    <td width=\"50%\"><a href=\"docs/media/electron/model-packs.png\"><img src=\"docs/media/electron/model-packs.webp\" alt=\"Model packs\" width=\"100%\" /></a><br /><strong>Model packs</strong></td>\n  </tr>\n</table>\n\n</details>\n\n- **Dictate & transcribe** — A floating dictation widget and local transcription\n- **Narrate & batch** — Stories, audiobooks and queued jobs\n- **Connect & automate** — Local API, MCP, reusable recipes and watch folders. In **Settings → Sharing & Remote Access**, choose MCP access separately for the PIN-protected LAN share (on by default) and private Tailscale Serve (off by default).\n\nStart with **VoiceStudio** (default, powered by k2-fsa/OmniVoice), or pick from dozens of other engines in the Model Manager. See the [features & engine catalog](docs/feature-catalog.md).\n\n<p align=\"center\"><a href=\"https://discord.gg/bzQavDfVV9\"><img src=\"docs/assets/discord-community.svg\" alt=\"Come say hello! Join us on Discord\" height=\"64\" /></a></p>\n\n## Pro and Cloud\n\nEverything above is free, runs on your own hardware and needs no account. Pro and Cloud are optional.\n\n<table>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\"><img src=\"docs/assets/voicestudio-pro.svg\" alt=\"\" width=\"56\" height=\"56\" align=\"middle\" /></a>&nbsp;&nbsp;<strong><a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">VoiceStudio Pro</a></strong><br /><br />\n      For paid client work across more than one machine.\n      <ul>\n        <li>A Commercial License for VoiceStudio's code in your client work, emailed to you</li>\n        <li>One user on up to 3 devices at once</li>\n        <li>Send jobs to your other GPUs while your projects stay local</li>\n        <li>New features and fixes first</li>\n      </ul>\n      <sub>Closed-source build, account required, 7-day full refund. The AGPL-3.0 app stays free, including commercial use under its terms. Neither licence covers model weights: the default OmniVoice weights are non-commercial (CC-BY-NC), so check each model's licence in the Model Manager before client work.</sub><br /><br />\n      <strong><a href=\"https://voicestudio.sh/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">See Pro plans →</a></strong>\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\"><img src=\"docs/assets/voicestudio-cloud.svg\" alt=\"\" width=\"56\" height=\"56\" align=\"middle\" /></a>&nbsp;&nbsp;<strong><a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">VoiceStudio Cloud</a></strong><br /><br />\n      A hosted voice and dubbing API, coming soon. No GPU needed.\n      <ul>\n        <li>Speech, voice design and voice cloning with consent</li>\n        <li>Dubbing, transcription and audiobooks</li>\n        <li>Usage and credits by day or project</li>\n        <li>Long jobs that run on their own</li>\n      </ul>\n      <sub>Not available yet: join early access for free usage credits. The desktop app stays free and local.</sub><br /><br />\n      <strong><a href=\"https://app.voicestudio.sh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project&amp;utm_content=readme-section\">J"
+    },
+    "brief": {
+      "summary": "VoiceStudio 是一款可在本地运行的开源语音创作工具。",
+      "problem": "帮助用户处理声音克隆、视频配音和语音转写等任务。",
+      "highlights": [
+        "可以用参考录音生成相似声音",
+        "可以翻译视频并制作配音",
+        "可以将语音转写为文字或制作有声书"
+      ],
+      "target_users": [
+        "视频创作者",
+        "有声书制作者",
+        "语音工具使用者"
+      ],
+      "why_trending": "项目累计获 136174 Star，连续上榜且近期有代码更新。",
+      "caveat": "克隆他人声音前应取得授权；具体硬件要求资料中未说明。",
+      "category": "语音 / 配音",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "debpalash/VoiceStudio",
+      "score": 95,
+      "category": "语音 / 配音",
+      "reason": "本地语音克隆与视频配音工具",
+      "generated_by_ai": true,
+      "velocity_score": 80,
+      "freshness_score": 40,
+      "ranking_score": 73.5,
+      "direct_use": "创作者可在本地制作克隆语音、视频配音和有声书。",
+      "evidence": "voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
+    }
+  },
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "ChrisChen667788/wind-comic",
+      "url": "https://github.com/ChrisChen667788/wind-comic",
+      "description": "Self-hosted AI video studio for short dramas and motion comics. Block scenes in 3D, reuse characters and props, retake a shot and export a subtitled cut. Try the demo without API keys. 开源 AI 短剧与漫剧工作台。",
+      "language": "TypeScript",
+      "total_stars": 782,
+      "forks": 96,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "3d-modeling",
+        "agents",
+        "ai",
+        "ai-video",
+        "claude",
+        "comic",
+        "filmmaking",
+        "midjourney",
+        "minimax",
+        "motion-comics",
+        "nextjs",
+        "openai",
+        "screenwriter",
+        "self-hosted",
+        "storyboard",
+        "typescript",
+        "video-editing",
+        "video-generation"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-04-26T00:20:42Z",
+      "updated_at": "2026-12-27T03:30:23Z",
+      "pushed_at": "2026-12-27T06:04:00Z",
+      "open_issues": 2,
+      "homepage": "https://github.com/ChrisChen667788/wind-comic/blob/main/docs/creator-guide.md",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <img src=\"assets/banner.jpg\" alt=\"Wind Comic — One line of text. One finished short drama.\" width=\"100%\" />\n</p>\n\n<h1 align=\"center\">Wind Comic <sub><sup>v13.100</sup></sub></h1>\n\n<p align=\"center\">\n  <b>Take a scene from script to final cut. Retake one shot and keep the rest.</b><br/>\n  Block the scene in 3D, reuse cast and props, review each shot, then export an MP4 with dialogue and subtitles.\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\">Try without keys</a> · <a href=\"docs/creator-guide.md\">Five production workflows</a> · <a href=\"docs/DEPLOYMENT.md\">Deploy &amp; upgrade</a> · <a href=\"CHANGELOG.md\">Release notes</a>\n</p>\n\n<!-- release-tag --> [v13.100.0](https://github.com/ChrisChen667788/wind-comic/tree/v13.100.0) · `ghcr.io/chrischen667788/wind-comic:13.100.0`\n\n> Import the demo project to practice a single retake with placeholders. The Red Coat below is a separately produced example. Live generation may incur provider charges.\n\n<p align=\"center\">\n  <a href=\"https://github.com/ChrisChen667788/wind-comic/blob/main/LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-blue.svg\" alt=\"MIT License\" /></a>\n  <a href=\"https://github.com/ChrisChen667788/wind-comic/actions/workflows/ci.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/ChrisChen667788/wind-comic/ci.yml?branch=main&label=CI&logo=github\" alt=\"CI\" /></a>\n  <a href=\"https://github.com/ChrisChen667788/wind-comic/stargazers\"><img src=\"https://img.shields.io/github/stars/ChrisChen667788/wind-comic?style=social\" alt=\"GitHub stars\" /></a>\n  <img src=\"https://img.shields.io/badge/Tests-8297%2F8297-2ea44f\"  alt=\"8297 tests passing\" />\n  <img src=\"https://img.shields.io/badge/Node-20%2B-339933?logo=node.js&logoColor=white\" alt=\"Node 20+\" />\n  <img src=\"https://img.shields.io/badge/Next.js-16-black?logo=next.js\" alt=\"Next.js 16\" />\n</p>\n\n<p align=\"center\">\n  <b>English</b> · <a href=\"README.zh-CN.md\">简体中文</a> · <a href=\"docs/MARKETING-en.md\">🔥 Pitch</a> · <a href=\"docs/llm-providers.md\">🔌 BYO LLM</a>\n</p>\n<p align=\"center\">\n  <sub>Mirror for mainland China · 国内 AtomGit 托管(自动同步自 GitHub):<a href=\"https://atomgit.com/ChrisChen667788/wind-comic\">atomgit.com/ChrisChen667788/wind-comic</a></sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://modelscope.cn/models/haozi667788/wind-comic/resolve/master/assets/promo/red-coat/EN.mp4\"><img src=\"assets/promo/red-coat/EN.jpg\" width=\"100%\" alt=\"The Red Coat · Rehearse before you roll.\" /></a><br/>\n  <b>The Red Coat · Rehearse before you roll.</b><br/>\n  <a href=\"https://modelscope.cn/models/haozi667788/wind-comic/resolve/master/assets/promo/red-coat/EN.mp4\">60s · English subtitles</a> · <a href=\"https://modelscope.cn/models/haozi667788/wind-comic/resolve/master/assets/promo/red-coat/CN.mp4\">中文配音与字幕</a> · <a href=\"https://modelscope.cn/models/haozi667788/wind-comic/resolve/master/assets/promo/red-coat/Vertical.mp4\">Vertical</a> · <a href=\"https://modelscope.cn/models/haozi667788/wind-comic/resolve/master/assets/promo/red-coat/Red-Coat.mp4\">30s short</a><br/>\n  <a href=\"https://github.com/ChrisChen667788/wind-comic/raw/main/assets/promo/red-coat/EN-1080p.mp4\">1080p</a> · <a href=\"assets/promo/red-coat/README.md\">Press kit</a><br/>\n  <sub>Mandarin audio. Recorded in Wind Comic’s 3D director’s view, with a short film generated using Seedance 2.5 and voices by MiniMax and MOSS.</sub>\n</p>\n\n---\n\n<!-- sponsor-slot:start -->\n## 💎 Sponsors · 赞助商\n\n<table>\n  <tr>\n    <td width=\"190\" align=\"center\">\n      <a href=\"https://metaso.cn/minimax-h3/?s=wind-comic\" target=\"_blank\" rel=\"noopener\"><img src=\"assets/sponsors/metaso.png\" width=\"163\" alt=\"秘塔科技 MetaSota\"></a>\n    </td>\n    <td>\n      <strong>视频生成 API｜秘塔科技</strong><br/>\n      【MiniMax H3】视频生成1分钱一秒，我们准备了8000张GPU支撑服务：<br/>\n      <strong>768P 低至0.01元/秒，1080P 低至0.016元/秒。</strong><br/>\n      支持直出30秒视频、API 兼容 OpenAI 协议、ComfyUI，比本地部署还便宜。<br/>\n      <strong>【HappyWan】限时折扣：5.8折！</strong><br/><br/>\n      🎁 通过 <a href=\"https://metaso.cn/minimax-h3/?s=wind-comic\" target=\"_blank\" rel=\"noopener noreferrer\">wind-comic专属链接注册</a>，即可领取赠送额度及专属优惠。<br/><br/>\n      <sub><strong>Video generation API by MetaSota (秘塔科技).</strong> We’ve dedicated 8,000 GPUs to MiniMax H3. Generate videos from ¥0.01 per second at 768P or ¥0.016 per second at 1080P. Create 30-second videos in one go with an OpenAI-compatible API and ComfyUI support for less than running the model locally. <strong>Get 42% off HappyWan for a limited time!</strong> 🎁 Sign up through the <a href=\"https://metaso.cn/minimax-h3/?s=wind-comic\" target=\"_blank\" rel=\"noopener noreferrer\">wind-comic link</a> for bonus credits and a partner discount.</sub>\n    </td>\n  </tr>\n</table>\n\n---\n\n<!-- sponsor-slot:end -->\n\n## ✨ Why Wind Comic?\n\nMost \"AI video\" tools give you a 5-second clip from a one-line prompt. **Wind Comic gives you a finished short-form drama** — script, character bible, multi-shot storyboards, voice-acted lines, BGM, mouth-synced characters (indicative 2D lip bar out of the box; photorealistic face-level lip-sync via BYO wav2lip/SadTalker/MuseTalk or Kling), and a final mp4 — from the same single line.\n\nIt works because it doesn't try to be one giant model. It's an **honest multi-agent pipeline** where each role (Writer, Director, Producer, Character Designer, Storyboard Artist, Cameo Locker, Lipsync, Editor) is a specialist that hands off with strict consistency contracts. Plus a **real-time multiplayer timeline** to edit with your team like Figma for film.\n\n```\n   \"A reborn CEO confronts his cheating ex-fiancée at her wedding.\"\n                                       │\n                                       ▼\n   Writer ▶ Director ▶ Style Bible ▶ Char Designer ▶ Scene Designer ▶\n   ▶ Storyboard (vision-audited) ▶ Video (multi-engine race) ▶\n   ▶ TTS (per-character voice) ▶ Lipsync (Kling/Sync.so/Hailuo) ▶\n   ▶ Editor (j-cut/l-cut + BGM per act + CJK subtitles) ▶ final.mp4\n\n   + Real-time collab timeline (Yjs CRDT)\n   + Bring-your-own LLM (3 env vars, 0 code change)\n   + Plug-in image/video providers (12+ supported)\n   + Lip-sync pipeline: viseme track → align score → drift auto-correct → engine render → back into timeline   (v10)\n   + Template market: save a hit project → rate / favorite / one-click remix (with its voices)               (v10)\n   + Per-project cost attribution + budget guard, four-dimension publish gate                                 (v10)\n```\n\n---\n\n## 🏗 Architecture\n\nThree views of the same engine. **Open on GitHub to watch them animate** — flowing dashes trace live data &amp; control paths, traveling dots are data packets moving through the pipeline.\n\n<p align=\"center\"><img src=\"assets/diagrams/architecture.svg\" alt=\"Wind Comic system architecture — Next.js client · orchestration · 8-agent pipeline · LLM gateway · 12+ media engines · quality / data / realtime platform\" width=\"100%\" /></p>\n\n<sub>**System architecture** — five layers, top to bottom. The **Director** threads control across the seven pipeline agents (eight roles including the Director); the **LLM gateway** falls back DeepSeek → MiniMax with zero code change; **12+ media engines** plug in behind one router; everything lands on a **dual-driver** (SQLite ⇄ PostgreSQL) platform.</sub>\n\n<p align=\"center\"><img src=\"assets/diagrams/sequence.svg\" alt=\"Sequence diagram — one idea to one finished film, with the Vision-Audit retry loop and multi-engine race\" width=\"100%\" /></p>\n\n<sub>**Sequence** — the lifecycle of one *idea → film* request, time flowing down. Two signature beats: the **Vision-Audit retry loop** (auto-regenerate any shot scoring &lt; 70) and the **multi-engine race** (Seedance / Kling / Veo / Vidu — first good clip wins).</sub>\n\n<p align=\"center\"><img src=\"assets/diagrams/dataflow.svg\" alt=\"Data-flow diagram — the artifact refinery from text to final.mp4, persisted to DbDriver and the asset store\" width=\"100%\" /></p>\n\n<sub>**Data flow** — the artifact refinery. One line of text is refined stage-by-stage (`TEXT → JSON → PNG → IMG → MP4`); every artifact is persisted to the dual-driver DB + asset store and is independently reusable, so any stage can be re-run in isolation.</sub>\n\n> 🎞️ Diagrams are **animated SVG, authored as code** in [`assets/diagrams/`](assets/diagrams/) — crisp at any zoom, versioned with the source. *(Animation renders on GitHub; the ModelScope mirror shows static PNG.)*\n\n---\n\n## 🆕 New in v13.35 — build a 3D model once, use it in every shot\n\n**3D model library** *(v13.35)* — props, sets and character models, filed by category and by level of detail (white model / rough / finished) and shared across projects. Upload a GLB from Blender, Tripo or anything else: it is measured, counted and given a thumbnail on the way in, and uploading the same file again hands back the one you already have. When you open the director's console, models your shot description mentions come first, so you reuse before you make.\n\n**24 white models included** — tables, chairs, sofa, bed, bookshelf, door, window, stairs, street lamp, car, plus four sets (room, corridor, alley, rooftop). All are built by a Blender script in this repo and ship under MIT. Nothing to generate, nothing to upload.\n\n**On the stage** — drag, rotate, scale or raise them; a character model can stand in for an actor's mannequin. One set of spatial facts feeds four places: the 3D preview, the prompt (`Set pieces: rectangular table at frame center next to Lu Chen; sofa right of center in the background`), the staging check (\"the cabinet hides Lin Wan's face\") and the layout sketch, which now draws the models' real outlines and who stands behind what.\n\n<table>\n<tr>\n<td width=\"50%\"><img src=\"assets/v13/03-stage-models.jpg\" alt=\"Director's console with a room, table, chair, bookshelf and sofa from the library; below, models matching this shot's description\" width=\"100%\" /></td>\n<td width=\"50%\"><img src=\"assets/v13/04-whitebox-layout-sketch.jpg\" alt=\"Layout sketch of the same shot: outlines of the room and furniture, with correct occlusion\" width=\"100%\" /></td>\n</tr>\n<tr>\n<td><sub>All five models come from the library. The shot mentions a dining table, chair, bookshelf and sofa, so those are listed first.</sub></td>\n<td><sub>The layout sketch of the same shot, drawn on the server: no engine call, no cost. It goes to the engines that actually follow a sketch.</sub></td>\n</tr>\n</table>\n\n> **Limits**: models are static, so an actor with a pose (sitting, kneeling) keeps the mannequin. Set models fix the space but stay out of the prompt; the script's scene description says what the place is. Models using Draco or Meshopt compression, or with more than 500,000 faces, are turned away with a note on how to fix them. Sending the sketch to Seedream / Kontext is still unconfirmed by a real call (see below).\n\n---\n\n## 🆕 New in v13.0 — the frame you set is the frame you get\n\nv13.0 consolidates **v12.461 – v12.473** (13 releases, 2026-09-30 → 10-09). One pattern ran through most of them: **settings that looked like they worked but had no code reading them**, and **engine requests that looked like they succeeded but sent the wrong thing**.\n\n**Aspect ratio, end to end** *(v12.464, 467, 468, 470 – 473)* — until v12.467 only full-film generation read the project's aspect ratio. Regenerating a single shot, self-healing retakes, segment retake, 4K re-render, recomposing after a chat edit, scene-image regeneration and the ad workshop each fell back to their own 16:9 or 9:16, so a 9:16 project could get a landscape shot back. They now all read `projects.aspect` through **one shared parser**. Prompt templates no longer hard-code `--ar 16:9` (a vertical project used to send Midjourney both `--ar 16:9` and `--ar 9:16`); Midjourney parameters are moved to the end and appear once, and non-Midjourney image engines and the video engines receive plain text. The create page no longer offers 2.35:1, which no video engine we ship can output; the ad workshop's aspect is now selectable and defaults to the project's.\n\n**Settings that finally have "
+    },
+    "brief": {
+      "summary": "Wind Comic 是可自托管的 AI 短剧与漫剧工作台。",
+      "problem": "帮助创作者串联剧本、分镜、配音和视频剪辑，并方便单独重做镜头。",
+      "highlights": [
+        "可以在三维场景中安排镜头，复用角色和道具",
+        "可以单独重做一个镜头，保留其他镜头",
+        "可以导出带对白和字幕的 MP4 视频"
+      ],
+      "target_users": [
+        "短剧创作者",
+        "漫剧创作者",
+        "视频制作团队"
+      ],
+      "why_trending": "项目已有 782 星，近期有代码更新，本周首次收录。",
+      "caveat": "演示无需 API 密钥，但实际生成可能产生服务商费用。",
+      "category": "AI 视频",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "ChrisChen667788/wind-comic",
+      "score": 95,
+      "category": "AI 视频",
+      "reason": "直接面向短剧和漫剧制作",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 53.5,
+      "direct_use": "创作者可布置三维场景、复用角色道具并导出带字幕的短剧或漫剧。",
+      "evidence": "Self-hosted AI video studio for short dramas and motion comics. Block scenes in 3D, reuse characters and props, retake a shot and export a subtitled cut."
+    }
+  },
+  {
+    "repository": {
+      "rank": 5,
+      "full_name": "KyaniteLabs/kinocut",
+      "url": "https://github.com/KyaniteLabs/kinocut",
+      "description": "Guardrailed video editing MCP server for AI agents. FFmpeg, Hyperframes, repurposing tools, Python client, and CLI. Local, fast, free.",
+      "language": "Python",
+      "total_stars": 332,
+      "forks": 70,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agent-tools",
+        "ai-agents",
+        "ai-video",
+        "claude",
+        "claude-code",
+        "cli",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "hyperframes",
+        "mcp",
+        "mcp-server",
+        "media-automation",
+        "model-context-protocol",
+        "python",
+        "python-library",
+        "subtitles",
+        "video",
+        "video-automation",
+        "video-editing"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-03-21T01:27:25Z",
+      "updated_at": "2026-12-26T17:15:07Z",
+      "pushed_at": "2026-12-27T06:05:25Z",
+      "open_issues": 1,
+      "homepage": "https://kinocut.dev/",
+      "archived": false,
+      "default_branch": "master",
+      "readme": "<p align=\"center\">\n  <a href=\"https://kinocut.dev/\">\n    <img src=\"assets/kinocut-hero.webp\" alt=\"Kinocut - guardrailed video editing for AI agents\" width=\"100%\">\n  </a>\n</p>\n\n<!-- mcp-name: tech.kyanitelabs/kinocut -->\n\n<h1 align=\"center\">Kinocut</h1>\n\n<p align=\"center\">\n  <strong>Your agent edits the video. You approve the cut.</strong><br>\n  A local, guardrailed video-editing MCP server, Python client and <code>kino</code> CLI.\n  Free, Apache-2.0. Formerly mcp-video.\n</p>\n\n<p align=\"center\">\n  <strong>On Hermes:</strong> <code>hermes plugins install kinocut</code>, then see the\n  <a href=\"plugins/kinocut/README.md\">Hermes plugin guide</a>. Other agents: see Install below.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://pypi.org/project/kinocut/\"><img src=\"https://img.shields.io/pypi/v/kinocut.svg\" alt=\"PyPI\"></a>\n  <a href=\"https://kinocut.dev/\"><img src=\"https://img.shields.io/badge/site-kinocut.dev-0A0A0A\" alt=\"kinocut.dev\"></a>\n  <a href=\"https://github.com/KyaniteLabs/kinocut/actions/workflows/ci.yml\"><img src=\"https://github.com/KyaniteLabs/kinocut/actions/workflows/ci.yml/badge.svg?branch=master\" alt=\"GitHub CI\"></a>\n  <img src=\"https://img.shields.io/badge/MCP-210%20tools-orange.svg\" alt=\"210 MCP tools in the published package\">\n  <img src=\"https://img.shields.io/badge/CLI-180%20commands-orange.svg\" alt=\"180 CLI commands in the published package\">\n  <img src=\"https://img.shields.io/badge/python-3.11%2B-blue.svg\" alt=\"Python 3.11+\">\n  <img src=\"https://img.shields.io/badge/license-Apache%202.0-blue.svg\" alt=\"Apache 2.0\">\n</p>\n\nYou tell your agent, *\"cut the best 45 seconds of this interview into a captioned vertical\nshort.\"* Without help, the agent guesses FFmpeg flags, overwrites your source, and hands\nback a file it never looked at.\n\nKinocut gives the agent typed tools instead. Every edit is checked before FFmpeg runs, writes\nto a new file unless you allow an overwrite, and returns a structured result the agent can\ninspect. Quality gates catch black frames, silence and bad loudness before you see the cut,\nand a **Video Receipt** records what was asked, what ran and what changed.\n\nEverything runs on your machine. No account, no upload, no credits.\n\n## Install\n\nKinocut needs [FFmpeg](https://ffmpeg.org/) on your `PATH` (`brew install ffmpeg`,\n`sudo apt install ffmpeg`, or `winget install ffmpeg`).\n\nAdd it to Claude Code:\n\n```bash\nclaude mcp add kinocut -- uvx --from kinocut==2.5.0 kino --mcp\n```\n\nOr to any MCP client that reads a JSON config (Claude Desktop, Cursor, Windsurf, Zed):\n\n```json\n{\n  \"mcpServers\": {\n    \"kinocut\": {\n      \"command\": \"uvx\",\n      \"args\": [\"--from\", \"kinocut==2.5.0\", \"kino\", \"--mcp\"]\n    }\n  }\n}\n```\n\nOr install the package and check your machine:\n\n```bash\npip install kinocut==2.5.0\nkino doctor\n```\n\n`kino doctor` lists which features are ready and what each missing one needs. Optional\nfeatures install as extras; the [install matrix](docs/INSTALL.md) lists them all.\n\n- **One-click & multi-platform setup:** <a href=\"vscode:mcp/install?%7B%22name%22%3A%22kinocut%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22kinocut%3D%3D2.5.0%22%2C%22kino%22%2C%22--mcp%22%5D%7D\">Install in VS Code</a> · <a href=\"cursor://anysphere.cursor-deeplink/mcp/install?name=kinocut&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJraW5vY3V0PT0yLjUuMCIsImtpbm8iLCItLW1jcCJdfQ%3D%3D\">Install in Cursor</a> · [All platforms](docs/INSTALL_PLATFORMS.md) (Codex CLI, Windsurf, Zed, Cline/Roo Code, OpenCode, Hermes, Gemini CLI, Chrome Companion).\n\nFor Claude Desktop extension installs, `python3 scripts/build-mcpb.py` builds a local `.mcpb`\nfrom `mcpb/`. It is unsigned and labeled **user-configured-local-access**: it launches your\nown Python environment, still needs Node and FFmpeg, and is not a sandbox. See\n[docs/MCPB.md](docs/MCPB.md).\n\n## What your agent sees\n\nAn agent pays for every tool description it reads, on every turn. Kinocut keeps the default\nlist small and puts the rest one call away.\n\n| Mode | Set with | Tools listed | What's in it |\n| --- | --- | ---: | --- |\n| Default | nothing | 18 | 8 hot-path tools, 8 operation families, `list_operations`, `describe_operation` |\n| Profile | `KINOCUT_TOOLS=profile:editor` (19 profiles) | varies | One job's tools by name, plus the families |\n| Everything | `KINOCUT_TOOLS=all` | 210 | Every tool by its own name |\n\nThe hot path is `video_info`, `video_trim`, `video_merge`, `video_add_text`,\n`video_add_audio`, `video_extract_frame`, `video_shorts` and `video_doctor`.\n\nThe eight families (`video_edit_ops`, `video_effects_ops`, `audio_ops`, `video_ai_ops`,\n`image_ops`, `video_qc_ops`, `video_plan_ops`, `platform_ops`) reach every other operation\nin the catalog. The agent calls `list_operations` to see what a family can do and\n`describe_operation` to fetch one operation's full schema. Family dispatch runs the same\ncode as the named tool, so the results are identical. See\n[MCP operation families](docs/MCP_TOOL_FAMILIES.md).\n\nThe 18-tool default listing is about 23 KB of JSON. The full 210-tool catalog is about 177 KB (`127 KB` / `-35.2%` with `KINOCUT_COMPACT_SCHEMAS=1` on `2.5.0` candidate, saving `~17.3k` tokens per turn).\n\n## Fast, lean and built for real media (`2.5.0` candidate)\n\nThe upcoming `2.5.0` engine replaces buffered FFmpeg/Python loops with `O(1)` streaming sinks,\nvectorized NumPy/SciPy DSP, disk-cached probes, and lazy imports — keeping full quality and\npure-Python fallbacks intact (measured on Apple Silicon, Python 3.14.6, FFmpeg 9.1):\n\n| Hot path | Before | After | Gain |\n| --- | ---: | ---: | ---: |\n| Highlight discovery PCM RMS sink | `503.77 ms` / `379,016.4 KiB` | `8.04 ms` / `220.8 KiB` | **`62.63x` time · `1,716.79x` RAM** |\n| 3-sink FFmpeg streaming aggregate | `578,291.9 KiB` peak heap | `3,096.5 KiB` peak heap | **`186.76x` less RAM** |\n| Stem recombination (`recombine_stems`) | `327.18 ms` / `22,970.2 KiB` | `3.06 ms` / `4,268.2 KiB` | **`106.79x` faster · `5.38x` less RAM** |\n| 9-kernel DSP & media aggregate | `3,827.36 ms` / `649,105.9 KiB` | `84.67 ms` / `34,839.4 KiB` | **`45.20x` faster · `18.63x` less RAM** |\n| Warm Revideo dependency cache | `109.00 ms` | `0.36 ms` | **`300.20x` faster** |\n| MP4 faststart table (50k chunks) | `11.936 ms` | `0.042 ms` | **`284.2x` faster** |\n| Native POSIX C `process_guardian` | `15.57 ms/spawn` | `4.54 ms/spawn` | **`3.43x` faster** |\n| Cold `Client.trim` encoder probes | `483.5 ms` (4 spawns) | `188.4 ms` (2 spawns) | **`2.57x` faster** |\n| Cold `import kinocut.client` | `190.0 ms` | `91.9 ms` | **`2.07x` faster** |\n\nPlus zero-lag AAC concat joins (`start_time=0.000000`), automatic 10-bit HLG/PQ HDR → `bt709`\nSDR tone-mapping (`KINOCUT_PRESERVE_10BIT=1` keeps 10-bit HEVC), and `-aac_tns 0` FFmpeg 9.1\ntrue-peak compliance. Full benchmarks: [2.5.0 release notes](docs/status/2026-12-26-2.5.0-release-notes.md).\n\n## Review a cut where you already are\n\n- **Hermes Desktop chat.** `video_review_card` writes an HTML card with a contact sheet,\n  duration, resolution and codec, and three buttons: Approve & export, Dig in, Try another\n  range. An opt-in Desktop plugin shows live render progress in the status bar and a\n  \"Kinocut renders\" pane. See [the Hermes plugin](plugins/kinocut/README.md).\n- **A paired Hermes Gadget TV.** The plugin skill can put the cut on the TV and map the\n  remote's Approve and Reject to Approve & export and Try another range. The TV needs a URL\n  it can fetch; Kinocut does not serve one.\n- **Anywhere else.** `kino release-checkpoint clip.mp4` writes a thumbnail, a storyboard\n  and a pass/fail quality report next to the clip.\n- **Edit-Bay Cinema-Glass GUI (`2.5.0` candidate on `master`).** Six offline surfaces share one\n  zero-network optical theme system (`kino theme`):\n  - **Projection-gate `review.html` & blinded A/B split-wipe** (`kino review-ui`) — live `<canvas>`\n    video-bleed backlight, sprocket-rail gates (`1.85:1` / `16:9` / `9:16`), interactive wipe seam,\n    and `Bay Inspector` (`B`).\n  - **Audio audition deck** (`kinocut.audio_sync.build_ab_audition`) — per-stem procedural waveforms\n    and equal-step LUFS meters.\n  - **Inline review card** (`video_review_card`) — `< 4 KB` CSS; complete long-path approval bindings require the separate [#946](https://github.com/KyaniteLabs/kinocut/pull/946) fix.\n  - **Hermes Desktop Studio** (`plugins/kinocut/desktop/plugin.js`) — host-token glass, `9:16`\n    safe-zone + `78% / 90% / 92%` caption guides, and live render ETA pane.\n  - **Chrome / Chromium / Brave MV3 Companion** (`extensions/chrome/`) — toolbar popup with\n    `Bay Inspector` and live bidirectional `theme` Native Messaging sync.\n  Pick from three darkroom-calibrated bay grades (**`01 Calcite`**, **`02 Edit Bay`** default,\n  **`03 Safelight`**), Light/Dark polarities, `.kc-solid` opaque mode, or live **`omarchy`**\n  Hyprland/Waybar sync — all with bundled OFL WOFF2 fonts (`-49.7 KB/page` shared stylesheet) and\n  verified `6×11` optical contrast over `#000000` and `#ffffff` frames (`D1..D3 >= 11.75:1`,\n  `D4` glass `>= 5.21:1`). See [design system](docs/DESIGN-SYSTEM.md).\n\n## Just say what you want\n\nGive your agent ordinary words. It passes them verbatim to `video_direct`, reads\nback the assumptions in one sentence, and asks the plan's single question if\npresent. After you say yes, it calls `video_direct_apply(plan=plan, confirm=true)`.\nOn the default surface both are operations of `video_plan_ops`. Planning probes the\nsource and never renders or saves files. Hermes already turns voice notes into\ntext; an optional `audio_path` voice memo uses the existing local transcription\npath only when no text direction is supplied.\n\n- \"Tighten this up and cut the dead air\" → remove silence with short sound margins.\n- \"Make me a 30 second vertical for TikTok with captions\" → keep up to the first\n  30 seconds, resize to 1080×1920, transcribe the final timing, then burn captions.\n- \"It's too quiet, skip the first 5 seconds\" → trim the opening, then normalize to -14 LUFS.\n\nUse `kino direct \"make it punchier and give me a thumbnail\" -i in.mp4 -o out.mp4`\nto review JSON. Add `--apply` to execute; an unanswered question keeps it in review.\nPaths supplied through MCP must be absolute. Intermediate clips, subtitle sidecars,\nand the thumbnail use deterministic names beside the output. Keep the returned\nplan JSON in your agent conversation; KinoCut does not store it.\n\nThe plan discloses defaults and unknown phrases. Shortening keeps the beginning\nafter cleanup; it does not choose the best moment. Reframing uses a center crop\nand requires visual review. Muting silences all sound; separate music removal is\nleft unrecognized because it needs model inference. Caption generation and voice\nmemo transcription require the optional local transcription dependency. No speech\nmeans caption steps are skipped and receipts identify the actual final video.\n\n## What it can do\n\n| Job | Where to start |\n| --- | --- |\n| Trim, merge, caption, resize, convert, overlay, crop, speed | Hot path and `video_edit_ops` |\n| One-call vertical shorts from chosen ranges | `video_shorts` |\n| Podcast or stream to Shorts, Reels and TikTok packages | [Tutorial](docs/TUTORIAL_PODCAST_TO_SHORTS.md), [stream-to-shorts](docs/STREAM_SHORTS.md) |\n| Loudness, quality and release gates | `video_qc_ops`, [quality evidence](docs/QUALITY_EVIDENCE.md) |\n| Multi-step jobs from one JSON spec, resumable | [Workflow engine](docs/WORKFLOWS.md) |\n| Diagnose and repair a damaged clip without changing its story | [Video rescue](docs/RESCUE.md) |\n| Review and salvage AI-generated video | [AI-video review](docs/AI_VIDEO_REVIEW_AND_SALVAGE.md) |\n| A two-cam edit from one stitched 360 MP4 | [360 assembly](docs/360_ASSEMBLY.md) |\n| Cut a product out of a still or turntable video | [Product matte](docs/PRODUCT_MATTE.md) |\n| Match and grade a set of stills to a hero image | [Still plates](docs/STILL_PLATES.md) |\n| Mix, duck, master and check speech audio | [Audio mixing](docs/AUDIO_MIXING.md), [sound mixes](doc"
+    },
+    "brief": {
+      "summary": "Kinocut 是供 AI 智能体使用的本地视频剪辑工具。",
+      "problem": "减少智能体直接操作 FFmpeg 时出错或覆盖原视频的风险。",
+      "highlights": [
+        "可以把访谈剪成带字幕的竖屏短视频",
+        "可以检查成片中的黑帧、静音和音量问题",
+        "可以生成缩略图、分镜图和质量报告供审核"
+      ],
+      "target_users": [
+        "视频创作者",
+        "AI 智能体开发者"
+      ],
+      "why_trending": "本周首次收录，总计 332 星；项目有近期代码更新。",
+      "caveat": "需要安装 FFmpeg，部分可选功能需额外安装依赖。",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "KyaniteLabs/kinocut",
+      "score": 93,
+      "category": "视频剪辑",
+      "reason": "直接提供供 Agent 调用的视频剪辑服务",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 52.5,
+      "direct_use": "创作者可通过 Agent 使用 MCP 服务进行视频剪辑。",
+      "evidence": "Guardrailed video editing MCP server for AI agents."
+    }
+  },
+  {
+    "repository": {
+      "rank": 3,
+      "full_name": "HaD0Yun/CozyClay",
+      "url": "https://github.com/HaD0Yun/CozyClay",
+      "description": "Open source previs software in the browser: block a scene, pose characters, author camera moves and cuts, then take the same shots to an AI video model. CozyClay Desktop (Mac app) is a separate product: questions on Discord.",
+      "language": "JavaScript",
+      "total_stars": 1786,
+      "forks": 224,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "3d",
+        "3d-animation",
+        "ai",
+        "ai-video",
+        "animation",
+        "blender",
+        "camera-control",
+        "llm-agent",
+        "motion-generation",
+        "previs",
+        "previsualization",
+        "previz",
+        "python",
+        "react-three-fiber",
+        "storyboard",
+        "threejs",
+        "typescript",
+        "virtual-production",
+        "webgl"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-07-28T19:57:47Z",
+      "updated_at": "2026-12-27T04:19:06Z",
+      "pushed_at": "2026-12-27T06:06:19Z",
+      "open_issues": 4,
+      "homepage": "https://cozyclay.org",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <img src=\"docs/images/cozyclay-banner-readme.jpg\" alt=\"CozyClay\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <b>English</b> ·\n  <a href=\"docs/i18n/README.ko.md\">한국어</a> ·\n  <a href=\"docs/i18n/README.ja.md\">日本語</a> ·\n  <a href=\"docs/i18n/README.zh-CN.md\">简体中文</a> ·\n  <a href=\"docs/i18n/README.zh-TW.md\">繁體中文</a> ·\n  <a href=\"docs/i18n/README.es.md\">Español</a> ·\n  <a href=\"docs/i18n/README.fr.md\">Français</a> ·\n  <a href=\"docs/i18n/README.de.md\">Deutsch</a> ·\n  <a href=\"docs/i18n/README.pt-BR.md\">Português (BR)</a> ·\n  <a href=\"docs/i18n/README.ru.md\">Русский</a>\n</p>\n\n<h1 align=\"center\">Block the shot in 3D, then generate it</h1>\n\n<p align=\"center\">\n  Free, open source previs. Tell the agent the scene, set the camera and cuts,<br>\n  then export a reference the AI video model follows.\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\"><b>Install CozyClay</b></a> ·\n  <a href=\"https://cozyclay.org\">cozyclay.org</a> ·\n  <a href=\"https://discord.gg/CDKmnABgMk\">Discord</a> ·\n  <a href=\"CHANGELOG.md\">Changelog</a>\n</p>\n\n> **This repository is the open source 3D Studio** (block, pose, camera and cuts in the browser).\n> **CozyClay Desktop** (the Mac app with the canvas, agent and AI video accounts) is a separate product and is not developed here.\n> Desktop questions, bugs and Early Access: **[join the Discord](https://discord.gg/CDKmnABgMk)**.\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: AGPL-3.0\" src=\"https://img.shields.io/badge/license-AGPL--3.0-blue\"></a>\n  <a href=\"https://www.npmjs.com/package/cozyclay\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/cozyclay\"></a>\n  <img alt=\"Node 22.19+\" src=\"https://img.shields.io/badge/node-22.19%2B-brightgreen\">\n  <a href=\"https://github.com/HaD0Yun/CozyClay/stargazers\"><img alt=\"Stars\" src=\"https://img.shields.io/github/stars/HaD0Yun/CozyClay?style=flat\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://cozyclay.org\"><img src=\"docs/images/readme-hero.gif\" alt=\"Left: a night chase blocked in CozyClay 3.3. Right: the Seedance 2.5 take made from it.\" width=\"100%\"></a>\n  <br>\n  <sub><b>Left:</b> CozyClay 3.3 previs. <b>Right:</b> the Seedance 2.5 take made from it.</sub>\n</p>\n\n<table>\n  <tr>\n    <td width=\"33%\"><a href=\"https://cozyclay.org\"><img src=\"docs/images/readme/scene-stones.gif\" alt=\"Stepping stones: previs above, Seedance 2.5 take below\" width=\"100%\"></a></td>\n    <td width=\"33%\"><a href=\"https://cozyclay.org\"><img src=\"docs/images/readme/scene-wheelbarrow.gif\" alt=\"Wheelbarrow ramp: previs above, Seedance 2.5 take below\" width=\"100%\"></a></td>\n    <td width=\"33%\"><a href=\"https://cozyclay.org\"><img src=\"docs/images/readme/scene-subway.gif\" alt=\"Subway breakdance: previs above, Seedance 2.5 take below\" width=\"100%\"></a></td>\n  </tr>\n  <tr>\n    <td align=\"center\"><sub>Stepping stones</sub></td>\n    <td align=\"center\"><sub>Wheelbarrow ramp</sub></td>\n    <td align=\"center\"><sub>Subway breakdance</sub></td>\n  </tr>\n</table>\n\n<p align=\"center\"><sub>Top: previs. Bottom: the take. Full clips on <a href=\"https://cozyclay.org\">cozyclay.org</a>.</sub></p>\n\n## Why: a text prompt cannot hold a whole scene\n\nAI video costs money per take, and one miss means paying again.\n\nMake those decisions first, in 3D, where they are cheap to change. The video model then gets the\nshot as a reference video and a prompt read from the scene. It follows your blocking instead of guessing.\n\n| What a prompt cannot say | Where you set it |\n| --- | --- |\n| Where everyone stands | **Stage** |\n| How they move | **Move** |\n| Where the camera is | **Shoot** |\n| When it cuts | **Shoot** |\n\n## How it works: stage, move, shoot, export\n\nOne scene, start to finish, the order a film crew works in: build the place, act it out, put the\ncamera on it, then hand it to the video model.\n\n<table>\n  <tr>\n    <td width=\"33%\" valign=\"top\">\n      <img src=\"docs/images/readme/step-stage.gif\" alt=\"Stage: a town square built by the agent\" width=\"100%\"><br>\n      <b>1. Stage</b><br>\n      Build the place and the cast. Tell the agent what is there, or put the blocks down yourself: buildings, props, lights and cube-figure actors.\n    </td>\n    <td width=\"33%\" valign=\"top\">\n      <img src=\"docs/images/readme/step-move.gif\" alt=\"Move: the courier hands the parcel to the baker\" width=\"100%\"><br>\n      <b>2. Move</b><br>\n      Say what happens, in a sentence. The agent turns it into motion, checks that feet stay planted and hands stay on what they hold, and puts it on the timeline. Props move with the actors.\n    </td>\n    <td width=\"33%\" valign=\"top\">\n      <img src=\"docs/images/readme/step-shoot.gif\" alt=\"Shoot: three shots on one timeline\" width=\"100%\"><br>\n      <b>3. Shoot</b><br>\n      Decide what the audience sees. Add shots on the timeline, lay a rail for the camera to ride or follow an actor, and look through the lens to frame each one.\n    </td>\n  </tr>\n</table>\n\n**4. Export.** Hand the shot to the video model. **File › Export** gives three files. Hold Alt\n(⌥ Option on Mac) for the keyframe pack, depth and normal stills, a storyboard sheet and an OTIO cut list.\n\n| Export | What you get |\n| --- | --- |\n| **AI video reference** | A mosaic-and-blur reference video and a prompt with each shot's action, in one zip |\n| **Depth** | The whole timeline as a depth video, smoke and glass included |\n| **Video** | The whole timeline as an mp4 |\n\n## New in 3.3: your camera and cuts, a person's own motion\n\nA video model copies whatever the reference shows, stiff cube-figure poses included. The AI video\nreference export hides the figure and keeps the camera, the cuts and the blocking, so the model acts\nthe scene in its own natural motion.\n\n<p align=\"center\">\n  <img src=\"docs/images/readme/ref-3way.gif\" alt=\"Previs, AI video reference and Seedance 2.5 take of the same shot\" width=\"100%\">\n  <br>\n  <sub><b>Previs</b> staged, moved and shot in CozyClay · <b>AI video reference</b> one light mosaic frame in four, a moving blur between · <b>Seedance 2.5 take</b> same camera, same cuts, a person instead of a mannequin</sub>\n</p>\n\n- **AI video reference (zip).** The reference video, a `prompt.txt` with each shot's camera move and cuts, and the scene as data. The agent that built the scene writes what happens in each shot and when.\n- **Undo anything.** Every edit, including each change the agent makes, is one undo step.\n\nEverything in 3.3 is in the [changelog](CHANGELOG.md).\n\n## Direct it with AI: your agent builds the scene while you watch\n\nThe same scene can be driven from three places, live in the viewport. Bring ChatGPT, Anthropic,\nOpenAI, Gemini, MiniMax, OpenRouter or CLIProxyAPI.\n\n| Surface | Start | For |\n| --- | --- | --- |\n| **Agent panel** | `Cmd/Ctrl+B` in the studio | Chat beside the viewport and watch each change land. Sign in with ChatGPT or use your own key; body motion runs on the same sign-in. |\n| **MCP server** | `npx -y cozyclay mcp` | Claude Desktop, Claude Code, Cursor or any MCP client. The agent edits the scene in the studio you have open. |\n| **Terminal** | `cclay live status --wait` | Coding agents that drive a running studio from the shell, JSON in and out. |\n\n```json\n{ \"mcpServers\": { \"cozyclay\": { \"command\": \"npx\", \"args\": [\"-y\", \"cozyclay\", \"mcp\"] } } }\n```\n\n## Quick start\n\n```bash\nnpx cozyclay\n```\n\nThat is the whole install. You need Node.js 22.19 or newer and a Chromium browser. You do not need\na GPU, Python or a model download. The studio opens at `http://127.0.0.1:5180/app/`.\n\n**Never used a terminal?** Download CozyClay Studio installers (open source 3D Studio for macOS and Windows; separate from CozyClay Desktop Mac Early Access). The first start downloads CozyClay and can take a few minutes.\n\n- [CozyClay for macOS](https://github.com/HaD0Yun/cozyclay-releases/releases/latest/download/CozyClay.dmg) (Apple silicon and Intel, macOS 12 or later)\n- [CozyClay for Windows](https://github.com/HaD0Yun/CozyClay/releases/download/windows-installer/CozyClay-Setup.exe) (if Windows shows \"Windows protected your PC\", choose More info, then Run anyway)\n\n> **Asking an AI agent to set it up?** Give it this repository link. Its instructions are in\n> [`INSTALL_FOR_AGENTS.md`](INSTALL_FOR_AGENTS.md).\n\n<details>\n<summary><b>Updating</b></summary>\n\n- When a release is out, the terminal prints one line and the studio shows an **Update** chip in the top bar (a source clone gets the line only). They name the step that fits how you installed and started CozyClay:\n\n  | Installed with | Step |\n  |---|---|\n  | `npx cozyclay` | Quit it and run `npx cozyclay@latest` |\n  | `npm install -g cozyclay` | **Update now** in the chip, or `npm install -g cozyclay@latest` |\n  | `npm install cozyclay` in a project | `npm update cozyclay` in that project |\n  | the installer or the desktop app | Close CozyClay and open it again |\n  | the store package | Update it in the store |\n  | a source clone | `git pull` |\n  | anything else | Start it again the way you installed it, with `cozyclay@latest` |\n\n- After `npm install -g cozyclay`, **Update now** asks the registry for the newest release and installs it. **Restart now** starts the new version in the same terminal. If CozyClay cannot restart from the studio, the chip says so and names the command.\n- On Windows the chip shows the command to copy instead. One-click update stays off there by design.\n- `cclay update` installs the newest release globally from the terminal.\n- Turn the check off for one launch with `--no-update-check` or `COZYCLAY_NO_UPDATE_CHECK=1`. Turn it off for good with `cclay update --off`, and back on with `cclay update --on`.\n\n</details>\n\n<details>\n<summary><b>From source</b></summary>\n\n```bash\ngit clone https://github.com/HaD0Yun/CozyClay.git && cd CozyClay\nnpm install\nnpm run dev     # http://127.0.0.1:5180/app/\nnpm test\n```\n\nContribution rules are in [`AGENTS.md`](AGENTS.md). Open pull requests against `main`. First-time contributors sign the [CLA](CLA.md) by commenting on their pull request.\n\n</details>\n\n## Guides\n\n| Read | For |\n| --- | --- |\n| [Greybox to AI video](https://cozyclay.org/greybox-to-video/) | Why a grey blockout is the most reliable input for a video model, and the block-then-generate loop |\n| [Seedance 2.5 camera control](https://cozyclay.org/seedance-camera-control/) | Getting the same camera on every take with a reference clip |\n| [Previs software compared](https://cozyclay.org/previs-software/) | Free, open source and browser-based previs tools side by side |\n| [Camera control for AI video](https://cozyclay.org/ai-camera-control/) | Why camera prompts drift and what the models actually accept |\n\n## Docs\n\n| Read | For |\n| --- | --- |\n| [`INSTALL_FOR_AGENTS.md`](INSTALL_FOR_AGENTS.md) | Install, run and connect, written for AI agents |\n| [`docs/agent-cli.md`](docs/agent-cli.md) | `cclay live`, model providers, sessions |\n| [`mcp/README.md`](mcp/README.md) | MCP tools and the live protocol |\n| [`docs/studio-ui-ia.md`](docs/studio-ui-ia.md) | Every control and where it lives |\n| [`docs/privacy.md`](docs/privacy.md) | Anonymous telemetry and how to turn it off (`cclay telemetry off`) |\n\n## Agent skills\n\nThis repo ships an agent-agnostic plugin marketplace under [`.agents/plugins/`](.agents/plugins/marketplace.json): skills for browser previs (blocking, posing, cameras, cuts) and for driving the CozyClay MCP from a coding agent, plus a bundled `.mcp.json` that runs `npx -y cozyclay mcp`.\n\nIn agents that support `.agents/plugins`, add this repository as a marketplace and install the `cozyclay` plugin from it. The same plugin lives in [`plugins/cozyclay`](plugins/cozyclay) for hosts that read Claude Code or Codex manifests (for example `/plugin install cozyclay --marketplace HaD0Yun/CozyClay`). Deep install and run notes for any agent remain in [`INSTALL_FOR_AGENTS.md`](INSTALL_FOR_AGENTS.md).\n\n## License\n\nAGPL-3.0-or-later. See [`LICENSE`](LICENSE), [`LICENSING.md`](LICENSING.md) and\n[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Made by [Doyun Ha](https://github.com/HaD0Yun).\n"
+    },
+    "brief": {
+      "summary": "CozyClay 是一款在浏览器中制作三维分镜预览的开源工具。",
+      "problem": "帮助创作者在生成 AI 视频前确定场景、人物位置和镜头，减少反复尝试。",
+      "highlights": [
+        "可以搭建场景、摆放角色和道具",
+        "可以设置运镜和镜头切换，预览拍摄效果",
+        "可以导出参考视频和提示词，供 AI 视频模型使用"
+      ],
+      "target_users": [
+        "视频创作者",
+        "动画师",
+        "分镜设计师"
+      ],
+      "why_trending": "项目已有 1786 星，近期有代码更新，本周首次被雷达收录。",
+      "caveat": "开源仓库中的 3D Studio 与 Mac 版 Desktop 是独立产品。",
+      "category": "XR / 虚拟制作",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "HaD0Yun/CozyClay",
+      "score": 92,
+      "category": "XR / 虚拟制作",
+      "reason": "直接支持场景预演和镜头制作",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 52.0,
+      "direct_use": "创作者可在浏览器中布置场景、角色和镜头，并将镜头用于 AI 视频模型。",
+      "evidence": "Open source previs software in the browser: block a scene, pose characters, author camera moves and cuts, then take the same shots to an AI video model."
+    }
+  },
+  {
+    "repository": {
+      "rank": 17,
+      "full_name": "yeufonic/yeufonic",
+      "url": "https://github.com/yeufonic/yeufonic",
+      "description": "Make songs, covers and music videos on your own PC with YuE2. Editable scores, stems, voices and LoRA training. Windows, macOS, Linux and Docker.",
+      "language": "Python",
+      "total_stars": 85,
+      "forks": 8,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ai-music",
+        "comfyui",
+        "local-ai",
+        "lora-training",
+        "ltx-video-comfyui",
+        "lyrics-generator",
+        "music-generation",
+        "music-video",
+        "rvc",
+        "stem-separation",
+        "text-to-music",
+        "voice-conversion",
+        "yue2"
+      ],
+      "license_name": "",
+      "created_at": "2026-09-26T23:17:11Z",
+      "updated_at": "2026-12-26T23:09:23Z",
+      "pushed_at": "2026-12-27T05:57:59Z",
+      "open_issues": 4,
+      "homepage": "https://yeufonic.com",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <img src=\"docs/readme/banner.svg\" alt=\"Yeufonic\" width=\"100%\">\n</p>\n\n<p align=\"center\"><b>Full songs with an editable score, made with YuE2 on your own GPU.</b></p>\n\n<p align=\"center\">\n  <img src=\"docs/readme/chips-en.svg\" alt=\"songs from a prompt · covers of your recordings · instrumentals · style LoRAs: train your own or import · voices: train your own or import · stems and mastering\"><br>\n  <img src=\"docs/readme/chip-engines-en.svg\" alt=\"two engines: ComfyUI or yue2.cpp\"><a href=\"https://yeufonic.com/examples/\"><img src=\"docs/readme/chip-examples-en.svg\" alt=\"examples on yeufonic.com\"></a><br>\n  <a href=\"https://github.com/yeufonic/yeufonic#jam\"><img src=\"docs/readme/chip-jam-en.svg\" alt=\"jam: try different styles or vocals on your take and instantly switch between them\"></a><a href=\"https://github.com/yeufonic/yeufonic/blob/main/app/static/guide.md#vocal-harmony\"><img src=\"docs/readme/chip-harmony-en.svg\" alt=\"harmonies: add up to 6 layered harmonies to any take with vocals\"></a><br>\n  <a href=\"https://github.com/yeufonic/yeufonic/blob/main/app/static/guide.md#karaoke-backing-tracks-experimental\"><img src=\"docs/readme/chip-karaoke-en.svg\" alt=\"karaoke: take out the lead vocal and sing along with the words on screen\"></a><a href=\"https://yeufonic.com/videos/\"><img src=\"docs/readme/chip-video-en.svg\" alt=\"music videos: a singer performs your take in scenes that tell a story\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/yeufonic/yeufonic/releases/latest\"><img src=\"docs/readme/windows.svg\" alt=\"Windows\" height=\"44\"></a>\n  <a href=\"https://yeufonic.com/macos/\"><img src=\"docs/readme/macos.svg\" alt=\"macOS\" height=\"44\"></a>\n  <a href=\"#quick-start\"><img src=\"docs/readme/docker.svg\" alt=\"Docker\" height=\"44\"></a>\n  <a href=\"https://yeufonic.com\"><img src=\"docs/readme/website.svg\" alt=\"yeufonic.com\" height=\"44\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/yeufonic/yeufonic/releases/latest\"><img src=\"https://img.shields.io/github/v/release/yeufonic/yeufonic?style=flat-square&label=release&labelColor=17121f&color=7b5cff\" alt=\"release\"></a>\n  <a href=\"https://github.com/yeufonic/yeufonic/releases\"><img src=\"https://img.shields.io/github/downloads/yeufonic/yeufonic/total?style=flat-square&label=downloads&labelColor=17121f&color=b04dff\" alt=\"downloads\"></a>\n  <a href=\"https://github.com/yeufonic/yeufonic/stargazers\"><img src=\"https://img.shields.io/github/stars/yeufonic/yeufonic?style=flat-square&label=stars&labelColor=17121f&color=d94dc4\" alt=\"stars\"></a>\n  <a href=\"https://github.com/yeufonic/yeufonic/commits/main\"><img src=\"https://img.shields.io/github/last-commit/yeufonic/yeufonic?style=flat-square&label=last%20commit&labelColor=17121f&color=ff4d94\" alt=\"last commit\"></a>\n  <a href=\"LICENSE.md\"><img src=\"https://img.shields.io/badge/licence-personal%2C%20non--commercial-fb923c?style=flat-square&labelColor=17121f\" alt=\"licence: personal, non-commercial\"></a>\n</p>\n\n<p align=\"center\"><b>English</b> · <a href=\"README.de.md\">Deutsch</a> · <a href=\"README.es.md\">Español</a> · <a href=\"README.fr.md\">Français</a> · <a href=\"README.it.md\">Italiano</a> · <a href=\"README.nl.md\">Nederlands</a> · <a href=\"README.pt.md\">Português</a> · <a href=\"README.ru.md\">Русский</a> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.ko.md\">한국어</a> · <a href=\"README.zh-CN.md\">简体中文</a> · <a href=\"README.zh-TW.md\">繁體中文</a> · <a href=\"README.ar.md\">العربية</a></p>\n\n<p align=\"center\">\n  <a href=\"https://www.youtube.com/watch?v=Q9knHkpo5Co\">\n    <img src=\"docs/readme/video-tour.jpg\" alt=\"Watch the Yeufonic 4-minute feature tour on YouTube\" width=\"840\">\n  </a>\n  <br>\n  <sub><a href=\"https://www.youtube.com/watch?v=Q9knHkpo5Co\">Watch the 4-minute feature tour on YouTube (1440p)</a> — all music in the video was created locally in Yeufonic.</sub>\n</p>\n\n<p align=\"center\">⭐ <b>Enjoying Yeufonic?</b> <a href=\"https://github.com/yeufonic/yeufonic\">Star it on GitHub</a>: it helps other people find it.</p>\n\n---\n\nA web interface for [YuE2](https://github.com/multimodal-art-projection/YuE), the open music\nmodel. Write a song from a prompt, or cover your own recording. Create a local LoRA trained on \na corpus of music. Edit the score either way, then pull the stems out of the result.\n\n- **Song from a prompt:** write a score plan from a style and lyrics, edit it, render it.\n- **Choose your engine:** ComfyUI with the YuE2 nodes, or yue2.cpp (GGUF) for smaller GPUs.\n- **Cover a recording:** transcribe your song, change its melody and chords, render a new version. Or cover one of your own takes, with its score and words.\n- **Instrumentals:** build the structure section by section, or play a recording's score.\n- **Record a tune:** sing, hum or play one on an instrument, and expand a few bars into a whole song.\n- **MIDI import for covers and instrumentals:** MIDI editing with piano roll and sf2.\n- **Style LoRAs:** use published ones, or, with the ComfyUI engine, train your own from a folder of songs.\n- **Recorded voices:** train a voice from your own singing or a corpus's singer, and have any take sung in it (Docker and Windows); see [Recorded voices](#recorded-voices).\n- **Jam:** give your takes another spin without stopping the music: change the sound, mood, tempo or singer, roll short passes that keep the song's melody and chords, and keep the one you like; see [Jam](#jam).\n- **Refine:** clean the artefacts a neural render can leave (squeaks, whistles, a glassy shimmer, hiss) out of any take, and compare the original, the refined take and what was taken out, with a spectrogram and loops that follow the settings as you change them; see [Refine](app/static/guide.md#refine).\n- **Karaoke (experimental):** render cover backing tracks without a lead vocal or promote any separated `instruments` stem into a karaoke take, filter them separately in the library, force-align lyrics directly to the vocal waveform across 1,130+ languages with **Sync to audio** (MMS-FA + uroman), sing along with the **Karaoke** visualiser (including an optional **Guide vocal** cue with a hover mixing-desk balance fader), and export synced **Karaoke MP4 videos** with custom backgrounds, titles, and countdown timers; see [Karaoke backing tracks](app/static/guide.md#karaoke-backing-tracks-experimental).\n- **Lyrics:** draft them from a sentence, or extract them from a recording.\n- **Duets:** cue a man, a woman or both for any lines of the lyrics, and the melody is set where that voice sings.\n- **Music videos:** make a video for any take: a singer whose lips follow the words, scenes that tell a story, and cuts in time with the music, all made on your own PC (NVIDIA card, ComfyUI engine); see [Music videos](#music-videos).\n- **Languages:** the app and its user guide in sixteen languages, machine-translated: English (US and UK), Simplified and Traditional Chinese, Japanese, Korean, German, Dutch, French, Italian, Russian, Spanish (Spain and Latin America), Portuguese (Brazil and Portugal) and Arabic.\n- **Vintage mastering rack:** a skeuomorphic channel strip with **Master** and **Vocal** buses (live Vocal/Backing volume balance and Solo, automatic reuse of kept recorded-voice halves or separated stems), **DS-201 Noise Suppressor & Gate** (adaptive broadband de-noiser plus sidechain-filtered expander/hysteresis gate), a 1073-style EQ, a seven-band parametric equalizer over a live spectrum, 76-LN compressor, **501 Chorus Echo** (multi-head tape delay with Sound-on-Sound and BPM Sync, BBD stereo chorus, and 3-spring tank reverb), stereo imager, **480L Mastering Reverb**, and 670 limiter with tube warmth, running in Rust WebAssembly with automatic Web Audio fallback.\n- **3D Space:** a module of the mastering rack that places a take around you on headphones, from the mix or stem by stem, and saves it for headphones or as 5.1 (FLAC or AC-3) for surround speakers.\n- **Desktop windows:** studios, editors, and utility panels open as draggable, 8-way resizable floating windows with Aero edge snapping, unified top-right minimise/maximise/close controls, a left-aligned multi-window switcher dock above the player, and remembered geometry so you can work across multiple tools (such as Refine and the Mastering Rack) side by side.\n- **An MCP server (off by default):** let an AI agent such as Claude Code make songs, covers and instrumentals, sing them in your recorded voices, add vocal harmony, try them other ways, jam on them, give them pictures, gather them into playlists and tidy the library, in your own words. See [Using Yeufonic from an AI agent](app/static/guide.md#using-yeufonic-from-an-ai-agent-mcp).\n- **Stems:** split any take into vocals, drums, bass and more, or into vocals and a backing track, using either classic Demucs or optional **RoFormer** (BS-RoFormer and Mel-Band RoFormer Karaoke to preserve backing vocals), and promote an `instruments` stem straight into a karaoke take.\n- **For a DAW:** save a take as one zip of its audio, stems, MIDI, score and chord chart.\n- **A library:** spaces, stars, and every take's settings kept so it can be made again.\n- **A take panel and an editor:** the left panel shows how the selected take was made, and a large\n  window, in three columns or as steps, is where takes are made and changed.\n- **Song art:** Create song/album art using local models (Flux.2, Gemma), or for better quality plug in your own external LLM API\n- **Windows without Docker:** an installer that sets it all up natively, for people who would\n  rather not use Docker.\n- **macOS:** a disk image for Macs with Apple silicon that sets it all up natively, running on the\n  Mac's GPU through Metal, with either engine, LoRA training, style LoRAs and recorded voices. It is much\n  slower than an NVIDIA card: see\n  **[yeufonic.com/macos](https://yeufonic.com/macos/)**.\n- **Native Linux:** Install Yeufonic without Docker. See **[Native Linux](app/static/guide.md#native-linux)**.\n- **Docker (Linux and Windows WSL2):** Install and run Yeufonic in Docker. See **[Quick start](#quick-start)**.\n- **[Install, update, change](#install-update-change):** the one step for each, on every platform.\n- **Example LoRAs and songs generated with Yeufonic:**  **[examples](https://yeufonic.com/examples/)**\n\nEverything runs on one machine, in two parts: the app and the engine. With Docker they are two\ncontainers; the Windows installer runs the same two natively. No cloud and no accounts; an\nexternal LLM for lyrics is optional.\n\n    browser  ->  app  (this project)                 http://localhost:8090\n                   |\n                   v\n                 engine  (ComfyUI + the YuE2 nodes, or yue2.cpp)  owns the GPU\n\n## Install, update, change\n\n| | Install | Update | Change the engine, model size or add-ons |\n|---|---|---|---|\n| **Windows** | Run `Yeufonic-Setup-<version>.exe` from the [latest release](https://github.com/yeufonic/yeufonic/releases/latest) ([more](#on-windows-without-docker)) | Run the newer installer. The app offers it when there is one | Run the installer again and choose differently |\n| **Native Linux** | Run `yeufonic-<version>-linux-x86_64.run` from the [latest release](https://github.com/yeufonic/yeufonic/releases/latest) ([more](app/static/guide.md#native-linux)) | Run the newer `.run` | `yeufonic setup` |\n| **Mac** | Drag `Yeufonic.app` from the disk image into Applications ([more](https://yeufonic.com/macos/)) | Drag the newer app over it | Quit Yeufonic, then `bash /Applications/Yeufonic.app/Contents/Resources/setup.sh` with what to change, such as `--engine yue2cpp` |\n| **Docker** | `git clone`, `sh scripts/fetch-models.sh`, `docker compose up -d --build` ([more](#quick-start)) | `git pull && docker compose up -d --build` | `sh scripts/fetch-models.sh` with what to change, such as `--cpp` or `--low-vram`, then `docker compose up -d --build` |\n\nAn update keeps your library, settings, LoRAs, models and choices, and downloads only what changed.\n\nIf you enjoy using this app, then please give it a ⭐️, and if you want to bu"
+    },
+    "brief": {
+      "summary": "Yeufonic 是一款在本机制作歌曲、翻唱和音乐视频的工具。",
+      "problem": "帮助用户在自己的电脑上生成和编辑歌曲、翻唱录音及制作音乐视频。",
+      "highlights": [
+        "可以输入风格和歌词，编辑曲谱后生成歌曲",
+        "可以翻唱自己的录音，修改旋律和和弦",
+        "可以分离人声和伴奏，制作卡拉OK视频"
+      ],
+      "target_users": [
+        "音乐创作者",
+        "翻唱爱好者",
+        "视频创作者"
+      ],
+      "why_trending": "本周首次收录，已有85个Star，近期有代码更新。",
+      "caveat": "许可标注为个人非商业用途；音乐视频需英伟达显卡。",
+      "category": "音乐 / 音效",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "yeufonic/yeufonic",
+      "score": 92,
+      "category": "音乐 / 音效",
+      "reason": "本地制作歌曲翻唱及编辑音轨",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 52.0,
+      "direct_use": "音乐创作者可在电脑上制作歌曲和翻唱，并编辑乐谱、分轨与人声。",
+      "evidence": "Make songs, covers and music videos on your own PC with YuE2. Editable scores, stems, voices and LoRA training."
+    }
+  }
+]
