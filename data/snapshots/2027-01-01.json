@@ -1,0 +1,596 @@
+[
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+      "language": "Python",
+      "total_stars": 88425,
+      "forks": 12668,
+      "stars_today": 376,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 376
+    },
+    "details": {
+      "topics": [
+        "agent",
+        "agentic",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "deep-research",
+        "harness",
+        "langchain",
+        "langgraph",
+        "langmanus",
+        "llm",
+        "multi-agent",
+        "nodejs",
+        "podcast",
+        "python",
+        "superagent",
+        "typescript"
+      ],
+      "license_name": "MIT",
+      "created_at": "2025-05-07T02:50:19Z",
+      "updated_at": "2027-01-01T07:16:24Z",
+      "pushed_at": "2027-01-01T06:26:39Z",
+      "open_issues": 969,
+      "homepage": "https://deerflow.tech",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "English | [中文](README_zh.md) | [日本語](README_ja.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Português](README_pt.md) | [한국어](README_ko.md)\n\n[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)\n[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](Makefile)\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)\n\n<a href=\"https://trendshift.io/repositories/14699\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/14699\" alt=\"bytedance%2Fdeer-flow | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n> On February 28th, 2026, DeerFlow claimed the 🏆 #1 spot on GitHub Trending following the launch of version 2. Thanks a million to our incredible community — you made this happen! 💪🔥\n\nDeerFlow (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is an open-source **super agent harness** that orchestrates **sub-agents**, **memory**, and **sandboxes** to do almost anything — powered by **extensible skills**.\n\nhttps://github.com/user-attachments/assets/a8bcadc4-e040-4cf2-8fda-dd768b999c18\n\n> [!NOTE]\n> **DeerFlow 2.0 is a ground-up rewrite.** It shares no code with v1. If you're looking for the original Deep Research framework, it's maintained on the [`1.x` branch](https://github.com/bytedance/deer-flow/tree/main-1.x) — contributions there are still welcome. Active development has moved to 2.0.\n\n## Official Website\n\nLearn more and see **real demos** on our [**official website**](https://deerflow.tech).\nThe landing-page case studies open as allowlisted, read-only showcases without requiring a sign-in.\n\n## Sister Projects\n\n<img width=\"446\" height=\"280\" alt=\"image\" align=\"middle\" src=\"https://github.com/user-attachments/assets/077edef4-d560-41af-bb0d-d0a5f14fcc20\" />\n\n- [**LLM Space**](https://github.com/deer-flow/llm-space) - Meet our secret weapon behind DeerFlow — one desktop tool to prototype agent ideas, inspect each harness step, replay failures, and benchmark performance.\n\n## BytePlus Agent Plan\n\n- One key for LLMs, Seedream images/slides & Seedance 2.5 video\n- [BytePlus Agent Plan](https://www.byteplus.com/en/activity/agentplan?utm_campaign=deer_flow&utm_content=deer_flow&utm_medium=devrel&utm_source=OWO&utm_term=deer_flow)\n- [中国大陆地区请点击这里](https://www.volcengine.com/activity/codingplan?utm_campaign=deer_flow&utm_content=deer_flow&utm_medium=devrel&utm_source=OWO&utm_term=deer_flow)\n\n## InfoQuest\n\nDeerFlow has newly integrated the intelligent search and crawling toolset independently developed by BytePlus — [InfoQuest (supports free online experience)](https://docs.byteplus.com/en/docs/InfoQuest/What_is_Info_Quest)\n\n<a href=\"https://docs.byteplus.com/en/docs/InfoQuest/What_is_Info_Quest\" target=\"_blank\">\n  <img\n    src=\"https://sf16-sg.tiktokcdn.com/obj/eden-sg/hubseh7bsbps/20251208-160108.png\"   alt=\"InfoQuest_banner\"\n  />\n</a>\n\n---\n\n## One-Line Agent Setup\n\nIf you use Claude Code, Codex, Cursor, Windsurf, or another coding agent, you can hand it the setup instructions in one sentence:\n\n```text\nHelp me clone DeerFlow if needed, then bootstrap it for local development by following https://raw.githubusercontent.com/bytedance/deer-flow/main/Install.md\n```\n\nThat prompt is intended for coding agents. It tells the agent to clone the repo if needed, choose Docker when available, and stop with the exact next command plus any missing config the user still needs to provide.\n\n## Quick Start\n\n```bash\ngit clone https://github.com/bytedance/deer-flow.git\ncd deer-flow\nmake setup          # interactive wizard: writes config.yaml and .env (about 2 minutes)\n```\n\nThen start DeerFlow with Docker (recommended) or run it locally:\n\n```bash\n# Docker\nmake docker-init    # pull the sandbox image (once, or when the image updates)\nmake docker-start   # start services\n```\n\n```bash\n# Local development\nmake check          # verifies Node.js 22+, pnpm, uv, nginx\nmake install\nmake dev\n```\n\nThe local commands use the pnpm version pinned in `frontend/package.json`. If a\ndifferent global pnpm is on `PATH`, they use Corepack when available; otherwise\nthey report the version mismatch before installing frontend dependencies.\n\nRun `make doctor` after setting model credentials. It reports obvious placeholder\nAPI keys as incomplete configuration; replace them with real keys before testing\nmodel calls.\n\nOpen http://localhost:2026.\n\n- All configuration options, providers and manual setup: [Configuration](docs/guide/configuration.md)\n- Docker details, sizing, upgrades, startup modes and production deployment: [Running the Application](docs/guide/deployment.md)\n- Upgrading a custom Redis checkpoint cache prefix: [Redis checkpoint history cache upgrade](docs/guide/deployment.md#redis-checkpoint-history-cache-upgrade)\n- Running on a server or exposing it beyond localhost: read the [Security Notice](docs/guide/security.md) first\n\n## From Deep Research to Super Agent Harness\n\nDeerFlow started as a Deep Research framework — and the community ran with it. Since launch, developers have pushed it far beyond research: building data pipelines, generating slide decks, spinning up dashboards, automating content workflows. Things we never anticipated.\n\nThat told us something important: DeerFlow wasn't just a research tool. It was a **harness** — a runtime that gives agents the infrastructure to actually get work done.\n\nSo we rebuilt it from scratch.\n\nDeerFlow 2.0 is no longer a framework you wire together. It's a super agent harness — batteries included, fully extensible. Built on LangGraph and LangChain, it ships with everything an agent needs out of the box: a filesystem, memory, skills, sandbox-aware execution, and the ability to plan and spawn sub-agents for complex, multi-step tasks.\n\nUse it as-is. Or tear it apart and make it yours.\n\n## Guides\n\nEach guide is the full reference for its topic. Open the one you need.\n\n| Topic | Guide |\n| --- | --- |\n| Models, providers, `config.yaml`, environment variables | [Configuration](docs/guide/configuration.md) |\n| DeepSeek web search, thinking mode and citation excerpts | [DeepSeek Web Search](backend/docs/CONFIGURATION.md#deepseek-web-search) |\n| DDG web search source filters | [DuckDuckGo source filters](backend/docs/CONFIGURATION.md#duckduckgo-source-filters) |\n| Docker, local development, upgrades, production deployment | [Running the Application](docs/guide/deployment.md) |\n| Workspace file tools, isolated shell providers, uploads and outputs | [Sandbox](docs/guide/sandbox.md) |\n| boxd machines, bounded output copies and cleanup retries | [boxd sandbox provider](backend/packages/harness/deerflow/community/boxd_sandbox/README.md) |\n| BytePlus veFaaS cloud sandboxes, SigV4 control plane and optional TOS mounts | [veFaaS sandbox provider](backend/packages/harness/deerflow/community/vefaas_sandbox/README.md) |\n| Skills, built-in tools, script workflows, Claude Code integration | [Skills & Tools](docs/guide/skills-and-tools.md) |\n| MCP servers and model-specific image handling | [MCP Server](docs/guide/mcp.md), [Image results](backend/docs/MCP_SERVER.md#image-results-and-model-capabilities) |\n| Sub-agents, task delegation and optional SQLite checkpoint history | [Sub-Agents](docs/guide/subagents.md), [Inspect one thread's child history](docs/guide/subagents.md#inspect-one-threads-child-history), [Tool restrictions](docs/guide/subagents.md#tool-restrictions), [Batch recovery and outcome diagnostics](backend/docs/BATCH_CONTINUATION.md#conservative-recovery-opt-in) |\n| Published extensions and installation | [Extension directory](examples/README.md#published-extensions) |\n| Agent teams, SQLite/PostgreSQL persistence and shutdown behavior | [Agent teams extension](https://github.com/deer-flow/deerflow-extension-agent-teams#readme) |\n| Long-term memory | [Long-Term Memory](docs/guide/memory.md) |\n| OpenViking memory backend and OpenViking SuperAgent runtime | [OpenViking Integration](docs/OPENVIKING.md) |\n| Session goals, context compaction, todo counters, task notes, evidence-based decisions | [Context, Goals and Agent Decisions](docs/guide/context.md) |\n| Private knowledge retrieval (RAGFlow) | [Private Knowledge Retrieval](docs/guide/knowledge-retrieval.md) |\n| Agentic browser control | [Agentic Browser Control](docs/guide/browser-control.md) |\n| Projects, instructions, document shelf | [Projects](docs/guide/projects.md) |\n| Scheduled tasks | [Scheduled Tasks](docs/guide/scheduled-tasks.md) |\n| Feishu, Slack, Telegram, Discord, DingTalk and other IM channels | [IM Channels](docs/guide/im-channels.md) |\n| GitHub webhooks and tool setup | [GitHub Event-Driven Agents](backend/docs/GITHUB_AGENTS.md) |\n| File attachments, downloads and Office previews | [File Previews](docs/guide/file-previews.md) |\n| Token usage dashboard, workspace, chat archive | [Workspace UI](docs/guide/workspace.md) |\n| Terminal workbench | [Terminal Workbench (TUI)](docs/guide/tui.md) |\n| Personal access tokens, stream actions, embedded Python client | [API Access and Python Client](docs/guide/api-and-client.md) |\n| Trace correlation, LangSmith, Langfuse, Monocle | [Tracing and Observability](docs/guide/observability.md) |\n| Deployment risks, admin model, security recommendations | [Security Notice](docs/guide/security.md) |\n\n## Recommended Models\n\nDeerFlow is model-agnostic — it works with any LLM that implements the OpenAI-compatible API. That said, it performs best with models that support:\n\n- **Long context windows** (100k+ tokens) for deep research and multi-step tasks\n- **Reasoning capabilities** for adaptive planning and complex decomposition\n- **Multimodal inputs** for image understanding and video comprehension\n- **Strong tool-use** for reliable function calling and structured outputs\n\n## More Documentation\n\n- [Install.md](Install.md) - Setup instructions written for coding agents\n- [Configuration Reference](backend/docs/CONFIGURATION.md) - Every `config.yaml` option\n- [Backend Architecture](backend/README.md) - Backend architecture and API reference\n- [Conversation Sharing](docs/guide/sharing.md) - Expiring snapshots, file links and previews, and workspace copies\n- [Architecture Overview](docs/ARCHITECTURE.md) - How the services fit together\n- [Contributing Guide](CONTRIBUTING.md) - Development environment, workflow and tests\n- [Changelog](CHANGELOG.md) - Release notes\n\n## ⚠️ Security Notice\n\nDeerFlow can execute commands and read and write files. It is designed to run in a local trusted environment, and a Gateway admin account is equivalent to code execution on the host. Before you deploy it on a server or expose it to a network, read the full [Security Notice](docs/guide/security.md) and [SECURITY.md](SECURITY.md).\n\nRuntime tool approval is disabled by default. The Gateway warns at startup when it is disabled. See [Skills & Tools](docs/guide/skills-and-tools.md) for configuration.\n\n## Contributing\n\nWe welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, workflow, and guidelines.\n\n## License\n\nThis project is open source and available under the [MIT License](LICENSE).\n\n## Acknowledgments\n\nDeerFlow is built upon the incredible work of the open-source community. We are deeply grateful to all the projects and contributors whose efforts have made DeerFlow possible. Truly, we stand on the shoulders of giants.\n\nWe would like to extend our sincere appreciation to the following projects for their invaluable contributions:\n\n- **[LangChain](https://github.com/langchain-ai/langchain)**: Their exceptional framework powers our LLM interactions and chains, enabling seamless integration and functionality.\n- **[LangGraph](https://github.com/langchain-ai/langgraph)**: Their innovative approach to multi-agent orchestration has been instrumental in enabling DeerFlow's sophisticated workflows.\n\nThese projects exemplify the transformative power of open-source collaboration, and we are proud to bu"
+    },
+    "brief": {
+      "summary": "DeerFlow 是一个用于研究、编程和创作的开源智能体运行框架。",
+      "problem": "帮助用户处理需要多个步骤、可能持续数分钟到数小时的任务。",
+      "highlights": [
+        "可以分派子智能体协作完成多步骤研究",
+        "可以使用沙箱执行编程任务",
+        "可以辅助生成演示文稿和自动化内容流程"
+      ],
+      "target_users": [
+        "开发者",
+        "研究人员",
+        "内容创作者"
+      ],
+      "why_trending": "今日新增 376 Star，本周首次收录。",
+      "caveat": "使用前需要配置模型凭据；2.0 与 1.x 不共享代码。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "bytedance/deer-flow",
+      "score": 92,
+      "category": "Harness / Jev",
+      "reason": "编排子代理、记忆与沙箱",
+      "generated_by_ai": true,
+      "velocity_score": 78,
+      "freshness_score": 20,
+      "ranking_score": 68.5,
+      "direct_use": "开发者可用该 Harness 编排子代理、记忆和沙箱处理任务。",
+      "evidence": "DeerFlow (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is an open-source **super agent harness** that orchestrates **sub-agents**, **memory**, and **sandboxes** to do almost anything — powered by **extensible skills**."
+    }
+  },
+  {
+    "repository": {
+      "rank": 8,
+      "full_name": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "language": "Go",
+      "total_stars": 8847,
+      "forks": 603,
+      "stars_today": 35,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 35
+    },
+    "details": {
+      "topics": [
+        "concurrency",
+        "dag",
+        "distributed",
+        "distributed-systems",
+        "durable-execution",
+        "event-driven",
+        "fastapi",
+        "golang",
+        "nodejs",
+        "python",
+        "queue",
+        "typescript",
+        "workflow-engine"
+      ],
+      "license_name": "MIT",
+      "created_at": "2023-12-15T17:50:29Z",
+      "updated_at": "2027-01-01T07:16:56Z",
+      "pushed_at": "2026-12-31T23:09:59Z",
+      "open_issues": 62,
+      "homepage": "https://hatchet.run",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n<a href =\"https://hatchet.run?utm_source=github&utm_campaign=readme\">\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/hatchet_logo_dark.svg\">\n  <img width=\"200\" alt=\"Hatchet Logo\" src=\"./assets/hatchet_logo_light.svg\">\n</picture>\n</a>\n\n### An orchestration engine for background tasks, AI agents, and durable workflows\n\n[![Docs](https://img.shields.io/badge/docs-docs.hatchet.run-3F16E4)](https://docs.hatchet.run) [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT) [![Go Reference](https://pkg.go.dev/badge/github.com/hatchet-dev/hatchet.svg)](https://pkg.go.dev/github.com/hatchet-dev/hatchet) [![NPM Downloads](https://img.shields.io/npm/dm/%40hatchet-dev%2Ftypescript-sdk)](https://www.npmjs.com/package/@hatchet-dev/typescript-sdk)\n\n[![Discord](https://img.shields.io/discord/1088927970518909068?style=social&logo=discord)](https://hatchet.run/discord)\n[![Twitter](https://img.shields.io/twitter/url/https/twitter.com/hatchet-dev.svg?style=social&label=Follow%20%40hatchet-dev)](https://twitter.com/hatchet_dev)\n[![GitHub Repo stars](https://img.shields.io/github/stars/hatchet-dev/hatchet?style=social)](https://github.com/hatchet-dev/hatchet)\n\n  <p align=\"center\">\n    <a href=\"https://cloud.hatchet.run?utm_source=github&utm_medium=readme\">Hatchet Cloud</a>\n    ·\n    <a href=\"https://docs.hatchet.run\">Documentation</a>\n    ·\n    <a href=\"https://hatchet.run\">Website</a>\n    ·\n    <a href=\"https://github.com/hatchet-dev/hatchet/issues\">Issues</a>\n  </p>\n\n</div>\n\n### What is Hatchet?\n\nHatchet is a platform for orchestrating background tasks, AI agents, and durable workflows at scale. It supports applications written in Python, TypeScript, Go and Ruby, and can be used as a service through [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) or [self-hosting](https://docs.hatchet.run/self-hosting). Hatchet provides a full platform for queuing, automatic retries, durability, real-time monitoring, alerting, and logging.\n\n### Get started quickly\n\nThe fastest way to get started with Hatchet is signing up for [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) to try it out! We recommend this even if you plan on self-hosting, so you can have a look at what a fully-deployed Hatchet platform looks like.\n\nTo run Hatchet locally, the fastest path for setup is to install the Hatchet CLI (on MacOS, Linux or WSL) - note that this requires [Docker](https://www.docker.com/get-started) installed locally to work:\n\n```sh\ncurl -fsSL https://install.hatchet.run/install.sh | bash\nhatchet --version\nhatchet server start\n```\n\nTo view full documentation for self-hosting and using cloud, have a look at the [docs](https://docs.hatchet.run).\n\n### When should I use Hatchet?\n\nYou can use Hatchet for running background tasks, AI agents, or other types of long-running workflows. It is designed to be a feature-complete solution for systems where **correctness, reliability, horizontal scalability, and observability** are essential. From a technical perspective, it differs from other solutions in that it uses Postgres as a durability layer for both the task runtime and the observability system, making it particularly easy to self-host.\n\nFor some end-to-end examples of workflows you can build with Hatchet, check out our [cookbooks](https://docs.hatchet.run/cookbooks).\n\n### Hatchet Features\n\n#### Background Tasks\n\n- [Background tasks](https://docs.hatchet.run/v1/tasks): Hatchet supports one-off background tasks defined as simple functions. It supports both fire-and-forget and fire-and-wait tasks with subscriptions\n- [Retries](https://docs.hatchet.run/v1/retry-policies): flexible and configurable retry policies for tasks, with optional [exponential backoff](https://docs.hatchet.run/v1/retry-policies#exponential-backoff)\n- [Cron jobs](https://docs.hatchet.run/v1/cron-runs) and [scheduled runs](https://docs.hatchet.run/v1/scheduled-runs) for scheduling tasks at some point in the future\n- [Task routing](https://docs.hatchet.run/v1/advanced-assignment/worker-affinity) based on strict conditions, like **worker labels**, or more complex, weighted scheduling rules using **worker affinity**\n- [Event-based triggering](https://docs.hatchet.run/v1/events) and [listeners](https://docs.hatchet.run/v1/durable-event-waits) to build event-driven, highly distributed systems\n- [Webhook-based triggering](https://docs.hatchet.run/v1/webhooks) for easily triggering Hatchet tasks from upstream data sources\n\n#### Task orchestration and workflows\n\n- [Durable tasks](https://docs.hatchet.run/v1/durable-tasks) for building fault-tolerant, long-running workflows which can easily recover from failure\n- [DAGs (directed acyclic graphs)](https://docs.hatchet.run/v1/directed-acyclic-graphs) for building data pipelines and simple workflows. See [our guide](https://docs.hatchet.run/cookbooks/durable-tasks-vs-dags) on choosing between durable tasks and DAGs\n- Complex pause/resume conditions using [durable sleep](https://docs.hatchet.run/v1/durable-sleep), [event waits](https://docs.hatchet.run/v1/durable-event-waits), or a combination of both\n\n#### Scale\n\n- [Priority](https://docs.hatchet.run/v1/priority) so that critical tasks can run before tasks which aren't latency sensitive, like backfill jobs\n- [Rate limiting](https://docs.hatchet.run/v1/rate-limits) to deal with third-party APIs, or even to enforce per-user rate limits using **dynamic rate limits**\n- [Fair scheduling](https://docs.hatchet.run/v1/concurrency) using Hatchet's concurrency policies, which can set a concurrency limit for tasks based on dynamic keys\n- [Worker slots](https://docs.hatchet.run/v1/workers#slots) for ensuring that workers cannot take on more work than they can handle\n\n#### Monitoring, observability, and management\n\n- Real-time web UI with alerting, monitoring, and logging\n- [OpenTelemetry](https://docs.hatchet.run/v1/opentelemetry) (using Hatchet's built-in collector or external destinations)\n- [Prometheus metrics](https://docs.hatchet.run/v1/prometheus-metrics)\n- **Multi-tenant** by default, so a single Hatchet instance can support multiple teams\n- Users and roles\n\n#### [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) features\n\n- Autoscaling and pay-as-you-go plans\n- Multi-region deployments\n- SSO\n- Improved performance for monitoring, logging, and observability\n\n### Documentation\n\nThe most up-to-date documentation can be found at https://docs.hatchet.run.\n\n### Community & Support\n\n- [Discord](https://discord.gg/ZMeUafwH89) - best for getting in touch with the maintainers and hanging with the community\n- [Github Issues](https://github.com/hatchet-dev/hatchet/issues) - used for filing bug reports\n- [Github Discussions](https://github.com/hatchet-dev/hatchet/discussions) - used for starting in-depth technical discussions that are suited for asynchronous communication\n- [Email](mailto:contact@hatchet.run) - best for getting Hatchet Cloud support and for help with billing, data deletion, etc.\n\n### Hatchet vs...\n\n<details>\n<summary>Hatchet vs Durable Execution Platforms (Temporal, DBOS)</summary>\n\n####\n\nHatchet's [durable tasks](https://docs.hatchet.run/v1/durable-tasks) feature is a drop-in replacement for Temporal or DBOS workflows. You also get:\n\n- End-to-end observability of durable tasks using OpenTelemetry, monitoring and logging\n- Features built for running workflows at scale, such as rate limiting, complex routing, and worker-level slot control\n- Multi-tenancy, users and roles supported out of the box\n\nIn addition to making durable execution easier to use, Hatchet can also be used as a general-purpose queue, a DAG-based orchestrator, a durable execution engine, or all three, allowing teams to centralize their async and background processing in a single platform.\n\n</details>\n\n<details>\n\n<summary>Hatchet vs Task Queues (Celery, BullMQ)</summary>\n\n####\n\nTraditional task queues like BullMQ and Celery trade off durability for throughput. Tasks persist on the broker (typically Redis or RabbitMQ) while the task is executing, but are not persisted afterwards. This makes it difficult to build complex workflows, as there is no persistent intermediate state. It also makes it difficult to recover and replay tasks which failed and were removed from the queue, resulting in custom admin tooling to work with these libraries at scale.\n\nOn the other hand, Hatchet is a _durable_ task queue, meaning it persists the history of all executions (up to a defined retention period), which allows for easy monitoring, debugging and durable task features. Hatchet's durability features add some overhead: while Hatchet has been load-tested up to 10k tasks/second, it consumes more resources than a system built on Redis or RabbitMQ, which can reach much higher throughput.\n\n</details>\n\n<details>\n\n<summary>Hatchet vs DAG-based platforms (Airflow, Prefect, Dagster)</summary>\n\n####\n\nThese tools are usually built with data engineers in mind, and aren’t designed to run as part of a high-volume application. They’re usually higher latency and higher cost, with their primary selling point being integrations with common datastores and connectors.\n\n**When to use Hatchet:** when you'd like to use a DAG-based framework, write your own integrations and functions, and require higher throughput (>100/s)\n\n**When to use other DAG-based platforms:** when you'd like to use other data stores and connectors that work out of the box\n\n</details>\n\n### Issues\n\nPlease submit any bugs that you encounter via GitHub issues.\n\n### I'd Like to Contribute\n\nPlease let us know what you're interested in working on in the #contributing channel on [Discord](https://discord.gg/ZMeUafwH89). This will help us shape the direction of the project and will make collaboration much easier!\n"
+    },
+    "brief": {
+      "summary": "Hatchet 是一个编排后台任务、AI 智能体和长时工作流的平台。",
+      "problem": "帮助开发者安排后台任务，并处理失败重试和运行监控。",
+      "highlights": [
+        "可以定时运行后台任务，并在失败时自动重试",
+        "可以编排长时间运行的工作流，并在故障后恢复",
+        "可以通过网页查看任务状态、日志和告警"
+      ],
+      "target_users": [
+        "后端开发者",
+        "AI 智能体开发者"
+      ],
+      "why_trending": "今日新增 35 个 Star，本周首次收录。",
+      "caveat": "本地通过命令行启动需要安装 Docker。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "hatchet-dev/hatchet",
+      "score": 82,
+      "category": "Harness / Jev",
+      "reason": "支持编排 Agent 和持久工作流",
+      "generated_by_ai": true,
+      "velocity_score": 47,
+      "freshness_score": 20,
+      "ranking_score": 55.8,
+      "direct_use": "开发者可用编排引擎组织 AI Agent 和持久工作流。",
+      "evidence": "An orchestration engine for background tasks, AI agents, and durable workflows"
+    }
+  },
+  {
+    "repository": {
+      "rank": 9,
+      "full_name": "future-agi/future-agi",
+      "url": "https://github.com/future-agi/future-agi",
+      "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "language": "Python",
+      "total_stars": 8506,
+      "forks": 845,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 208
+    },
+    "details": {
+      "topics": [
+        "agent-evaluation",
+        "ai-agents",
+        "ai-evals",
+        "ai-gateway",
+        "ai-observability",
+        "evals",
+        "evaluation-framework",
+        "guardrails",
+        "hallucination-detection",
+        "llm-evaluation",
+        "llm-observability",
+        "llm-tracing",
+        "llmops",
+        "model-evaluation",
+        "observability",
+        "opentelemetry",
+        "rag-evaluation",
+        "simulation",
+        "telemetry",
+        "tracing"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-04-23T14:11:31Z",
+      "updated_at": "2027-01-01T07:17:08Z",
+      "pushed_at": "2027-01-01T07:12:51Z",
+      "open_issues": 1208,
+      "homepage": "https://futureagi.com",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<a href=\"https://futureagi.com?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=logo\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\".github/assets/logo-dark.svg\">\n    <img alt=\"Future AGI\" src=\".github/assets/logo-light.svg\" width=\"300\">\n  </picture>\n</a>\n\n# The infrastructure for self-improving AI agents\n\nFuture AGI turns an agent's traces, evaluations and simulations into improvements to the agent, and is open source and self-hostable.\n\n<p>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-4b5563?style=flat-square\" alt=\"Apache 2.0 license\"></a>\n  <a href=\"https://github.com/future-agi/future-agi/releases/latest\"><img src=\"https://img.shields.io/github/v/release/future-agi/future-agi?style=flat-square&label=release&color=4b5563\" alt=\"Latest release\"></a>\n  <a href=\"https://hub.docker.com/r/futureagi/standalone\"><img src=\"https://img.shields.io/docker/pulls/futureagi/standalone?style=flat-square&logo=docker&logoColor=white&label=docker%20pulls&color=4b5563\" alt=\"Docker pulls\"></a>\n  <a href=\"https://pypi.org/project/fi-instrumentation-otel/\"><img src=\"https://img.shields.io/pypi/dm/fi-instrumentation-otel?style=flat-square&logo=python&logoColor=white&label=pypi&color=4b5563\" alt=\"fi-instrumentation-otel downloads on PyPI\"></a>\n  <a href=\"https://www.npmjs.com/package/@traceai/fi-core\"><img src=\"https://img.shields.io/npm/dm/@traceai/fi-core?style=flat-square&logo=npm&logoColor=white&label=npm&color=4b5563\" alt=\"@traceai/fi-core downloads on npm\"></a>\n  <br>\n  <a href=\"https://discord.com/invite/cBnWkd7T9v\"><img src=\"https://img.shields.io/badge/discord-join-5865F2?style=flat-square&logo=discord&logoColor=white\" alt=\"Chat on Discord\"></a>\n  <a href=\"https://x.com/FutureAGI_\"><img src=\"https://img.shields.io/badge/follow-%40FutureAGI__-000000?style=flat-square&logo=x&logoColor=white\" alt=\"Follow on X\"></a>\n  <a href=\"https://www.linkedin.com/company/futureagi/\"><img src=\"https://img.shields.io/badge/follow-LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white\" alt=\"Follow on LinkedIn\"></a>\n  <a href=\"https://github.com/future-agi/future-agi/pulse\"><img src=\"https://img.shields.io/github/commit-activity/m/future-agi/future-agi?style=flat-square&label=commits&color=4b5563\" alt=\"Commits last month\"></a>\n  <a href=\"https://github.com/future-agi/future-agi/issues?q=is%3Aissue+is%3Aclosed\"><img src=\"https://img.shields.io/github/issues-search/future-agi/future-agi?query=is%3Aissue%20is%3Aclosed&style=flat-square&label=issues%20closed&color=4b5563\" alt=\"Issues closed\"></a>\n</p>\n\n<p>\n  <a href=\"https://app.futureagi.com/auth/jwt/register?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=header_cta_cloud\"><b>Start on Cloud (free)</b></a> ·\n  <a href=\"#-quickstart\"><b>Self-host</b></a> ·\n  <a href=\"https://docs.futureagi.com?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=header_docs\"><b>Docs</b></a> ·\n  <a href=\"https://discord.com/invite/cBnWkd7T9v\"><b>Discord</b></a>\n</p>\n\n<p>\n  <b>SDKs:</b>\n  <a href=\"https://github.com/future-agi/traceAI#python\">Python</a> ·\n  <a href=\"https://github.com/future-agi/traceAI#typescript--javascript\">TypeScript</a> ·\n  <a href=\"https://github.com/future-agi/traceAI#java\">Java</a> ·\n  <a href=\"https://github.com/future-agi/traceAI#go\">Go</a> ·\n  <a href=\"https://github.com/future-agi/traceAI#c\">C#</a> ·\n  <a href=\"https://github.com/future-agi/futureagi-sdk\">Platform SDK</a> ·\n  <a href=\"https://github.com/future-agi/agent-command-center-sdk\">Gateway SDK</a>\n</p>\n\n<p>\n  <sub>\n    <b>English</b> ·\n    <a href=\"docs/readme/README.zh-CN.md\">简体中文</a> ·\n    <a href=\"docs/readme/README.ja.md\">日本語</a> ·\n    <a href=\"docs/readme/README.ko.md\">한국어</a> ·\n    <a href=\"docs/readme/README.es.md\">Español</a> ·\n    <a href=\"docs/readme/README.pt-BR.md\">Português</a> ·\n    <a href=\"docs/readme/README.fr.md\">Français</a> ·\n    <a href=\"docs/readme/README.de.md\">Deutsch</a>\n  </sub>\n</p>\n\n<a href=\"https://www.youtube.com/watch?v=6keOTAOUUWI\"><img alt=\"Watch the Future AGI demo on YouTube\" src=\"frontend/public/assets/readme/demo-6keOTAOUUWI-v4.png\" width=\"100%\"></a>\n\n</div>\n\n## How it works\n\nA better model helps every agent. But a model alone doesn't know which of last week's answers were wrong, can't test a fix before your users see it, and can't tell whether the fix broke something else. Future AGI does that work for you, in a loop around your agent.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\".github/assets/readme/system-dark.png\">\n  <img alt=\"The self-improving loop around your agent, from v1 to v2. Real users and production traffic feed Trace, which records every real run step by step. Evaluate scores each run with the reason it passed or failed. Simulate replays the failures with simulated users in a test world. Improve: Epoch tries fixes as full runs and keeps the winner; a fix that breaks a passing case is rejected and a fix that did not help is dropped. The winning fix goes to Ship and protect, where you approve the change and the gateway guards it in production. The next round starts on new runs.\" src=\".github/assets/readme/system-light.png\" width=\"100%\">\n</picture>\n\n1. **[Trace](#trace-and-monitor)** every run of your agent, step by step.<br><sub>Tracing · Sessions and users · Live evals · Instant eval · Dashboards · Alerts · Error Feed · Insights</sub>\n2. **[Evaluate](#evaluate-and-label)** each run and see why it passed or failed.<br><sub>Agent, LLM and code evals · Jev · Composite evals · Datasets · Experiments · Annotations · Evals in CI</sub>\n3. **[Simulate](#simulate-and-test)** realistic users against your agent in a test world built around it.<br><sub>Environments · Scenarios and personas · Text and voice · Scenarios from real traffic · Debug failures</sub>\n4. **[Improve](#improve)** the agent: find a change that fixes the failures and prove it before it ships.<br><sub>Epoch · Prompt optimization</sub>\n5. **[Protect](#gateway-and-guardrails)** live traffic with a gateway and guardrails. New runs are traced, and the loop starts again.<br><sub>One API for every model · Routing and fallbacks · Guardrails · Caching · Keys and budgets · Logs and analytics · Shadow experiments · MCP and A2A</sub>\n\nAround the loop, **[Build](#build)** gives you Prompts, Agent Playground, Knowledge bases, Falcon AI, an MCP server and team workspaces. Start with any one part. They all work on the same traces, datasets and evals, so you can add the next one when you need it.\n\n<a id=\"-quickstart\"></a>\n<a id=\"-quickstart-60-seconds\"></a>\n\n<a id=\"get-started\"></a>\n\n## Get started\n\n**1. Get your keys.** [Create a free Cloud account](https://app.futureagi.com/auth/jwt/register?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=quickstart_cloud), or run it on your machine with Docker (Compose v2.24+, 2 vCPUs and 4 GB for Docker):\n\n```bash\ngit clone https://github.com/future-agi/future-agi.git\ncd future-agi\n./bin/install          # Windows (PowerShell): .\\bin\\install.ps1\n```\n\nThe installer writes this install's secrets to `.env`, prompts for your initial admin account, pulls the images (about 800 MB) and runs first-boot database migrations (typically 10–15 minutes, up to 20 minutes on minimum hardware). When the installer finishes, sign in at <http://localhost:3000>.\n\nIn either case, open **Keys** in the sidebar, select **Add API Key**, and copy the API key and secret key before you close the dialog.\n\n**2. Install the SDK and set your keys.**\n\nFuture AGI Cloud (default endpoint `https://api.futureagi.com`):\n\n```bash\npip install -U \"fi-instrumentation-otel>=1.5.0\" traceai-openai openai\nexport FI_API_KEY=\"<your API key>\" FI_SECRET_KEY=\"<your secret key>\" FI_PROJECT_NAME=\"my-agent\"\nexport OPENAI_API_KEY=\"<your OpenAI key>\"\n```\n\nSelf-hosted (also point the SDK at your install's API and trace collector):\n\n```bash\npip install -U \"fi-instrumentation-otel>=1.5.0\" traceai-openai openai\nexport FI_API_KEY=\"<your API key>\" FI_SECRET_KEY=\"<your secret key>\" FI_PROJECT_NAME=\"my-agent\"\nexport OPENAI_API_KEY=\"<your OpenAI key>\"\nexport FI_BASE_URL=\"http://localhost:8000\" FI_TRACES_URL=\"http://localhost:4318\"\n```\n\nSelf-hosted, the SDK snippets in the app show your install's exact `FI_BASE_URL` and `FI_TRACES_URL`; use those if the installer moved a port or you set public URLs.\n\n**3. Run your app with auto-tracing.** Your code needs no tracing imports. Start it through `fi-instrument`, and the libraries it uses are traced when their traceAI package is installed:\n\n```python\n# app.py: plain OpenAI code, nothing added\nfrom openai import OpenAI\n\nresponse = OpenAI().chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Plan a three-step onboarding email.\"}],\n)\nprint(response.choices[0].message.content)\n```\n\n```bash\nfi-instrument python app.py      # also works with uvicorn, celery and other commands\n```\n\nOpen **Tracing** in the sidebar and select `my-agent` to see the call with its input, output, tokens and timing. Next: [score it with an eval](https://docs.futureagi.com/docs/evaluation?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=quickstart_next) or [build a test environment](https://docs.futureagi.com/docs/environments?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=quickstart_next) for your agent.\n\n<details>\n<summary><b>Prefer one line in code?</b></summary>\n\n```python\nimport fi_instrumentation\n\nfi_instrumentation.init(project_name=\"my-agent\")\n# ...your app code; installed traceAI integrations are traced from here\n```\n\nOr keep your exact start command and set `FI_AUTO_INSTRUMENT=true`. Most integrations switch on by themselves; a few, such as Strands and Temporal, need one setup call. See [zero-code tracing for Python](https://github.com/future-agi/traceAI/blob/main/docs/python/auto-instrumentation.md) for the full list, privacy settings and `fi-instrument doctor`.\n\n</details>\n\n<details>\n<summary><b>TypeScript</b></summary>\n\n```bash\nnpm install \"@traceai/fi-core@^1.4.0\" @traceai/openai openai\n```\n\nWith Node.js 22.23.4 or later, save as `trace.mts` and run `node trace.mts`:\n\n```typescript\nimport OpenAI from \"openai\";\nimport { register, ProjectType } from \"@traceai/fi-core\";\nimport { OpenAIInstrumentation } from \"@traceai/openai\";\n\nconst provider = register({ projectName: \"my-agent\", projectType: ProjectType.OBSERVE });\nconst instrumentation = new OpenAIInstrumentation();\ninstrumentation.setTracerProvider(provider);\ninstrumentation.manuallyInstrument(OpenAI);\n\nconst response = await new OpenAI().chat.completions.create({\n  model: \"gpt-4o-mini\",\n  messages: [{ role: \"user\", content: \"Plan a three-step onboarding email.\" }],\n});\nconsole.log(response.choices[0].message.content);\nawait provider.shutdown(); // send the trace before the script exits\n```\n\n</details>\n\n## What's inside\n\n<a id=\"trace-and-monitor\"></a>\n\n### Trace and monitor\n\nSee what your agent did, what it cost, and where it went wrong.\n\n- **[Tracing](https://docs.futureagi.com/docs/observe?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=module_tracing)**: every LLM call, tool call and agent step, with inputs, outputs, tokens, cost and latency, and a graph of the path your agent took. Built on OpenTelemetry, with ready-made instrumentation for 50+ frameworks, and voice calls with their recordings.\n- **[Sessions and users](https://docs.futureagi.com/docs/observe/features/users?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=module_users)**: group traces into conversations, and see every trace and metric for one end user.\n- **[Evals on live traffic](https://docs.futureagi.com/docs/observe/features/evals?utm_source=github&utm_medium=readme&utm_campaign=oss_repo&utm_content=module_live_evals)**: score production traces automatically as they arrive, on every span or a sample.\n- **[Instant eval](https://docs.futureagi.com/docs/observe/fea"
+    },
+    "brief": {
+      "summary": "Future AGI 是一个可自行部署的 AI 应用评估和改进平台。",
+      "problem": "帮助开发者发现智能体的回答错误，测试修改并观察运行情况。",
+      "highlights": [
+        "可以逐步追踪智能体运行过程，查看评估结果",
+        "可以模拟用户测试智能体，排查失败场景",
+        "可以通过网关管理模型请求和安全防护"
+      ],
+      "target_users": [
+        "AI 应用开发者",
+        "智能体开发团队"
+      ],
+      "why_trending": "项目已有 8506 星，本周首次收录；资料显示最近有代码推送。",
+      "caveat": "自行部署需要 Docker，首次数据库迁移通常需要 10 至 15 分钟。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "future-agi/future-agi",
+      "score": 85,
+      "category": "Harness / Jev",
+      "reason": "提供 Agent 应用评测与观测",
+      "generated_by_ai": true,
+      "velocity_score": 70,
+      "freshness_score": 40,
+      "ranking_score": 66.0,
+      "direct_use": "开发者可评测、观测并改进 Agent 应用。",
+      "evidence": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications."
+    }
+  },
+  {
+    "repository": {
+      "rank": 15,
+      "full_name": "Misakago/langcore-live2d-studio",
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "description": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台",
+      "language": "TypeScript",
+      "total_stars": 4321,
+      "forks": 507,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "2d-animation",
+        "agent-skills",
+        "ai-agent",
+        "anime",
+        "arkit",
+        "avatar",
+        "cloudflare-workers",
+        "face-tracking",
+        "gemini",
+        "live2d",
+        "mediapipe",
+        "nano-banana-3",
+        "physics",
+        "react",
+        "typescript",
+        "vtuber",
+        "webgl2",
+        "zero-sdk"
+      ],
+      "license_name": "AGPL-3.0",
+      "created_at": "2026-12-09T12:17:22Z",
+      "updated_at": "2027-01-01T06:50:12Z",
+      "pushed_at": "2027-01-01T07:08:37Z",
+      "open_issues": 76,
+      "homepage": "https://langcore-live2d-studio.togetherconsider.workers.dev",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "> [!WARNING]\n> **安全警示：警惕冒充官方的 Windows 安装包。** 第三方发布的 `LangCore-Live2D-Studio-x64.7z` 及其中的 `LangCore-Live2D-Studio-x64.exe` 不是本项目发布的，疑似含有恶意软件。请勿下载或运行。\n>\n> 请从 [官方 GitHub 仓库](https://github.com/Misakago/langcore-live2d-studio)、[官方 Releases](https://github.com/Misakago/langcore-live2d-studio/releases) 或本文列出的站点获取项目。若已运行可疑程序，请将该设备断网，并使用可信的安全工具进行完整扫描。\n\n<div align=\"center\">\n\n<p>\n  <strong>简体中文</strong> ·\n  <a href=\"./docs/README.zh-TW.md\">繁體中文</a> ·\n  <a href=\"./README.en.md\">English</a> ·\n  <a href=\"./docs/README.ja.md\">日本語</a> ·\n  <a href=\"./docs/README.ko.md\">한국어</a>\n</p>\n\n# LangCore Live2D Studio\n\n<p align=\"center\">\n  <a href=\"https://deepmind.google/models/nano-banana/nano-banana-3/\"><img src=\"./docs/nano-banana.svg\" alt=\"Nano Banana 3\" width=\"64\" height=\"64\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/releases/latest\"><img src=\"https://img.shields.io/github/v/release/Misakago/langcore-live2d-studio?style=for-the-badge&amp;label=Release&amp;color=7c3aed\" alt=\"最新正式版本\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/\"><img src=\"https://img.shields.io/badge/Live%20Demo-Try%20Now-2557D6?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white\" alt=\"在线体验\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/stargazers\"><img src=\"https://img.shields.io/github/stars/Misakago/langcore-live2d-studio?style=for-the-badge&amp;label=Stars&amp;color=f59e0b\" alt=\"GitHub Stars\" /></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/Code-AGPL--3.0--only-10b981?style=for-the-badge\" alt=\"代码许可 AGPL-3.0-only\" /></a>\n</p>\n\n<p align=\"center\">\n  <sub><a href=\"https://trendshift.io/repositories/404940\">2026 年 12 月 10–11 日 JavaScript 日榜连续两天第一 · 12 月 10 日全语言日榜第 6 名</a></sub>\n</p>\n\n一张设定图，47 个图层。打开摄像头，试试转头、眨眼和微笑，让语核酱跟着你动。\n\n**[打开语核酱公益站](https://langcore-live2d-studio.togetherconsider.workers.dev/)**　·　**[国内站](https://live2d.misakamikoto.tech/)**　·　[快速开始](#start-here)　·　[角色胶囊](#characters)　·　[创意工坊](#showcase)\n\n**[QQ 交流群 · 1136555205](https://qm.qq.com/q/6lHAoBYtfq)**　·　**[Discord](https://discord.gg/8xuhXXWG8)**　·　[B 站](https://www.bilibili.com/video/BV1vgCez2Ekv/)　·　[X](https://x.com/misakagogogo/status/2130546112713179347)\n\n<p align=\"center\">\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=langcore&amp;mode=demo\"><img src=\"./docs/previews/studio-desktop.webp\" alt=\"桌面端工作台 · 语核酱 · 角色选择、表情切换与线框预览\" width=\"76.04%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=sori&amp;mode=demo\"><img src=\"./docs/previews/studio-mobile.webp\" alt=\"移动端工作台 · 索莉 · 表情抽屉\" width=\"21.96%\" /></a>\n</p>\n\n[桌面端 GIF](./docs/studio-desktop.gif) · [移动端 GIF](./docs/studio-mobile.gif)\n\n**[语核酱源码 ZIP](https://langcore-live2d-studio.togetherconsider.workers.dev/?download=source)**　·　[国内下载](https://live2d.misakamikoto.tech/?download=source)　·　[素材使用说明](https://langcore-live2d-studio.togetherconsider.workers.dev/downloads/README.txt)\n\n<p align=\"center\">\n<a href=\"./docs/langcore-design.jpg\"><img src=\"./docs/previews/langcore-design.webp\" width=\"40.11%\" alt=\"LangCore\"></a>\n<a href=\"https://qm.qq.com/q/6lHAoBYtfq\"><img src=\"./docs/previews/qq-group.webp\" alt=\"QQ · 1136555205\" width=\"15.04%\" /></a>\n</p>\n\n[**QQ · 1136555205**](https://qm.qq.com/q/6lHAoBYtfq)　用 QQ 扫描右侧二维码，或点击图片加入交流群（支持定制）。\n\n`WebGL2`　`Physics3`　`MediaPipe`　`ARKit 52`\n\n[AGPL-3.0-only](./LICENSE) · [Artwork & credits](./docs/ASSETS_LICENSE.md)\n\n</div>\n\n<a name=\"studio-preview-desktop--mobile\"></a>\n\n## 实机预览 · 桌面端与移动端\n\n桌面端点左上角头像选角色，试试眨眼，再按 **W** 查看线框。手机端点底部的「表情」，可以边切换口型边看效果。\n\n高清截图 · [桌面端工作台](./docs/studio-desktop.png)　/　[移动端工作台](./docs/studio-mobile.png)　/　[工作台全景](./docs/preview.png)\n\n### 头部转动对比\n\n同一组动作，左边是原版，右边是新版。留意转头时远侧眼睛的宽度，以及鼻尖和下颌的位置。 [@BEIzzI-awa · `#253`](https://github.com/Misakago/langcore-live2d-studio/pull/253)\n\n<p align=\"center\">\n  <a href=\"./docs/yuhe-head-comparison.webp\"><img src=\"./docs/yuhe-head-comparison.webp\" alt=\"头部转动对比\" width=\"100%\" /></a>\n</p>\n\n<details>\n<summary>桌宠模式 · 鼠标跟随</summary>\n\n<p align=\"center\">\n  <a href=\"./docs/desktop-pet-preview.png\"><img src=\"./docs/desktop-pet-preview.png\" alt=\"桌宠模式 · Windows 无边框透明浮窗，支持鼠标穿透和等比缩放\" width=\"71.3%\" /></a>\n  <a href=\"./docs/desktop-pet.gif\"><img src=\"./docs/previews/desktop-pet.webp\" alt=\"鼠标跟随 · 模拟指针输入\" width=\"26.7%\" /></a>\n</p>\n\n桌宠模式 · Windows 无边框透明浮窗，支持鼠标穿透和等比缩放 · 鼠标跟随 · 模拟指针输入\n\n</details>\n\n## 《IRIS · Silk》｜社区创作演示\n\nhttps://github.com/user-attachments/assets/7b9a1ef7-35cb-4ea9-81a6-19f6e0a2acc9\n\n56 秒 · 视频制作 [Young-skyyy](https://github.com/Young-skyyy) · 配乐 [しゃろう（Sharou）《しゅわしゅわハニーレモン350ml》](https://opentracks.com/bgm/detail/14621) · [完整署名与素材说明](https://github.com/Misakago/langcore-live2d-studio/issues/267#issuecomment-7687360149)\n\n本片以语核酱为主角。运镜、视线跟随节奏、深蓝压印卡背和点云均为演示定制，不代表工作台默认效果。面捕段使用预先录制的动作数据回放。配乐经节选、拼接和淡入淡出，以 1.0368 倍速播放，保持原音高。[配乐使用许可](https://opentracks.com/help/articles/license/)\n\n<a name=\"characters\"></a>\n\n## 角色胶囊\n\n点击动图，在 Studio 中试玩对应角色。 [作者署名与素材来源](./public/characters/CREDITS.md) · [CC BY-NC-ND 4.0](./docs/ASSETS_LICENSE.md)\n\n<p align=\"center\">\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=langcore\"><img src=\"./docs/previews/langcore.webp\" alt=\"语核酱\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=dafeiyu\"><img src=\"./docs/previews/dafeiyu.webp\" alt=\"大肥鱼\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=idunn\"><img src=\"./docs/previews/idunn.webp\" alt=\"伊登\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=xiongmaoren\"><img src=\"./docs/previews/xiongmaoren.webp\" alt=\"熊猫人\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=nukoruku\"><img src=\"./docs/previews/nukoruku.webp\" alt=\"ぬこるく\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=lunahsin\"><img src=\"./docs/previews/lunahsin.webp\" alt=\"Luna 2 · 狐仙\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=sori\"><img src=\"./docs/previews/sori.webp\" alt=\"索莉\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=lana\"><img src=\"./docs/previews/lana.webp\" alt=\"LanA\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=kuroha\"><img src=\"./docs/previews/kuroha.webp\" alt=\"黑羽\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=yukishi\"><img src=\"./docs/previews/yukishi.webp\" alt=\"雪汐\" width=\"18.8%\" /></a>\n</p>\n\n<details>\n<summary>角色投稿与宣传授权</summary>\n\n通过[角色胶囊申请表](https://github.com/Misakago/langcore-live2d-studio/issues/new?template=05-capsule-slot.yml)提交完整人设、设定图和原作者授权声明，获维护者批准后再开 PR。胶囊角色可署名用于非商业宣传。商业推广及其他商用须事先取得原作者书面授权。详见[角色胶囊宣传授权](./docs/ASSETS_LICENSE.md#character-capsule-promotion--角色胶囊宣传授权)。\n\n</details>\n\n## AI 娘合集\n\n点击工作台顶部头像，切换到「AI 娘合集」，即可选择 17 套角色造型。选中角色后，可以在「表情」里试试眨眼、星芒惊喜和不同口型。要直接打开某套造型，在工作台地址后加上 `?char=ai-deepseek` 等角色参数。\n\n<p align=\"center\">\n  <img src=\"./docs/previews/ai-claude.webp\" alt=\"Claude 娘\" width=\"15%\" />\n  <img src=\"./docs/previews/ai-deepseek.webp\" alt=\"DeepSeek 娘\" width=\"15%\" />\n  <img src=\"./docs/previews/ai-gemini.webp\" alt=\"Gemini 娘\" width=\"15%\" />\n  <img src=\"./docs/previews/ai-gpt.webp\" alt=\"GPT 娘\" width=\"15%\" />\n  <img src=\"./docs/previews/ai-mimo.webp\" alt=\"MiMo 娘\" width=\"15%\" />\n  <img src=\"./docs/previews/ai-llama-cozy.webp\" alt=\"Llama 娘 · 插兜\" width=\"15%\" />\n</p>\n\n合集使用社区作者创作的拟人立绘。各角色沿用原作者的授权，详见[署名与逐包许可](./public/characters/CREDITS.md#ai-娘合集--ai-girls-collection)。仓库包含 [17 张原图及离线还原完整图层的说明](./artwork/ai-girls/README.md)。\n\n<a name=\"quick-start\"></a>\n\n<a name=\"start-here\"></a>\n\n## 快速开始\n\n1. **选角色**。点左上角的角色头像切换，角色卡下方可查看原作者。手机在底栏打开表情、面捕、说话、参数、图层和物理面板，点同一项可收起。\n2. **调画面**。电脑上拖动画面、滚轮缩放，手机用双指缩放和平移，切到 **手动** 后也能单指拖动。双击舞台或按 `0` 居中。按 `R` 重置参数，按 `Ctrl/⌘ + Z` 撤销。点顶部的 **命令菜单**，或按 `⌘K` / `Ctrl+K`，按分类浏览工具。在「全部」或「编辑」输入参数名或 ID，按回车直达滑杆。\n3. **试面捕或说话**。首次开启摄像头或麦克风时按浏览器提示授权。隐私模式只隐藏摄像头预览，设备仍在采集。要停止采集，请关闭相应设备。使用云端朗读前请核对接口地址，文本和 API 密钥会发送给选定的服务。\n4. **保存作品**。用 **快照** 保存 PNG，用 **更多 → 导出造型** 留下可再次导入的编辑数据。分享链接能还原角色、视角和内置卡片样式，本机上传的图片、音乐和配饰需另存。全息卡可以导出离线 HTML，SAR 闪卡可以[导出、发布与分享](./docs/SAR_CARD_PUBLISHING.md)。\n5. **提意见或求助**。点顶部的 **框选提意见**，在模型上拖框、写下建议，复制图文或下载标注图。标注不会自动发送。\n\n### 本地运行\n\n```bash\npnpm install\npnpm run dev\n```\n\n构建使用相对路径的静态站点。内置角色和面捕资源可离线使用，远程扩展包和云端朗读仍需联网。\n\n```bash\npnpm run build\n```\n\n如需发布到自己的 Cloudflare Workers Static Assets 环境，请先按[部署文档](./docs/DEPLOYMENT.md)配置账号，再运行以下命令。\n\n```bash\npnpm run deploy\n```\n\nGitHub Actions 部署与自动触发规则（含 `push: main` 与 `Release`）见 [部署文档](./docs/DEPLOYMENT.md) 和 `.github/workflows/deploy.yml`。仓库 Secrets 需配置 `CLOUDFLARE_API_TOKEN`（Workers Scripts Edit）和 `CLOUDFLARE_ACCOUNT_ID`，也可在 **Actions → Deploy Cloudflare Workers → Run workflow** 手动跑。\n\n\n## 制作角色\n\n语核酱的 47 个图层由 Nano Banana 3 从一张设定图拆出。WebGL2 负责网格变形，MediaPipe 在本地追踪 52 项面部信号。\n\n[Agent Skill](./.agents/skills/nb3-live2d-studio/SKILL.md) · [新角色适配清单](./docs/CHARACTER_COMPATIBILITY_CHECKLIST.md) · [FAQ](./docs/FAQ_REMAKE.md) · [绑定指南](./docs/LIVE2D_BEST_PRACTICES.md) · [转头原理](./docs/FACE_TURN.md) · [WebGL2](https://github.com/banana-live2d/banana-live2d-player/blob/main/src/engine/webglRenderer.ts) · [Physics3](https://github.com/banana-live2d/banana-live2d-player/blob/main/src/engine/physics.ts)\n\n若要交付可直接导入现有 Studio 的本地角色包（**配饰库 → 配饰 & 本地 → 导入角色包 (.zip)**），请用 `pnpm run pack:character -- --pack <pack.json> --model <目录> --out <id>-character.zip`（仓库内角色可用 `--id <id>`）打包包含 `pack.json`、`rig.json` 和 `parts/` 贴图的 `<id>-character.zip`，勿将整站部署包 `*-static.zip` 或纯素材包直接作为角色包导入。\n\n### [四轮拆件与检查](./scripts/nb3-batch-split/README.md)\n\n1. 准备一张正面全身立绘。已有对齐的透明分层时，可跳过生成步骤。\n2. 身体 → 脸与头发并行 → 眼睛。最多生成 21 个角色部件和 1 张背景，空部件会跳过。\n3. 首轮补齐遮挡区，脸后发色与后颈暗部保持一致。先看 `rear_hair.png`，再看 `compare.jpg`，核对发根、肩颈和眼睫毛。左右眼以整对眼睛的中心分界，角色右眼 `_R` 在画面左侧。每次替换部件后重新检查转头效果。\n\n\n**[SAR 闪卡](./docs/SAR_CARD_PUBLISHING.md)** · 在闪卡库选择卡面与特效，在「使用中」保存整卡。视频优先导出 MP4，支持 VP9 的浏览器可回退到 WebM。继续编辑或分享用 `.sarcard.json`。\n\n\n<details>\n<summary>核心特性</summary>\n\n- **Nano Banana 3 47 层精细拆件**：每眼 7 层果冻眼结构（眼白 Stencil 蒙版、虹膜、双层高光、星星眼、上下睫毛、双眼皮、微笑闭眼）、6 层 AIUEO + VBridger 口腔、无耳脸模 + 反视差双耳 + 高视差鼻尖、分层刘海/侧发/后发/呆毛、发光机械猫耳、独立双臂、百褶裙摆与垂坠飘带。\n- **零 SDK 自研 WebGL2 2.5D 引擎**（[`banana-live2d-player`](https://github.com/banana-live2d/banana-live2d-player)）：不依赖闭源 Cubism SDK；实现 4×4 三次贝塞尔曲面变形（FFD）、1D 贝塞尔路径变形、`Body → Neck → Head` 统一前向运动学（大幅转头零头颈错位），以及地道二次元渲染约定（**透眉、透眼、动态刘海额头投影**）。\n- **Physics3 耦合多段摆锤物理**（[`physics.ts`](https://github.com/banana-live2d/banana-live2d-player/blob/main/src/engine/physics.ts)）：12 组耦合摆锤实时驱动刘海、两段侧发/后发、高弹呆毛、机械猫耳、2D 果冻眼高光晃动、外眼角睫毛微颤、百褶裙摆、机能飘带、三段尾巴与头饰吊坠。\n- **纯本地隐私面捕**（[`faceTracker.ts`](https://github.com/banana-live2d/banana-live2d-player/blob/main/src/engine/faceTracker.ts)）：离线打包 MediaPipe Face Landmarker（ARKit 52）+ 逐通道 One-Euro 自适应滤波 + 麦克风音频口型 + **隐私模式**（默认开启，隐藏摄像头画面，仅渲染暗色面部捕捉点云）。\n- **单图层独立放大预览**：点击任意拆件缩略图即可在灯箱中 `50%–500%` 缩放平移、切换亮暗透明棋盘格底色，并支持单层 PNG 下载。\n- **真·透明桌面浮窗（桌宠模式）**（本地开发可用）：在 `pnpm run dev` 启动后点击顶部工具栏「桌宠」按钮，即可将当前角色（含自行导入的 Live2D 角色）抠出为无边框透明置顶桌宠，支持透明区像素级穿透、`Ctrl + 左键` 快速切换穿透、120Hz 跟手拖拽与滚轮/角标等比缩放、右键与系统托盘菜单，以及全屏/遮挡不中断的独立面捕与口型同步。\n- **全端适配与 5 语言切换**：遵循 Material Design 3 + Apple HIG 毛玻璃设计规范，内置 **简体中文 / 繁體中文 / English / 日本語 / 한국어** 一键切换、明暗双主题、移动端多点触控捏合缩放与非阻塞半高抽屉。\n\n</details>\n\n<details>\n<summary>附带可复用 Agent Skill（`nb3-live2d-studio`）</summary>\n\n本仓库内置了一套完整封装、经过实战验证的 **Agent Skill**：[`.agents/skills/nb3-live2d-studio/SKILL.md`](./.agents/skills/nb3-live2d-studio/SKILL.md)。任何支持 Skill 的 AI Coding Agent（如 Antigravity、Claude Code、Cursor 等）都可以直接读取它，将**任意一张角色设定图**端到端复现为商用级 Web Live2D Studio：\n\n- **主流程入口**：[`.agents/skills/nb3-live2d-studio/SKILL.md`](./.agents/skills/nb3-live2d-studio/SKILL.md) — 6 阶段。用户喜欢结果之后，可以建议一段 [创意工坊](https://github.com/Misakago/langcore-live2d-studio/discussions) 回复。\n- **5 份模块化技术参考（按需渐进式加载）**：\n  - [`nb3-batch-split-template.md`](./.agents/skills/nb3-live2d-studio/references/nb3-batch-split-template.md) — 四轮批量拆件默认流程、裁剪与登记规范、部件 ID 对照表与已知限制。\n  - [`nb3-part-decomposition.md`](./."
+    },
+    "brief": {
+      "summary": "开源的 Live2D 动画与本地面捕工作台。",
+      "problem": "让用户通过摄像头和工作台操控、预览二维角色。",
+      "highlights": [
+        "可以用摄像头捕捉转头、眨眼和微笑",
+        "可以切换角色、表情和口型并预览效果",
+        "可以在 Windows 桌宠模式下让角色跟随鼠标"
+      ],
+      "target_users": [
+        "虚拟主播",
+        "二维角色创作者"
+      ],
+      "why_trending": "本周首次收录，已有4321个 Star，近期仍有代码更新。",
+      "caveat": "警惕冒充官方的 Windows 安装包，请从官方渠道获取。",
+      "category": "3D / VTuber",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "Misakago/langcore-live2d-studio",
+      "score": 88,
+      "category": "3D / VTuber",
+      "reason": "提供 Live2D 动画及本地面捕工作台",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 85,
+      "ranking_score": 56.8,
+      "direct_use": "虚拟形象创作者可使用 WebGL2 动画和本地面捕工作台。",
+      "evidence": "开源 WebGL2 动画与本地面捕工作台"
+    }
+  },
+  {
+    "repository": {
+      "rank": 1,
+      "full_name": "mirli-ai/soundbox",
+      "url": "https://github.com/mirli-ai/soundbox",
+      "description": "Free, open-source alternative to ElevenLabs and Suno: AI sound effects, music with lyrics, text-to-speech and voice cloning from open-weight models. Desktop app for Windows, macOS and Linux, an HTTP API, and a 49-tool MCP server with skills for Claude Code.",
+      "language": "TypeScript",
+      "total_stars": 686,
+      "forks": 74,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "ai-music",
+        "ai-sound-effects",
+        "ai-voice",
+        "audio-generation",
+        "claude-code",
+        "elevenlabs-alternative",
+        "game-audio",
+        "local-ai",
+        "local-tts",
+        "mcp",
+        "mcp-server",
+        "music-generation",
+        "sfx",
+        "sound-effects",
+        "stable-audio",
+        "suno-alternative",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "voice-cloning"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-10-13T20:54:04Z",
+      "updated_at": "2027-01-01T04:22:38Z",
+      "pushed_at": "2027-01-01T07:19:16Z",
+      "open_issues": 19,
+      "homepage": "https://mirli.app",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n# Mirli\n\n**Free, open-source, local alternative to ElevenLabs and Suno.**\n\nAn AI sound effects generator, AI music and song generator, text-to-speech and\nvoice cloning app that runs open-weight models on your own computer. Arrange it all\non a multi-track timeline, stream speech into a game or a chat agent, or let\nClaude Code, Cursor or any MCP agent drive it. No account, no credits, works\noffline. MIT licensed.\n\n[Download](#download) · [Features](#features) · [For agents](#for-agents) · [Models](#models) · [Docs](#docs) · [Website](https://mirli.app/) · [Patreon](https://patreon.com/soundboxai)\n\n**English** · [Español](docs/readme/README.es.md) · [Deutsch](docs/readme/README.de.md) · [Português (Brasil)](docs/readme/README.pt-br.md) · [简体中文](docs/readme/README.zh-cn.md) · [Français](docs/readme/README.fr.md) · [العربية](docs/readme/README.ar.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Türkçe](docs/readme/README.tr.md) · [Bahasa Indonesia](docs/readme/README.id.md) · [Tiếng Việt](docs/readme/README.vi.md) · [Polski](docs/readme/README.pl.md)\n\n[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mirli-ai-soundbox-07cf9153/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mirli-ai-soundbox-07cf9153)\n\n[![Latest release](https://img.shields.io/github/v/release/mirli-ai/soundbox?label=release)](https://github.com/mirli-ai/soundbox/releases/latest)\n[![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)\n[![MCP server](https://img.shields.io/badge/MCP-54%20tools-6b4fbb)](docs/MCP.md)\n[![mirli-ai/soundbox MCP server](https://glama.ai/mcp/servers/mirli-ai/soundbox/badges/score.svg)](https://glama.ai/mcp/servers/mirli-ai/soundbox)\n[![Patreon](https://img.shields.io/badge/Patreon-support-f96854?logo=patreon&logoColor=white)](https://patreon.com/soundboxai)\n\n<img src=\"site/public/product/app-studio.webp\" alt=\"The Mirli studio: a script cast across three voices above a timeline with narration, dialogue, a music bed, ambience and sound effects on five lanes, and the library beside it\" width=\"880\">\n\n</div>\n\n> Mirli was formerly Soundbox, and the repository keeps that name. The command\n> is `mirli` and the MCP tools are `mirli.*`; the old `soundbox` command and\n> `soundbox.*` tool names still work. Environment variables are `MIRLI_*`; the\n> old `SOUNDBOX_*` names still work.\n\n## Features\n\n**Sound effects and ambience.** Type the material, the action and the space,\nand get foley, game SFX, UI sounds and seamless ambience loops as WAV files.\n[Hear the samples](https://mirli.app/sfx/) · [Prompting guide](docs/GENERATING.md)\n\n<img src=\"site/public/docs/gifs/sfx-generate.gif\" alt=\"Typing a creaking-door prompt on the SFX tab, clicking Generate, the take rendering at the top of the list, then playing it\" width=\"720\">\n\n**Music and songs.** Instrumentals and loops from a style prompt, or full songs\nwith vocals from a lyric sheet. Extend a track, cover it in another style, or\nrepaint a section. [Hear tracks](https://mirli.app/music/)\n\n**Text-to-speech and voice cloning.** 45 speech models, from Kokoro to\nChatterbox, IndexTTS 2 and Fish Audio S2 Pro. Clone a voice from up to five\nclips, recorded or uploaded, and keep it in Voice Lab to reuse anywhere.\nVoice conversion turns one recording into another voice.\n\n**Streaming speech.** `POST /api/speak/stream` sends audio while the line is\nstill being generated, as server-sent events or raw 16-bit PCM, for game\ndialogue and live chat agents. VoxCPM2 gets first audio out in about 0.2\nseconds on an RTX 5080. [Streaming docs](docs/STREAMING.md)\n\n**Stem separation.** Split any track into vocals, drums, bass and the rest with\nHTDemucs or RoFormer models.\n\n**Multi-track studio.** A timeline with effects racks, MIDI and a piano roll,\nmixdown and export. Paste a script, cast saved voices onto its lines, and lay\nmusic, ambience and effects underneath.\n[Studio docs](docs/STUDIO.md)\n\n**Audiobooks.** Import an EPUB, PDF, DOCX, text file or web page, or start from\none of 42 bundled public-domain classics. Cast a narrator and a voice per\ncharacter, fix pronunciations, voice it paragraph by paragraph with takes and\nlocks, lay music and ambience under each chapter with ducking, then master to\nthe ACX numbers and export MP3, WAV, FLAC or M4B with chapters. Listen in the\napp's own player, with read-along. An assistant in the editor turns a request\ninto steps you accept or reject. [Audiobook docs](docs/AUDIOBOOKS.md)\n\n<img src=\"site/public/product/app-audiobook-cast.webp\" alt=\"The audiobook editor: chapters on the left, the open chapter's paragraphs with each one's speaker and status, the Cast tab with the narrator and two characters, and the chapter timeline along the bottom\" width=\"720\">\n\n**Quality check.** Every render is checked as it is saved for silence,\nclipping and a level that is too loud, and speech is checked against its\nscript when a transcription model is installed. A bad take is made once more\nwith a new seed; one that fails twice is kept and labelled in the Library.\n\n**Agents, MCP and API.** An MCP server with 54 tools for Claude Code, Cursor\nand other clients, three agent skills including a full game sound pass, a local\nHTTP API, and OpenAI-compatible `/v1/audio/speech` and\n`/v1/audio/transcriptions` routes.\n\n**Yours, on your machine.** 67 models in the catalog, four verified and on by\ndefault, each with its licence shown before download. Everything lives in one\nSQLite file and a folder of WAVs under `~/.mirli`. Profiles keep a separate\nlibrary per game or client. Deleted sounds, sessions and books wait in the\nTrash for 30 days. Bring your own ElevenLabs or fal key through custom\nendpoints if you want a hosted model too.\n\n<picture>\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"site/public/product/app-dashboard-light.webp\">\n  <img src=\"site/public/product/app-dashboard.webp\" alt=\"The Mirli dashboard: a sidebar of icons, Studio, Music and SFX shortcuts, a shelf of tag tiles and a list of recent sounds with licence badges, models and lengths\" width=\"880\">\n</picture>\n\n<details>\n<summary><b>More screenshots</b> · studio, audiobooks, library, music, sound effects, models, voices, trash</summary>\n<br>\n\n| | |\n|---|---|\n| <img src=\"site/public/docs/gifs/studio-play.gif\" alt=\"The demo trailer playing in the studio: the playhead crosses narration, dialogue, music, ambience and effects lanes while the script follows the line being read\"> | <img src=\"site/public/docs/gifs/audiobook-assistant.gif\" alt=\"Typing a request into the audiobook editor's Assistant tab, the plan card with two steps, Accept all, and the narrator changing to Juno\"> |\n| **Studio.** Five lanes under a cast script, playing. | **Audiobook assistant.** Ask for a change, accept the plan. |\n| <img src=\"site/public/product/app-listen-player.webp\" alt=\"The full-screen audiobook player: cover, chapter, skips, speed and sleep timer, with read-along text highlighting the paragraph being read\"> | <img src=\"site/public/product/app-audiobook-acx.webp\" alt=\"The ACX check in the audiobook export dialog: each chapter's RMS, peak, noise floor and room tone marked pass\"> |\n| **Listen.** Your books, with read-along. | **ACX check.** Each chapter against the ACX numbers. |\n| <img src=\"site/public/product/app-library.webp\" alt=\"The Library: kind tabs, a search box with filter pills, music, sound effects and speech in one list with their tags, licence and model, and the bottom player holding Low Tide\"> | <img src=\"site/public/product/app-music.webp\" alt=\"The Music page: the Create panel with model, lyrics switch, styles and tempo, beside seven tracks with their licence, model and length, and the main theme in the player\"> |\n| **Library.** Every take in one list, with the player along the bottom. | **Music.** The Create panel beside the tracks it has made. |\n| <img src=\"site/public/product/app-sfx.webp\" alt=\"The SFX page: a prompt box with duration, variations, seed, steps and CFG, beside ten sound effects from two models with their licence badges and lengths\"> | <img src=\"site/public/product/app-models.webp\" alt=\"The Models page: the Fast, Balanced, Quality and Max packs, each naming one model for sound effects, music and voice with its size\"> |\n| **Sound effects.** Describe it, set a length, generate. | **Models.** Four packs, or pick models one at a time. |\n| <img src=\"site/public/product/app-details.webp\" alt=\"The details panel docked on the right of the Library: a waveform for Rain on tin roof with trim tools and its generation settings: model, prompt, seed, steps and duration\"> | <img src=\"site/public/product/app-voice-lab.webp\" alt=\"Voice Lab: five voices as cards and as a table with the kind, model and number of reads of each\"> |\n| **Details.** Waveform, edits and the exact settings that made it. | **Voice Lab.** Your voices, cloned or built in, and how much each has read. |\n| <img src=\"site/public/product/app-voice-new.webp\" alt=\"Voice creation: three cards, Clone from clips, Built-in voice from a model, and Import a voice file\"> | <img src=\"site/public/product/app-voice-clone.webp\" alt=\"Clone a voice: an upload or record area for up to five clips, a clip timer, and name, model and notes fields\"> |\n| **New voice.** Clone it, pick a built-in, or import one. | **Clone.** Up to five clips of one speaker, recorded or uploaded. |\n| <img src=\"site/public/docs/gifs/undo-delete.gif\" alt=\"Deleting a sound from its menu, the toast with Undo, and the sound back in the list after Undo\"> | <img src=\"site/public/product/app-trash.webp\" alt=\"The Trash page with a deleted audiobook, when it was deleted and the days left, and Restore and Delete forever\"> |\n| **Undo.** Delete without a question; take it back from the toast. | **Trash.** Anything deleted waits 30 days. |\n\n</details>\n\n## Download\n\nThe [download page](https://mirli.app/download/) picks the installer for your system. Or take one directly:\n\n| Platform | Installer |\n|---|---|\n| **Windows** 10 and 11 (x64) | [`Mirli_x.y.z_x64-setup.exe`](https://mirli.app/download/) |\n| **macOS**, Apple silicon | [`Mirli_x.y.z_aarch64.dmg`](https://mirli.app/download/) |\n| **macOS**, Intel | [`Mirli_x.y.z_x64.dmg`](https://mirli.app/download/) |\n| **Linux** x64 (glibc 2.35+) | [`Mirli_x.y.z_amd64.AppImage` or `.deb`](https://github.com/mirli-ai/soundbox/releases/latest) |\n\nThe installer carries its own runtime. The macOS app is signed and notarized.\nThe Windows installer is not signed yet, so its first launch asks you to\nconfirm ([where](docs/DESKTOP.md#installation)). Open\nSFX, describe the material, the action and the space, and generate: the first\nmodel downloads when you pick it, with its licence shown first.\n\n| Hardware | What to expect |\n|---|---|\n| NVIDIA GPU (Windows, Linux) | CUDA. A few GB of VRAM covers the verified models; MiniMax Music 3 wants about 10 GB. |\n| AMD or Intel GPU | Runs on the CPU unless you set `MIRLI_AUDIOCPP_BACKEND=vulkan` ([how](docs/AUDIOCPP-BINARY.md#choose-a-backend)). Vulkan is not yet confirmed on the verified models; reports welcome. |\n| Apple silicon | Metal. |\n| No dedicated GPU | Works, slowly. A clip that takes seconds on a GPU takes minutes on the CPU. |\n\nDocker and running from source (Linux arm64 included) are under [Run from source](#run-from-source).\n\n### Install with a prompt\n\nPaste this into Claude Code, Cursor or Codex:\n\n```text\nInstall Mirli on this machine and confirm it works, following\nhttps://github.com/mirli-ai/soundbox/blob/main/docs/INSTALL-AGENT.md\n```\n\nThe guide tells the agent to check the GPU and VRAM first, to show you each\nmodel's size and licence before downloading it, never to accept a\nnon-commercial licence for you, and to finish by generating one sound and\ntelling you where the WAV is.\n\n## For agents\n\nStart Mirli, then add it to your client.\n\n```bash\nclaude mcp add --transport http mirli http://127.0.0.1:17494/mcp\n```\n\nCursor and other MCP clients take `{ \"type\": \"http\", \"url\": \"http://127.0.0.1:1"
+    },
+    "brief": {
+      "summary": "Mirli 是一款可在本地生成音效、音乐和语音的开源工具。",
+      "problem": "帮助创作者在自己的电脑上制作和组合音频，无需依赖在线服务。",
+      "highlights": [
+        "可以用文字生成游戏音效和环境音",
+        "可以根据歌词生成歌曲，或将文字转成语音",
+        "可以在多轨时间线上组合配音、音乐和音效"
+      ],
+      "target_users": [
+        "游戏开发者",
+        "音频创作者",
+        "有声书制作者"
+      ],
+      "why_trending": "本周首次收录，已有686个Star，近期有代码更新。",
+      "caveat": "各模型的许可证不同，下载前需查看。",
+      "category": "音乐 / 音效",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "mirli-ai/soundbox",
+      "score": 90,
+      "category": "音乐 / 音效",
+      "reason": "直接生成音乐、音效和语音",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 55.5,
+      "direct_use": "创作者可生成音效、带歌词音乐及合成语音。",
+      "evidence": "AI sound effects, music with lyrics, text-to-speech and voice cloning from open-weight models."
+    }
+  },
+  {
+    "repository": {
+      "rank": 4,
+      "full_name": "storytold/filmcraft",
+      "url": "https://github.com/storytold/filmcraft",
+      "description": "FilmCraft: An open-source, nonlinear video editor written from scratch in pure Rust",
+      "language": "Rust",
+      "total_stars": 20628,
+      "forks": 8020,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "art",
+        "rust",
+        "video",
+        "video-editing",
+        "video-editor",
+        "video-processing"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-09-30T13:41:20Z",
+      "updated_at": "2027-01-01T07:05:18Z",
+      "pushed_at": "2027-01-01T07:18:12Z",
+      "open_issues": 3395,
+      "homepage": "https://getartcraft.com/apps/filmcraft",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <a href=\"https://getartcraft.com/\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/brand/artcraft-logo-white.svg\">\n      <img alt=\"ArtCraft\" src=\"docs/brand/artcraft-logo.svg\" width=\"200\">\n    </picture>\n  </a>\n</p>\n\n\n<p align=\"center\">\n  <img src=\"assets/app-icon/hicolor/256x256/apps/ai.storyteller.filmcraft.png\" width=\"128\" height=\"128\" alt=\"FilmCraft icon: an engraved owl on a purple tile\">\n</p>\n\n<h1 align=\"center\">FilmCraft</h1>\n\n<p align=\"center\">\n  <b>Video editing, color and sound; an open-source, professional non-linear video editor, built in pure Rust.</b>\n</p>\n\n<p align=\"center\">\n  An open-source, modern non-linear video editing workflow: native on macOS, Windows and Linux, and in the browser via WebAssembly.<br>\n  By the ArtCraft team.\n</p>\n\n<p align=\"center\">\n  <a href=\"#license-and-credits\"><img alt=\"License: MIT OR Apache-2.0\" src=\"https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-8b5cf6?style=flat-square\"></a>\n  <img alt=\"Written in pure Rust\" src=\"https://img.shields.io/badge/pure-Rust-6a3fd6?style=flat-square&logo=rust&logoColor=white\">\n  <img alt=\"Runs on macOS, Windows and Linux\" src=\"https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-8b5cf6?style=flat-square\">\n  <a href=\"#status\"><img alt=\"Status: young and moving fast\" src=\"https://img.shields.io/badge/status-young%20and%20moving%20fast-6a3fd6?style=flat-square\"></a>\n  <br>\n  <a href=\"https://sonarcloud.io/project/overview?id=storytold_filmcraft\"><img alt=\"Scanned by SonarCloud\" src=\"https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white\"></a>\n  <a href=\"https://coderabbit.ai\"><img alt=\"Reviewed by CodeRabbit\" src=\"https://img.shields.io/coderabbit/prs/github/storytold/filmcraft?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://discord.gg/artcraft\"><img alt=\"Join the ArtCraft community on Discord\" src=\"https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" height=\"40\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://getartcraft.com/apps/filmcraft\"><b>FilmCraft on getartcraft.com</b></a> ·\n  <a href=\"https://getartcraft.com/\">ArtCraft</a> ·\n  <a href=\"https://getartcraft.com/apps\">All Crafting Apps</a>\n</p>\n\n<br>\n\n<p align=\"center\">\n  <img src=\"docs/images/filmcraft-hero.png\" alt=\"FilmCraft in the Color workspace, mid-way through an Apollo 11 documentary cut from NASA footage: the Program monitor on the Saturn V clearing the launch tower with a Launch Complex 39A lower third and an air-to-ground subtitle, Effect Controls with color grading and Scale keyframes on the shot, the color grading panel, bins of NASA selects, and a timeline with 49 picture cuts, B-roll, titles, a caption track, mission audio, a ducked music bed, named markers, a rendered section and live loudness meters\" width=\"100%\">\n</p>\n\n<p align=\"center\"><sub><i>Apollo 11 - Tranquility</i>: a three-minute documentary edit of NASA's 1969 launch, landing and moonwalk film, with subtitles from the mission transcript. Every frame in these screenshots comes from public-domain footage, decoded, composited and graded by FilmCraft's own code.</sub></p>\n\n> [!NOTE]\n> **ArtCraft is a community of artists from all walks of life.** Digital, generative, music,\n> games &mdash; if you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/artcraft).**\n\n<p align=\"center\">\n  <a href=\"#edit\">Edit</a> ·\n  <a href=\"#color\">Color</a> ·\n  <a href=\"#effects-and-motion\">Effects</a> ·\n  <a href=\"#audio\">Audio</a> ·\n  <a href=\"#titles-and-captions\">Titles</a> ·\n  <a href=\"#formats-and-codecs\">Formats</a> ·\n  <a href=\"#export\">Export</a> ·\n  <a href=\"#interchange\">Interchange</a> ·\n  <a href=\"#built-for-agents\">Agents</a> ·\n  <a href=\"#get-started\">Get started</a> ·\n  <a href=\"#downloads\">Downloads</a> ·\n  <a href=\"#documentation\">Docs</a> ·\n  <a href=\"#status\">Status</a>\n</p>\n\n<br>\n\nFilmCraft is a professional non-linear editor: familiar panels, workspaces, tools and shortcuts, so your hands already know where everything is. Underneath, it is new from the bitstream up. The H.264, HEVC, ProRes and AAC codecs are our own, written in Rust from the public specifications. A GPU compositor works in linear light. Frame math runs on exact integer time, so edits never drift. And every action in the app is a command that an AI agent can drive as precisely as you can.\n\n<br>\n\n## Edit\n\n<p align=\"center\">\n  <img src=\"docs/images/filmcraft-assembly.png\" alt=\"Assembly workspace: bins of film thumbnails, Carnival of Souls in the Source monitor, a Night of the Living Dead cemetery shot in the Program monitor, and the trailer on a three-track timeline with a Chopin score on A2 and loudness meters\" width=\"100%\">\n</p>\n\n<p align=\"center\"><sub>The Assembly workspace, cutting a trailer for <i>Night of the Living Dead</i> (1968) with an insert from <i>Carnival of Souls</i> (1962).</sub></p>\n\n**A timeline you already know.** Source and Program monitors, bins with thumbnails, a multi-track timeline with patch and target buttons, sync locks and linked selection. The Editing, Assembly, Color, Effects and Audio workspaces are all there, and every panel docks wherever you want it.\n\n- **Three-point editing.** Mark In and Out in the Source monitor, then insert (`,`) or overwrite (`.`) onto the patched tracks. Lift (`;`) and extract (`'`) take ranges back out.\n- **Every trim.** Ripple, roll, slip, slide, rate stretch and razor tools. Trim mode selects edit points as ripple, roll or trim, nudges them a frame at a time (`⌥←` `⌥→`, ×5 with `⇧`), toggles the trim type with `⌃T` and extends them to the playhead with `E`. `Q` and `W` ripple-trim to the playhead, and on empty space close the gap on that side of it. The **Trim Monitor** shows both sides of the edit, the **Slip Monitor** shows the frames around a slip as you drag it (previous clip's Out, the new In and Out, next clip's In), and **dynamic trimming** trims live while it plays: `L` forward, `J` back, `K` to stop and commit as one undo step.\n- **Exact time.** Every edit is computed on integer ticks: 254,016,000,000 per second, which divides evenly by every common frame rate and sample rate. 23.976, 29.97 drop-frame and 59.94 are exact, not approximate.\n- **The details pros rely on.** Markers with colours, names and durations; export sequence review notes with **Markers ▸ Export Markers as CSV…**; add edit (`⌘K`) on one or all tracks; nesting; copy, paste and paste insert; ripple delete and close gap; snapping; unlimited undo with a History panel.\n- **Your keys.** A Keyboard Shortcuts editor (`⌥⌘K`) with a drawn keyboard, panel-specific shortcuts, conflict warnings and presets for FilmCraft and standard NLE key layouts.\n- **Never lose work.** Saves are atomic, auto-save keeps a rolling set of versions, and a crash-recovery journal written about a second after each edit brings back unsaved changes after a crash or power cut.\n\n<p align=\"center\">\n  <img src=\"docs/images/filmcraft-timeline.png\" alt=\"Timeline close-up: Night of the Living Dead shots with dissolves on V1, a Carnival of Souls insert on V2, the Chopin nocturne as a green waveform on A2, coloured markers along the ruler, and the loudness meter reading momentary, short-term, integrated and true-peak values\" width=\"100%\">\n</p>\n\n<p align=\"center\"><sub>Up close: dissolves, an insert on V2, the score on A2, coloured markers, and the loudness meters on the right.</sub></p>\n\n<br>\n\n## Color\n\n<p align=\"center\">\n  <img src=\"docs/images/filmcraft-color.png\" alt=\"Color workspace on Charade (1963): Cary Grant and Audrey Hepburn in the Program monitor, the waveform and vectorscope on the left, and the trailer bins and timeline below\" width=\"100%\">\n</p>\n\n<p align=\"center\"><sub>The Color workspace on <i>Charade</i> (1963), with live scopes beside the Program monitor.</sub></p>\n\n**A complete color grading panel**, in the order a colourist works:\n\n- **Basic Correction:** temperature and tint, exposure, contrast, highlights, shadows, whites, blacks, saturation.\n- **Creative:** eight built-in looks with an intensity control, plus faded film, sharpen and vibrance. The looks are colour transforms written in code, not LUT files.\n- **Curves:** an RGB curve editor with monotone-cubic interpolation (no overshoot), and hue vs saturation, hue vs hue, hue vs luma, luma vs saturation and saturation vs saturation.\n- **Color Wheels:** shadow, midtone and highlight wheels, each with its own lightness control.\n- **HSL Secondary:** key a colour by hue, saturation and luma, view the key as a matte, and correct only what you selected.\n- **Vignette:** amount, midpoint, roundness and feather.\n\n<table>\n  <tr>\n    <td width=\"34%\" valign=\"top\" align=\"center\">\n      <img src=\"docs/images/filmcraft-color-panel.png\" alt=\"The color grading panel on Charade (1963): Basic Correction sliders with coloured temperature and tint tracks, collapsed Creative and Curves sections, shadow, midtone and highlight colour wheels, and HSL Secondary and Vignette toggles\"><br>\n      <sub><b>The color grading panel.</b> Basic Correction, Color Wheels and every other section, each with its own on/off switch.</sub>\n    </td>\n    <td width=\"66%\" valign=\"top\" align=\"center\">\n      <img src=\"docs/images/filmcraft-scopes.png\" alt=\"The video scopes: a green luma waveform and a vectorscope of a Charade (1963) frame\"><br>\n      <sub><b>Scopes that tell the truth.</b> The waveform and vectorscope are computed from the graded frame. All grading happens in linear light, in 32-bit float.</sub>\n    </td>\n  </tr>\n</table>\n\n<br>\n\n## Effects and motion\n\n<p align=\"center\">\n  <img src=\"docs/images/filmcraft-effects.png\" alt=\"Effects workspace: Effect Controls with Motion, Opacity, Time Remapping and a colour grade, NASA's Earth Views from the ISS in the Program monitor, and the Effects browser open on the Dissolve transitions\" width=\"100%\">\n</p>\n\n<p align=\"center\"><sub>NASA's <i>Earth Views from the ISS</i> with a look applied, and the Effects browser open on the dissolves.</sub></p>\n\n- **A comprehensive Video Effects bin (over 90 effects across 16 categories), legacy effects, plus around 30 transitions.** Blurs (Bokeh, Focus, Compound), keys (Ultra Key, Track Matte), distortions (Corner Pin, Turbulent Displace, Warp Stabilizer), Lights & Glows, Immersive Video (VR) effects on equirectangular footage, Posterize Time, Echo and more. Cross dissolve, dip to black or white, film dissolve, wipes, irises, pushes, slides, zooms, page peel, cube spin and more.\n- **Motion and opacity on every clip:** position, scale, rotation, anchor point and anti-flicker, plus 26 blend modes.\n- **Advanced keyframing:** linear, Bezier, auto and continuous Bezier, hold, ease in and ease out. Effect Controls shows a keyframe lane for every parameter under a time ruler with the playhead's handle, and each animated parameter opens into **value and velocity graphs** with draggable influence handles. Effect Controls and the Properties panel share the keyframe navigator (◀ ◆ ▶): add or remove the keyframe at the playhead, step to the previous or next one.\n- **A GPU compositor** built on wgpu (Metal, Vulkan, DirectX 12, WebGPU). It samples YUV straight from the decoder with footprint supersampling and blends in linear light. A CPU path renders the same frames, and the two are tested against each other.\n\n<p align=\"center\">\n  <img src=\"docs/images/filmcraft-keyframes.png\" alt=\"Effect Controls with the value and velocity graphs of an eased Scale push-in on the Night of the Living Dead title card, the Program monitor showing the title over a country road, and the Properties panel with Transform and Crop\" width=\"100%\">\n</p>\n\n<p align=\"center\"><sub>An eased push-in on the title card: the value graph, the velocity graph and the Bezier influence handle.</sub></p>\n\n<br>\n\n## Audio\n\n- **Loudness meters to broadcast standards.** M"
+    },
+    "brief": {
+      "summary": "FilmCraft 是用 Rust 编写的开源非线性视频剪辑工具。",
+      "problem": "帮助创作者剪辑视频，并处理画面颜色和声音。",
+      "highlights": [
+        "可以在多轨时间线上剪辑片段、配乐和字幕",
+        "可以调整画面颜色，并查看色彩监测图",
+        "可以自动保存项目，并在崩溃后恢复未保存的修改"
+      ],
+      "target_users": [
+        "视频剪辑者",
+        "独立创作者"
+      ],
+      "why_trending": "项目已有 20628 Star，近期有代码更新，本周首次收录。",
+      "caveat": "项目仍较年轻，实际使用前宜评估稳定性。",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "storytold/filmcraft",
+      "score": 90,
+      "category": "视频剪辑",
+      "reason": "开源非线性视频编辑器",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0,
+      "direct_use": "视频创作者可用非线性编辑器剪辑视频。",
+      "evidence": "An open-source, nonlinear video editor written from scratch in pure Rust"
+    }
+  },
+  {
+    "repository": {
+      "rank": 18,
+      "full_name": "n1m21n/Infinite",
+      "url": "https://github.com/n1m21n/Infinite",
+      "description": "Free, open-source node-based audiovisual workstation: real-time GPU visuals, 3D, modular synths, VST3/AU hosting, 2D layer editor, Timeline and Session. macOS, Windows, Linux.",
+      "language": "C++",
+      "total_stars": 387,
+      "forks": 28,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "audio-visual",
+        "audiovisual",
+        "cpp",
+        "creative-coding",
+        "daw",
+        "generative-art",
+        "live-coding",
+        "mcp",
+        "modular-synth",
+        "node-based",
+        "node-editor",
+        "objective-cpp",
+        "open-source",
+        "real-time-graphics",
+        "shader",
+        "synthesizer",
+        "vj",
+        "vst3"
+      ],
+      "license_name": "",
+      "created_at": "2026-08-06T16:24:26Z",
+      "updated_at": "2026-12-29T22:10:17Z",
+      "pushed_at": "2027-01-01T07:06:01Z",
+      "open_issues": 2,
+      "homepage": "https://infinitedevices.org",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# Infinite\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"art/brand/readme/readme-dark.png\">\n  <img src=\"art/brand/readme/readme-light.png\" alt=\"Infinite: a DAW for you. Visuals, music and code on one canvas.\" width=\"100%\">\n</picture>\n\n[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/GMeQTyJqkH)\n[![YouTube Tutorial](https://img.shields.io/badge/YouTube-Watch%20Tutorial-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=vXRjrDhSq24&t=1421s)\n[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/n1m21n/Infinite)\n[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)\n[<img src=\"https://trendshift.io/api/badge/trendshift/repositories/187223/daily?language=C%2B%2B\" alt=\"n1m21n%2FInfinite | Trendshift\" width=\"250\" height=\"55\"/>](https://trendshift.io/repositories/187223?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-187223)\n\n**Infinite is a free, open-source node-based audiovisual workstation for macOS, Windows and Linux.** Build real-time visuals, music and interactive art on one node canvas: GPU image and video compositing, procedural 3D with a path-traced renderer, a modular synth rack with VST3 and AU plugin hosting, a 2D layer editor, Session and Timeline arrangement, and MIDI, OSC, Syphon, Spout and NDI I/O. It also runs headless from the command line and exposes an MCP server for AI coding agents. Everything patches into everything through one modulation graph, in English, Spanish, German, Chinese, Japanese and Russian. **Field**, Infinite's own programming language, lets you write what a node does instead of only wiring fixed ones.\n\n*Use it for VJing and live visuals, generative art, music production, motion graphics, shader and creative coding, and audio-reactive 3D. A free alternative in the spirit of TouchDesigner, VCV Rack, Max/MSP, Bitwig's Grid and VVVV, with a DAW-style Timeline and Session built in.*\n\n![Infinite with several panels open around the node canvas](docs/screenshots/v1/hero-panels.png)\n\n---\n\n## Download\n\n[![macOS](https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/n1m21n/Infinite/releases/latest/download/Infinite.dmg) [![Windows x64](https://img.shields.io/badge/Download-Windows%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/n1m21n/Infinite/releases/latest/download/Infinite-windows-x64.zip) [![Windows ARM64](https://img.shields.io/badge/Download-Windows%20ARM64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/n1m21n/Infinite/releases/latest/download/Infinite-windows-ARM64.zip) [![Linux](https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/n1m21n/Infinite/releases/latest/download/Infinite-x86_64.AppImage)\n\nAlways the newest release. All files, checksums and release notes are on the [Releases page](https://github.com/n1m21n/Infinite/releases/latest). First-launch steps for each platform are under [Installation](#installation).\n\n---\n\n## Start here\n\nNew to Infinite? Watch the full walkthrough on YouTube: **[Infinite video walkthrough and tutorial](https://www.youtube.com/watch?v=vXRjrDhSq24&t=1421s)**.\n\n### What's new in 2.0\n\n- **2D View**: a layered, non-destructive compositor with paint, vector and text layers, 28 adjustments, layer styles, Photoshop-style shortcuts and layered PSD and ORA import and export.\n- **Real-time 3D**: Render 3D moves onto a Metal engine with a path tracer, richer materials, fog, sky and more light types.\n- **Field Patcher and Spectral Field**: edit Field kernels as boxes and wires, synced with code.\n- **Mixer and Drums**: a hardware-desk Mixer and Drum Sequencer, with a Session view that follows the Timeline.\n- **Mod Matrix and Performance**: every modulation in one table, and a surface of knobs, faders and pads for playing a patch live.\n- **Headless, CLI and MCP**: a wider `infinite` command, headless rendering and 12 MCP tools.\n- **Free updates for life**: every future version is a free update.\n\nFull list: [v2.0 release notes](docs/release/v2.0-notes.md).\n\n### Templates and the Showcase\n\nStart from a working patch instead of an empty canvas. 15 **Starters** each teach one idea in 3 to 6 nodes with Comment notes beside them (first sound, first image, music to image, notes, synths, effects, 3D, modulators, Field and more), and the **Showcase** is a full piece that plays on its own: sound, picture, arrangement, Session scenes and a Performance page, with its media bundled. Open the Templates window from the menu; the Showcase is listed first.\n\n---\n\n## Nodes\n\n### The node canvas\n\n![The Infinite node canvas](docs/screenshots/v2/node-graph.png)\n\nEverything is a node, and every cable carries one kind of thing: pictures, 3D geometry, audio, notes or control signals. Patch left to right, right-click to add, and anything with a dot beside it can be modulated. Infinite has **408 node types** on macOS; the [Node library](#node-library) lists them by domain, and the [Node Reference Manual](Infinite_Node_Reference_Manual.pdf) covers most of them.\n\n### Pictures and video\n\n![The Showcase patch on the Infinite node canvas, with its nodes wired together](docs/screenshots/v2/showcase-frames.png)\n\nA GPU texture pipeline (GLSL, OpenGL 3.2 Core): images, video and camera, Syphon, Spout and NDI sources, shapes, noise and Field Pixel shaders, 32 blend modes, blur, bloom, glitch, halftone, curves, LUTs, reaction-diffusion, feedback loops and on-device background removal. The frames above are four seconds of the bundled Showcase patch, rendered headless.\n\n### 3D\n\nProcedural meshes, imports (USD, OBJ, PLY, STL, glTF), booleans, Voronoi and Delaunay, instancing on points, particles, PBD cloth and soft bodies, metaballs, Camera and Light nodes, and PBR rendering (Cook-Torrance GGX, ACES, 32-bit HDRI). The [3D View panel](#3d-view) composes them into one scene.\n\n### Sound\n\n![Piano, Analog, Granular and Generate Samples nodes](docs/screenshots/v2/gallery-sound.png)\n\nA sample-accurate, pull-based audio graph on the same BPM transport as the pictures. Synths and physical models (Analog, FM, Wavetable, Metallic, String, **Piano**, **Wind**, Granular, PaulStretch, Molder, Sampler, Slicer, 8-track Drum Sequencer, Looper), a full effects rack, AU and VST3 plugin hosting with native windows and modulatable parameters, and **Generate Samples**, a player whose sample is made rather than loaded: pick one of 60 music styles and a part (all, synths, pads, plucks, percussion or drums), press generate, and a loop of 1, 2, 4 or 8 bars is rendered from Infinite's own instruments. It saves as a recipe, not as audio.\n\n### Notes and control\n\n![LFO, Audio Analyze, Arpeggiator and Note Sequencer nodes](docs/screenshots/v2/gallery-control.png)\n\nNote sequencers, arpeggiator, chorder, quantizer and MIDI in and out on one side; LFOs, envelopes, random, pattern CV, audio analysis (8-band FFT, onsets), image analysis and camera tracking on the other. Any source can drive any parameter: a shader control, a 3D transform, a synth knob or a hosted plugin's parameter.\n\n### Node library\n\n<p align=\"center\"><img src=\"docs/screenshots/v2/library.png\" alt=\"The Library panel: modules, Field, samples, media and plugins, searchable\" width=\"35%\"></p>\n\nInfinite has **408 node types** on macOS (413 are registered; five internal types are hidden from the spawn menu):\n\n| Domain | Key nodes |\n|---|---|\n| **2D and video** | Image, folder Slideshow, Video (hardware-accelerated), Syphon In / Spout In, NDI In, Paint/Draw canvas, GLSL Formula editor, Sketch (JavaScript-drawn images, with SVG animation), Shapes (SDF), Noise and Ramp (gradient) |\n| **2D FX and grading** | Blur, Bloom, Glitch (6 modes), Twirl, Ripple, Displace, Halftone, Curves (RGB/Luma splines), Dither, Color Ramp, .cube LUTs, Gradient Map, Palette extraction |\n| **Compositing and masks** | Blend (32 modes), Layer Stack, Remove Background (on-device ML segmentation), Chroma/Luma Key, Feedback loop, Reaction Diffusion, Resynthesize |\n| **3D geometry and FX** | Primitives, USD/OBJ/PLY/STL/glTF/GLB import, 3D Text, 3D Curves, Distribute Points in Grid / on Faces, Sketch 3D (JavaScript-built meshes), Mesh to Edges / Faces / Points, Delaunay Mesh, Voronoi Cells, Decimate, Curve Ops, Armature, Smooth, Array, Instancing, Metaballs, Point Trails, Smoke and fire, Liquid, Sand and snow, Wind |\n| **3D scene and render** | 3D View, Camera (orbit/perspective/ortho), Light, 32-bit HDRI Environment, PBR Materials, ACES tonemapping, multisampled antialiasing |\n| **Synths and sound** | Wavetable, Metallic modal resonator, String, Piano, Wind, Generate Samples, Granular, PaulStretch, Molder / Grain Molder (spectral resynthesis), Sampler, Slicer (onset-detecting sample chopper), 8-track Drum Sequencer, 16-pad MPC sampler, Looper (record and overdub, tempo-synced, latency-compensated), multi-waveform Oscillator |\n| **Field language** | Field Modifier, Field Primitive, Field Effect, Field Synth, Field Pixel, Field Notes, Field Graph (see [below](#field-and-code)) |\n| **Notes and MIDI** | Piano Roll, live MIDI input and clock, Arpeggiator, Note Sequencer, Chorder, Note Strum, Bouncing Balls (physics notes), Humanizer, Quantizer, MIDI File player, MIDI Out (hardware and virtual ports, CC and clock) |\n| **Audio FX and plugins** | **AU / VST3 Plugin Host**, Filters, EQ, Dynamics, Limiter, Delay, Reverb, Drive/Saturation, Pitch and Frequency Shifters, Chorus, Phaser, Formant |\n| **Modulators and analysis** | LFO, Random, Pattern, Envelope, Math, XY Pad, Audio Analyze (8-band FFT, onset), Image Analyze (luminance, motion), Hand / Face / Pose Track (camera to modulators, via the Tracking pack) |\n| **Output and I/O** | Spatial Mixer (3D headphone mix with head tracking), PNG snapshot, H.264/MOV recording with synchronised audio, Syphon Out / Spout Out, NDI Out |\n\n---\n\n## Panels\n\nPanels dock to the edges of the node canvas and open from the rail or a key; every shortcut is listed under [Manuals and shortcuts](#manuals-and-shortcuts).\n\n### 2D View\n\n<img src=\"docs/screenshots/v2/2d-view.webp\" alt=\"2D View compositing layers, masks, tools and node outputs\" width=\"100%\">\n\nA non-destructive 2D layer and node compositor (Shift + 2). Stack seven layer kinds (`Node`, `Fill`, `Group`, `Paint`, `Vector`, `Text` and `Adjust`, plus After-Effects-style 3D card layers) across 39 tools (Move, Marquee, Lasso, Magic Wand, Selection Brush, Healing, Brush, Clone Stamp, Eraser, Gradient, Pen, Shape, Text and more), 32 blend modes (and four legacy modes kept for older patches), 28 adjustment layers (with `Drive A..D` modulation), 10 layer styles and a drag-to-reorder Smart Filter stack of 18 GPU node effects. Live `Node` layers keep animating from the graph, and PSD and ORA files import and export with layers intact. Free Transform (Cmd+T) moves, scales and turns the selected layers as one step. Merge Down and Merge Layers (Cmd+E), Merge Visible (Cmd+Shift+E) and Flatten Image merge layers the way Photoshop does, in one undo step. A layer's source can be a Canvas Link pick: choose a node from the list, or click it on the canvas.\n\n### 3D View\n\n<img src=\"docs/screenshots/v2/3d-view.webp\" alt=\"3D View composing node outputs into one scene\" width=\"100%\">\n\nThe final stage of a 3D patch (Shift + 3). Right-click a 3D node, add it to the view, arrange objects, look through a camera and render a still or animation. It follows Blender's keymap (`G`/`R`/`S` with axis locks, `1`/`3`/`7` views, `0` camera, `Tab` Edit Mode, `Ctrl/Cmd+Tab` Pose and Sculpt modes) and includes 6 light types with Kelvin temperature and light linking, Principled BSDF PBR materials with 10 texture maps, HDRI world lighting, depth of field, ambient occlusion, bloom, ACES/AgX colour management and Raster, Path trace and Me"
+    },
+    "brief": {
+      "summary": "Infinite 是一款免费开源的节点式视听创作工作站。",
+      "problem": "帮助创作者在同一工作区制作和组合画面、音乐与互动效果。",
+      "highlights": [
+        "可以制作随音乐变化的实时视觉和三维画面",
+        "可以用合成器和音频插件制作音乐",
+        "可以编辑二维图层，并用时间线编排作品"
+      ],
+      "target_users": [
+        "视觉演出创作者",
+        "音乐制作人",
+        "互动艺术创作者"
+      ],
+      "why_trending": "本周首次收录，已有 387 个 Star，近期仍有代码更新。",
+      "caveat": "各平台功能差异及运行要求，资料中未说明。",
+      "category": "音乐 / 音效",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "n1m21n/Infinite",
+      "score": 85,
+      "category": "音乐 / 音效",
+      "reason": "提供模块合成器和音频插件宿主",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 48.5,
+      "direct_use": "创作者可在节点式视听工作站中使用模块合成器及音频插件。",
+      "evidence": "Free, open-source node-based audiovisual workstation: real-time GPU visuals, 3D, modular synths, VST3/AU hosting, 2D layer editor, Timeline and Session."
+    }
+  },
+  {
+    "repository": {
+      "rank": 11,
+      "full_name": "ra2web/RERA21",
+      "url": "https://github.com/ra2web/RERA21",
+      "description": "Open-source Rust RTS engine for Command & Conquer: Red Alert 2 (RA2) and Yuri’s Revenge (YR). Play skirmishes on macOS with your own game files. MIT licensed. · 用 Rust 开发的《红色警戒2》（红警2）与《尤里的复仇》开源即时战略游戏引擎。",
+      "language": "Rust",
+      "total_stars": 153,
+      "forks": 31,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "command-and-conquer",
+        "game-engine",
+        "openra",
+        "ra2",
+        "ra2yuri",
+        "real-time-strategy",
+        "red-alert2",
+        "red-alert2-remake",
+        "rts",
+        "rust",
+        "yuri",
+        "yuris-revenge",
+        "yurisrevenge"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-12-18T09:42:37Z",
+      "updated_at": "2027-01-01T06:04:11Z",
+      "pushed_at": "2027-01-01T07:11:10Z",
+      "open_issues": 77,
+      "homepage": "rera21.org",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "# RERA21 · Rust RTS engine for Red Alert 2 and Yuri’s Revenge\n\n<img width=\"536\" alt=\"RERA21 · Open-source real-time strategy engine\" src=\"https://github.com/user-attachments/assets/c200bcb8-9281-4db8-915a-97fcc2419bee\">\n\n[![Join WannaFire on Discord](https://img.shields.io/badge/Discord-WannaFire-5865F2?logo=discord&logoColor=white)](https://discord.gg/FXsCHWu8x8) ![QQ Group 300804960](https://img.shields.io/badge/QQ%20Group-300804960-007ACC?logo=qq&logoColor=white)\n\n**English** · [简体中文](README.zh-CN.md) · [Run on macOS](#run-on-macos) · [MIT license](LICENSE) · [Report an issue](https://github.com/ra2web/RERA21/issues/new) · [Submit a PR](https://github.com/ra2web/RERA21/compare)\n\n**RERA21 is an independent, open-source real-time strategy (RTS) engine written in Rust by RA2WEB.** The engine code is MIT-licensed.\n\n**Both Command & Conquer: Red Alert 2 and Yuri’s Revenge are playable in the native client.** Switch between the two modes for skirmishes or the complete Allied and Soviet campaigns. The client supports **all 38 campaign missions** (24 in Red Alert 2 and 14 in Yuri’s Revenge) and two training missions. We’re continuing to improve online multiplayer.\n\nBoth games now support **160-player offline skirmishes** on random maps. Play alongside or against up to **159 AI players**. In a separate stress test, the client displayed **20,000 units on screen at once**. We selected all 20,000 Conscripts in one drag and moved them with a single order.\n\n<table>\n  <tr>\n    <th width=\"43%\">Yuri’s Revenge · 160-seat skirmish lobby</th>\n    <th width=\"57%\">Red Alert 2 · 20,000 Conscripts on the move</th>\n  </tr>\n  <tr>\n    <td><a href=\"https://github.com/user-attachments/assets/3bd5fd26-2f2b-40e5-b023-14515c9f0e2a\"><img src=\"https://github.com/user-attachments/assets/3bd5fd26-2f2b-40e5-b023-14515c9f0e2a\" alt=\"Full skirmish lobby with one human and 159 AI players in 20 teams\"></a></td>\n    <td><a href=\"https://github.com/user-attachments/assets/e8fa39a6-7e53-4d0b-9986-92a5f98a75a3\"><img src=\"https://github.com/user-attachments/assets/e8fa39a6-7e53-4d0b-9986-92a5f98a75a3\" alt=\"20,000 Conscripts converging on one destination after a single move order\"></a></td>\n  </tr>\n</table>\n\nUse game files you own or have permission to use. The WebAssembly (Wasm) adapter supports match setup and [serial or parallel battle simulation in Web Workers](sdk/web/README.md).\n\nThe native client and [web movie player](sdk/web/README.md#bink-movies) use [bik-rs](https://github.com/ra2web/bik-rs) to play Bink 1 video and audio. Keep the movie archives with your game files. No external decoder is required.\n\n[中文简介](README.zh-CN.md) · 《红警2》和《尤里的复仇》双模式均已实现，两版的盟军、苏军战役共 38 关已全部支持。联机功能也在逐步完善中，欢迎您的体验～\n\n## How to test tank movement in a clean-room exercise\n\n**Why does a tank look airborne on a slope?** Try this black-box test. Keep the map, camera, heading and move order fixed. Give the implementer only the steps, screenshots and expected behavior. After each change, replay the order and compare when the tracks meet the slope and when the barrel levels out.\n\nIn the earlier build, the tank’s center rose while the hull stayed level. Now the [hull, turret and barrel share the terrain tilt](crates/client-core/src/art/incline.rs). Across 34 slope samples, mean absolute RGB error in a 50 × 50 pixel crop around the tank fell from **33.74 to 23.28**. That measures local appearance. Checking motion also requires consecutive frames.\n\nThis clean-room exercise uses only inputs and visible results.\n\n<details>\n<summary>Compare three more cases · vehicle rocking, bridge repair and wall occlusion</summary>\n\n- **Vehicle rocking.** Align both runs at the first movement. Watch the Battle Fortress lift its front tracks on contact, then check when they settle in the following frames.\n- **Bridge repair.** A tank could drive across a visible gap. The [bridge deck and railings](crates/client-core/src/decor/bridges.rs) now reappear when the engineer restores the crossing.\n- **Wall occlusion.** Build a T-junction in front of the barracks. In a 22 × 12 pixel crop around the post cap, 210 pixels changed in the reference, 41 before the fix and 204 after it. We counted pixels where any RGB channel changed by more than 20 after placement. Move the wall behind the building to check the [reverse depth order](crates/client-core/src/canvas/depth.rs).\n\n</details>\n\n<details>\n<summary>Pixel measurements and a fixed-step capture command</summary>\n\nWe compared the same scene across a reference client and two RERA21 builds. We aligned the slope crops by up to one pixel horizontally and two vertically. We matched frames by map position and elevation, excluding two spawn points that shifted to neighboring cells. Frame numbers can differ between clients.\n\nAfter [setting up the client](#run-on-macos), this example runs 120 steps with a fixed seed and saves a local screenshot. To reproduce a specific scene, also match the map, starting positions and input sequence.\n\n~~~sh\nmkdir -p artifacts\nprintf '0 fixed-step\\n' > artifacts/capture.txt\n./tools/desktop.sh --assets \"/path/to/game\" --profile yuri --direct --seed 42 \\\n  --offscreen --frames 120 --script artifacts/capture.txt --snapshot artifacts/frame.png\n~~~\n\n</details>\n\n<details>\n<summary>View two full-size screenshots from an earlier build</summary>\n\n<a href=\"https://github.com/user-attachments/assets/5b7ddf0a-3bc6-4999-969a-2c8872b0358a\"><img width=\"320\" alt=\"RERA21 desktop development build 1\" src=\"https://github.com/user-attachments/assets/5b7ddf0a-3bc6-4999-969a-2c8872b0358a\"></a> <a href=\"https://github.com/user-attachments/assets/6f8796df-9aad-47c2-910a-3de8cc65be9d\"><img width=\"320\" alt=\"RERA21 desktop development build 2\" src=\"https://github.com/user-attachments/assets/6f8796df-9aad-47c2-910a-3de8cc65be9d\"></a>\n\n</details>\n\n## Run on macOS\n\nInstall [Rust with rustup](https://rustup.rs/). From the repository root, replace `/path/to/game` with the absolute path to your game data directory. The first run builds the native client.\n\n~~~sh\ncargo fetch --locked\n./tools/desktop.sh --assets \"/path/to/game\" --profile yuri\n~~~\n\n| Game | Launch option | Required MIX archives |\n| --- | --- | --- |\n| Red Alert 2 | `--profile ra2` | `language.mix`, `ra2.mix`, `multi.mix` |\n| Yuri’s Revenge | `--profile yuri` | `langmd.mix`, `ra2md.mix`, `multimd.mix` |\n\nRun `./tools/desktop.sh` without a configured source to open setup. Choose **Find games on this computer** to search locally, or select or drop a game folder, MIX file or ZIP. You can add the base game and expansion in either order. Yuri’s Revenge needs **both** sets of files. Review the detected sources and choose the game to play. Folders stay in place. ZIPs are imported only when you confirm.\n\nThe optional, read-only search checks these locations in order.\n\n1. Previously verified locations, Steam libraries including custom libraries, EA installation settings and Windows installation records.\n2. Folders beside the launcher, common game locations such as Games, Westwood, Applications and Program Files, then Spotlight in your macOS home folder or Windows Search where available.\n3. Desktop, Downloads, Documents and common extraction folders. The scan looks for unpacked files and does not open ZIP archives.\n\nThe search skips directory links and limits folder traversal to three levels with a separate budget for each personal folder. It can continue when an index is unavailable. Cancel any time. No search results are uploaded. When several copies are available, the guide prefers a complete installation and lets you change the selection.\n\n**More options** opens the full setup screen, including storage and MOD management. **Local files** lets you choose a profile and link or copy a source. **Download from URL** accepts a direct HTTPS link to a ZIP. Use only files you are authorized to access. The ZIP, installed game data and optional movie packs each have a separate 1 GiB limit. Keep `movies01.mix` and `movies02.mix` for RA2 and `movmd03.mix` for Yuri. For larger sets, unpack and link the folder in place.\n\nCampaign captions use `subtitle.txt` for RA2 and `subtitlemd.txt` for Yuri. Keep any loose subtitle files in the game folder. If a movie has no translation for the selected game, it plays without subtitles.\n\nThe client remembers the verified local source for offline play. It never saves the download URL. Open **遊戲資源** on the main menu or run with `--manage-assets` to switch sources, verify files or remove an import. Unlinking a folder leaves the original files in place. Imports are stored under `~/.config/rera21/game-data/packs` or `$RERA21_CONFIG_DIR/game-data/packs`.\n\nAdd `--direct` to start a skirmish without the lobby. You can also set `RERA21_ASSETS` instead of passing `--assets`. Keep the rest of your game installation available for maps, art and audio. See the [game profiles](crates/profiles/src/classic.rs) and [asset loader](crates/client-core/src/library.rs).\n\nThe skirmish lobby remembers the confirmed map, mode, player and computer slots, speed, credits, unit count and game options across launches. Each game profile and mod has its own settings. Cancelling map selection keeps the previous map. Random choices stay random.\n\n**Random maps and map management** are available in both profiles under Single Player → Skirmish → Select Map.\n\n- **Random Map** generates a field for 2–160 seats. Choose inland, islands, a continent or a river valley. Adjust climate, water, relief, trees, ore, settlements and neutral technology buildings. Adding pedestrians and vehicles also enables settlements. Each starting area has two gold fields, each with an ore source at its center. Earlier map recipes keep their original layout. Press Random Map again to reroll, or click the seed field, type a decimal seed and press Enter. Use Map confirms the selection.\n- **Save to Library** stores the generated field locally. **Export Map** writes a standalone `.map` file. Choose a new filename. Maps with more than eight starts or minerals outside the classic overlay grid require an extension-aware RERA21 client. Import them via Map Management to retain their full capacity.\n- **Map Management** opens the local folder, scans a chosen directory recursively or lists maps from an HTTPS server or JSON manifest. Filter by name, import the selection, then confirm with Use Map. Copies are deduplicated by content. Removing a copy moves it to the library’s `Trash` and leaves the source intact. Choose trusted maps because they can include custom rules.\n\nThe library uses `maps/ra2` and `maps/yuri` inside the settings directory. Both games accept `.map`, `.mpr` and local `.mmx` packs. Yuri also accepts `.yrm`. A server root defaults to `maps/manifest.json`. Use direct same-origin paths relative to the manifest directory. Each map is limited to 8 MiB. Include `bytes` and `sha256` in each entry for verification when available.\n\n```json\n{\"items\":[{\"path\":\"map/valley.map\",\"title\":\"Valley\",\"playerCount\":4}]}\n```\n\n**Start a 160-player offline skirmish.** In either game profile, open Single Player → Skirmish → Select Map → Random Map, choose 160 seats and confirm. [View the Red Alert 2 lobby](https://github.com/user-attachments/assets/df975a44-d82d-459d-8c49-9022189b74cc). The generated map starts with 20 teams of eight. Existing maps keep their own capacity. Scroll through the roster or enter a seat number and press Enter. Select or lock seats before applying a batch edit, or undo the last batch. The first 30 colors are named. Other swatches show `#RRGGBB`.\n\nAppend `--map rmg-v3-160-13-0111000.rmg --seed 71 --direct` to the desktop command to reproduce an opening with map seed 13 and match seed 71. Online session validation currently accepts up to 12 seats including AI. Public matchmaking is still in development.\n\nLoading a saved game leaves your usual lobby settings intact. Launching with `--map` or `--campaign` keeps lobby edits for that session only. An explicit `--speed` takes precedence over the saved speed, even "
+    },
+    "brief": {
+      "summary": "RERA21 是用 Rust 编写的开源红警即时战略游戏引擎。",
+      "problem": "让玩家使用自有游戏文件，在 macOS 上体验红警2及《尤里的复仇》。",
+      "highlights": [
+        "可以游玩两版游戏的全部38个战役关卡。",
+        "可以在随机地图上与最多159个电脑对手进行离线对战。",
+        "可以在两个游戏模式之间切换，体验遭遇战。"
+      ],
+      "target_users": [
+        "红警系列玩家",
+        "即时战略游戏爱好者",
+        "游戏引擎开发者"
+      ],
+      "why_trending": "本周首次收录，已有153颗 Star，项目近期仍有更新。",
+      "caveat": "需自备有权使用的游戏文件，联机功能仍在完善。",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "ra2web/RERA21",
+      "score": 65,
+      "category": "游戏开发",
+      "reason": "针对红警系列的开源即时战略引擎",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 100,
+      "ranking_score": 47.5,
+      "direct_use": "玩家可使用自己的游戏文件在 macOS 上运行红警系列遭遇战。",
+      "evidence": "Open-source Rust RTS engine for Command & Conquer: Red Alert 2 (RA2) and Yuri’s Revenge (YR). Play skirmishes on macOS with your own game files."
+    }
+  }
+]
