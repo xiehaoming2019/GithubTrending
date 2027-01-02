@@ -1,0 +1,574 @@
+[
+  {
+    "repository": {
+      "rank": 14,
+      "full_name": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+      "language": "Python",
+      "total_stars": 6051,
+      "forks": 531,
+      "stars_today": 177,
+      "source": "trending",
+      "history_label": "本周首次收录",
+      "star_gain": 177
+    },
+    "details": {
+      "topics": [
+        "agent-evaluation",
+        "agent-plugins",
+        "agent-security",
+        "agent-skills",
+        "agentic-ai",
+        "ai-agents",
+        "benchmark",
+        "ci-templates",
+        "claude-code",
+        "codex",
+        "evaluation",
+        "github-actions",
+        "harbor-framework",
+        "harness",
+        "plugin",
+        "plugin-evaluation",
+        "security-scanner",
+        "skill-evaluation",
+        "skill-evaluator",
+        "skills"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-06-24T02:32:26Z",
+      "updated_at": "2027-01-02T06:49:33Z",
+      "pushed_at": "2027-01-02T06:05:58Z",
+      "open_issues": 41,
+      "homepage": "https://docs.nvidia.com/skills/skillevaluator/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n# ![SkillEvaluator](https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ad2815fe78c045db91d230681d32863698da08cf/docs/assets/skillevaluator-wordmark.svg)\n\n<h4>Evaluate and improve AI agent skills and plugins: quality, security, overlap, compatibility, and real impact across agents</h4>\n\n[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)\n[![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/)\n[![PyPI](https://img.shields.io/pypi/v/skillevaluator.svg?label=PyPI)](https://pypi.org/project/skillevaluator/)\n[![Reusable CI templates](https://img.shields.io/badge/Reusable%20CI-templates-blue.svg)](https://docs.nvidia.com/skills/skillevaluator/repository-integration#copy-a-template)\n[![Documentation](https://img.shields.io/badge/Documentation-docs.nvidia.com-blue.svg)](https://docs.nvidia.com/skills/skillevaluator/)\n[![Paper](https://img.shields.io/badge/arXiv-2608.20614-b31b1b.svg)](https://arxiv.org/abs/2608.20614)\n[![Blog](https://img.shields.io/badge/Blog-NVIDIA%20Developer-76B900.svg)](https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/)\n[![Stars](https://img.shields.io/github/stars/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/stargazers)\n[![Forks](https://img.shields.io/github/forks/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/forks)\n\n</div>\n\n> 📺 **Livestream:** [Ask the Experts: Evaluating Agent Skills](https://www.youtube.com/watch?v=4rI0zATFxYI)\n\nSkillEvaluator checks AI agent skills and plugins, and measures a skill's effect\non task results: start with quality checks, then compare runs with and without a skill.\n\nThe [CI template](https://docs.nvidia.com/skills/skillevaluator/repository-integration)\nautomates skill quality and security checks before merge without maintaining evaluation code.\n\nAgent skills are folders of instructions and supporting files defined by the\n[Agent Skills specification](https://agentskills.io/). SkillEvaluator is part of\nthe [NVIDIA Verified Skills pipeline](https://github.com/NVIDIA/skills).\n\n## Skill Validator Demo\n\n[Watch on GitHub](https://github.com/NVIDIA/SkillEvaluator#skill-validator-demo).\n\nhttps://github.com/user-attachments/assets/9836b961-b3a1-4ed4-a435-0b94fd8b1153\n\n## Get started\n\nInstall the CLI in a Python 3.12–3.14 environment:\n\n```bash\npip install skillevaluator\n```\n\n<details><summary>Or use uv</summary>\n\n```bash\nuv tool install --python 3.13 skillevaluator\n```\n\n</details>\n\nFor uv setup or direct GitHub source installation, see\n[Installation](https://docs.nvidia.com/skills/skillevaluator/installation).\n\nThen check skills from your terminal, CI, or agent:\n\n<table><tbody><tr valign=\"top\">\n<td width=\"33%\">\n\n<p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-cli.svg\" width=\"250\" alt=\"Run the CLI directly\"></p>\n\nRun checks backed by **500+ static rules and detection patterns**, without an\nLLM key. Complete [scanner setup](https://docs.nvidia.com/skills/skillevaluator/installation-options#system-tools)\nfor full coverage:\n\n```bash\nskillevaluator validate \\\n  ./my-skill --tiers 1\n```\n\n<details><summary>Run all three tiers</summary>\n\nAfter [all-tier setup with NVIDIA Build](#run-all-three-tiers-with-a-free-nvidia-build-key),\nremove `--tiers 1` to add deduplication and live agent evaluation to measure\nskill lift:\n\n```bash\nskillevaluator validate \\\n  ./my-skill\n```\n\n</details>\n\n</td>\n<td width=\"33%\">\n\n<p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-ci.svg\" width=\"250\" alt=\"Add it to your repo via CI\"></p>\n\nCheck every skill change. Run in your GitHub repo to open a setup PR:\n\n```bash\nskillevaluator ci init\n```\n\n**Start here:** [Guided setup for GitHub and GitLab](#bring-skill-evaluation-to-your-repository).\n\n</td>\n<td width=\"33%\">\n\n<p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-agent.svg\" width=\"250\" alt=\"Wire it to your agent\"></p>\n\nAdd the skill to Claude Code, Codex or another agent:\n\n```bash\nnpx skills add \\\n  NVIDIA/SkillEvaluator\n```\n\nThen ask: *\"Is my skill any good?\"*\nSee the [agent guide](https://docs.nvidia.com/skills/skillevaluator/agent-skill).\n\n</td>\n</tr></tbody></table>\n\n### ⚡ [Harness check](https://docs.nvidia.com/skills/skillevaluator/harness-check): will your agent load your skill?\n\n🔑 **No API key** · 🤖 **No agent run**\n\n```bash\nskillevaluator harness-check ./my-skill\n```\n\nIllustrative summary of versioned profiles. Full output can include notes and schema diagnostics.\n\n```text\n╭─ Harness compatibility · my-skill ──────────────────────────────────────────────────────╮\n│  ⚠️ codex        degraded    Description cut to 1,021 chars + '...' in the skill list   │\n│  ❌ claude-code  not loaded  .agents/skills is not scanned                              │\n│  ✅ opencode     loads                                                                  │\n│  ✅ hermes       loads                                                                  │\n│  ✅ openclaw     loads                                                                  │\n│  ❌ copilot-cli  not loaded  description is 1,028 UTF-16 units, 4 over the 1,024 limit  │\n╰────────────────────────────────────────────────────────────────── ❌ 2 of 6 not loaded ─╯\n```\n\n`skillevaluator validate` includes Harness Check in Tier 1 alongside **quality,\nschema, version, PII, license, Unicode and script linting**. Security and code\nintegrity checks use **SkillSpector, Gitleaks, Bandit and optional Semgrep**.\n[See all Tier 1 checks](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#the-checks);\nuse `--tiers 1` to run only this tier.\n\n🧪 **Ready to go deeper?** Try a\n[live agent evaluation](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation) (Tier 3).\n\n## Quickstart\n\n### Check your skill without a key\n\n```bash\nskillevaluator quality-check ./my-skill\n```\n\nNo API key, scanner, GPU or Docker is needed. It prints a score out of 100 with a\ngrade and the findings behind it; the passing threshold defaults to 70. This is\nstatic quality only; publication evidence stays `INCOMPLETE`. Security and agent impact need additional checks. See the\n[keyless walkthrough](docs/quickstart.mdx#run-without-an-llm).\n\nNo skill yet? Clone the repository and use the bundled\n`src/skillevaluator/tier3/reference_skills/text-analyzer`. Scores can differ by release.\n\n### Run all three tiers with a free NVIDIA Build key\n\nEligible NVIDIA Developer Program members can use NVIDIA-hosted endpoints for\n**free prototyping**, subject to [access terms and rate limits](https://docs.api.nvidia.com/nim/docs/product).\n\n1. Sign in at [build.nvidia.com](https://build.nvidia.com/) and complete enrollment.\n2. Open a model page, select **Get API Key**, and generate your key.\n3. Complete [scanner setup](docs/installation-options.mdx#system-tools), start Docker, and [prepare a reviewed dataset](docs/prepare-dataset.mdx). Install every tier, set the provider and key, then validate:\n\n```bash\npython -m pip install \"skillevaluator[all]>=1.4.0\"\nexport SKILL_EVAL_LLM_PROVIDER=nv_build\nexport NVIDIA_API_KEY='nvapi-...'\nskillevaluator validate ./my-skill\n```\n\n`validate` runs all three tiers. Add `--llm` for Tier 1 model checks.\nFor uv or GitHub, use the matching\n[all-tier install](https://docs.nvidia.com/skills/skillevaluator/installation#all-tiers).\nTier 3 uses Docker by default. Use `--tiers 1,2` to skip it. See\n[Run the combined pipeline](#run-the-combined-pipeline), the\n[Build walkthrough](docs/quickstart.mdx#use-nvidia-build) and [provider configuration](docs/configuration.mdx).\n\n## Bring skill evaluation to your repository\n\n> **Start here: [Repository integration guide](https://docs.nvidia.com/skills/skillevaluator/repository-integration)**,\n> install to first passing check on GitHub or GitLab. Below is the summary.\n\n**Minimal setup. No evaluation code to write or maintain.** Choose your skill\nfolders and thresholds to get automated validation, security scanning and\ndownloadable reports for changed skills in GitHub or GitLab.\n\n**[11 CI checks](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#the-checks) backed by 500+ static rules and detection patterns:**\nquality, schema, version, PII, license, Unicode, script linting,\n[Harness Check](https://docs.nvidia.com/skills/skillevaluator/harness-check),\nsecurity, code integrity and dependency auditing.<br>\n**Scanners:** [SkillSpector](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#security--vulnerability-scanning),\n[Gitleaks, Bandit and Semgrep](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#code-integrity--code-risk-secrets-and-hygiene),\nand [pip-audit](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#dependency--cve-audit-opt-in).\n\n**GitHub guided setup:** after [installing the CLI](#get-started), run inside\nyour checked-out repository:\n\n```bash\nskillevaluator ci init\n```\n\nChoose checks and optional hosted feedback, then review the setup PR.\n[CLI setup guide](https://docs.nvidia.com/skills/skillevaluator/cli-onboarding).\n\n**Manual setup (no CLI):** copy a filled-in template from [CI templates](ci/bundles/README.md).\n\n| Your repository | Ready-to-use template | Copy destination |\n| --- | --- | --- |\n| GitHub | [Skill checks](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/skill-checks.yml) | `.github/workflows/skill-checks.yml` |\n| GitLab | [Skill checks](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/gitlab-skill-checks.yml) | `.gitlab-ci.yml`, or merge into your existing pipeline |\n| GitHub PR comments without hosting | [Optional comments](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/comment-skill-checks.yml) | [Setup for pinned and stable scans](https://docs.nvidia.com/skills/skillevaluator/github-actions#enable-pr-comments) |\n| GitHub hosted reports and PR comments | [Optional publisher](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/publish-skill-reports.yml) | Second workflow; complete [publisher setup](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/README.md#one-time-publisher-setup) |\n\nPick one optional feedback workflow. These run Tier 1 checks without a model\nkey; [all-tier CI setup](https://docs.nvidia.com/skills/skillevaluator/advanced-ci)\nadds deduplication and live agent evaluation.\n\nAlso: [template reference](ci/templates/README.md) and [report examples](ci/examples/README.md).\n\n## Three-tier overview\n\n![Three-tier pipeline: skill, validation, deduplication, live evaluation, reports](https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ad2815fe78c045db91d230681d32863698da08cf/docs/assets/three-tier-overview.svg)\n\nEach tier is independent. Use the [all-tier installation](https://docs.nvidia.com/skills/skillevaluator/installation#all-tiers) for all three:\n\n| Tier | Question | Example after setup | Additional setup |\n| --- | --- | --- | --- |\n| Tier 1: Validation | Is the skill safe, well-formed and [harness-compatible](docs/tier1-reference.mdx#the-checks)? | `skillevaluator tier1 ./my-skill --no-llm` | External scanners for full static coverage; a provider and model clients enable LLM checks |\n| Tier 1: Harness Check | Will the agent load the skill? | `skillevaluator harness-check ./my-skill` | No API key or agent run |\n| Tier 2: Deduplication | Does guidance repeat or overlap? | `skillevaluator tier2 ./my-skill` | Embeddings and chat; add `--catalog ./skill-catalog.json` for inter-skill comparison |\n| Tier 3: Live Agent Evaluation | Does the skill help the agent? | `skillevaluator tier3 ./my-skill` | Provider access, a supported agent, and a running sandbox (Docker by default) |\n\nPrepare [scanners](docs/installation-options.mdx#system-tools) for your "
+    },
+    "brief": {
+      "summary": "SkillEvaluator 用于评估 AI 智能体技能和插件。",
+      "problem": "帮助开发者检查技能质量与安全性，并评估技能对任务结果的影响。",
+      "highlights": [
+        "可以检查技能的质量、安全问题和加载兼容性",
+        "可以比较智能体使用技能前后的任务表现",
+        "可以用 CI 模板在代码合并前自动检查技能变更"
+      ],
+      "target_users": [
+        "智能体技能开发者",
+        "插件维护者",
+        "AI 工具团队"
+      ],
+      "why_trending": "今日新增 177 个 Star，本周首次收录。",
+      "caveat": "完整评估需额外配置扫描工具、模型服务和 Docker。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "NVIDIA/SkillEvaluator",
+      "score": 90,
+      "category": "Harness / Jev",
+      "reason": "评测技能对智能体行为的实际影响",
+      "generated_by_ai": true,
+      "velocity_score": 68,
+      "freshness_score": 40,
+      "ranking_score": 68.0,
+      "direct_use": "智能体开发者可评估技能和插件的质量、兼容性及实际效果。",
+      "evidence": "Evaluate and improve AI agent skills and plugins: quality, security, overlap, compatibility, and real impact across agents"
+    }
+  },
+  {
+    "repository": {
+      "rank": 5,
+      "full_name": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
+      "language": "Rust",
+      "total_stars": 20147,
+      "forks": 1633,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 264
+    },
+    "details": {
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "license_name": "",
+      "created_at": "2026-09-03T14:33:38Z",
+      "updated_at": "2027-01-02T06:37:38Z",
+      "pushed_at": "2027-01-02T06:50:03Z",
+      "open_issues": 19,
+      "homepage": "https://kajisho5.github.io/ffmpeg-skill/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<p align=\"center\">\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/\"><img src=\"brand/hero.webp\" width=\"960\" alt=\"ffmpeg-skill 5. Say what should change. Video editing for AI agents. A harbour at night, and on the wet stone a 5 made of 120 sheets of clear glass, one behind the other, the way a video is a stack of frames. A green laser runs through all of them.\"></a>\n</p>\n\n<h1 align=\"center\">Video editing for your AI agent</h1>\n\n<p align=\"center\">\n  You say what should change. One command makes it, in one encode, and checks the file it wrote.<br>\n  <sub>Built-in editing runs locally with FFmpeg · no account or API key required</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\"><img src=\"https://img.shields.io/npm/v/ffmpeg-skill?color=07111C&labelColor=07111C&label=npm\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\"><img src=\"https://img.shields.io/npm/dm/ffmpeg-skill?color=07111C&labelColor=07111C\" alt=\"npm downloads per month\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-07111C?labelColor=07111C\" alt=\"MIT license\"></a>\n  <a href=\"https://github.com/sponsors/kajisho5\"><img src=\"https://img.shields.io/badge/sponsor-%E2%99%A5-07111C?labelColor=07111C&logo=githubsponsors&logoColor=2CE683\" alt=\"Sponsor\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/211415\"><img src=\"https://trendshift.io/api/badge/repositories/211415\" alt=\"kajisho5/ffmpeg-skill on Trendshift: GitHub Trending, repository of the day\" width=\"200\" height=\"44\"></a>\n  &nbsp;\n  <a href=\"https://www.star-history.com/kajisho5/ffmpeg-skill\"><img src=\"https://api.star-history.com/badge?repo=kajisho5/ffmpeg-skill&type=rank\" alt=\"Star History: global rank among GitHub repositories\" height=\"44\"></a>\n</p>\n\n<p align=\"center\"><b>English</b> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.zh-CN.md\">简体中文</a> · <a href=\"README.ko.md\">한국어</a> · <a href=\"README.pt-BR.md\">Português</a></p>\n\nUse Node.js 18 or later for `npx`. The standalone program needs no Node.js for basic edits.\n**Before opening untrusted media**, even with `ffprobe`, [isolate the job](SECURITY.md#untrusted-uploads).\nYour own recordings need no isolation. The skill does not start a sandbox. Review the [privacy notes](PRIVACY.md) before using\nexternal workers, renderer projects or a hosted agent.\n\n```bash\nnpx ffmpeg-skill setup\n```\n\nIt puts the skill where the agents on your machine look for it (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot,\nOpenCode, Muse Code), and gets FFmpeg when it is missing. Then ask your agent for what you want. Another agent that\nreads skills: `npx ffmpeg-skill setup --dir ITS_FOLDER_OF_SKILLS`.\n\nTo caption what is said, and to take the ums out, it needs something to listen with. Once, choose one:\n\n- **Whisper small**, which runs on your machine, without Python: `npx ffmpeg-skill setup speech` (250 MB)\n- **any listener you like**, whisper.cpp, faster-whisper or Parakeet for one: [one setting](docs/listeners.md)\n\nEverything else works without it.\n\n**A new version:** `ffmpeg-skill update`, or ask your agent to do it. The program and its instructions change together or not at\nall, `update --rollback` goes back, and `update --auto on` lets it do so by itself, about once a day, when ffmpeg-skill is used. That is off until you turn\nit on, and it never happens in CI or where `FFMPEG_SKILL_ROOTS` limits the folders.\n\n<details>\n<summary>For an app without a shell: the same as an MCP server</summary>\n\n```json\n{\"mcpServers\": {\"ffmpeg-skill\": {\n  \"command\": \"npx\", \"args\": [\"-y\", \"ffmpeg-skill\", \"mcp\"],\n  \"env\": {\"FFMPEG_SKILL_ROOTS\": \"/Users/me/Movies\"}}}}\n```\n\nFour tools (`edit`, `make_short`, `look`, `tool`), under 1,000 tokens for the whole list. `FFMPEG_SKILL_ROOTS` names the\nfolders it may read and write; leave it out to allow all.\n\n</details>\n\n## New in 5.6\n\n[Cut between two speakers](docs/interview.md) using approved screen positions and a turn list\nor a saved diarization result. Preview the switches before rendering. Use `--caption-clock source`\nfor a subtitle file timed to several original clips. The [command lookup](docs/legacy-commands.md)\nshows which older workflows still need their original tools.\n\nChoose the opening from one take and the answer from another. Compare repeated lines in the transcript,\ntime a title to a word and check every join in the finished video. The [local takes workflow](docs/takes.md)\nbrings the editing steps of video-use into the Rust program.\n\n**My 19 separate skills are in this one now.** I used to publish subtitles, colour, sound, transcription, thumbnails, delivery checks\nand the rest as a repository each. [Many of their operations are built in here](docs/changes-5.6.md#the-19-skills), so one installation covers\ncamera matching, audio reference matching, subtitle layout, OTIO exchange and more. [Which command became which, and what still needs its own skill](docs/legacy-commands.md).\nRun `ffmpeg-skill contract --json` to see what is available. External models and renderers are optional.\n\n## You say it, it is done\n\nLeft of the green line is what you have. Right of it is what you get.\n\n<table>\n<tr><td width=\"50%\"><img src=\"brand/example-1.jpg\" alt=\"\"><br><b>“Cut the pauses, make it vertical, add captions.”</b></td><td width=\"50%\"><img src=\"brand/example-2.jpg\" alt=\"\"><br><b>“Put her in front of the harbour.”</b></td></tr>\n<tr><td width=\"50%\"><img src=\"brand/example-3.jpg\" alt=\"\"><br><b>“It looks grey. Give it some colour.”</b></td><td width=\"50%\"><img src=\"brand/example-4.jpg\" alt=\"\"><br><b>“Make one film of these, and call it The boat.”</b></td></tr>\n</table>\n\nFor the first one your agent makes one call:\n\n```bash\nffmpeg-skill make short talk.mp4 --title \"Say what should change\"\n```\n\nand reads the answer:\n\n```\ntalk_short.mp4\n1080x1920, 5.6 s, all 7 checks passed\ntook out 7.4 of 13.0 s: 5 ums and the pauses\nface in the frame in 28 of 28 looks\n2 captions from whisper small\ntitle over the first seconds\nloudness -14.1 LUFS\nbefore and after: talk_short.png\n```\n\n<p><img src=\"brand/short.png\" alt=\"The picture written beside the clip. Before: a wide shot, 1280×720, 13.0 s, with the part that was kept outlined in yellow. After: two upright moments, 1080×1920, 5.6 s, with the word being said in yellow. Under them a bar of what was kept and what was taken out.\"></p>\n\nIt listened for where nobody talks, kept the speaker in an upright frame, wrote each word as it is said, set the\nloudness the apps play at, and then measured the file. That picture is written beside every clip, so you see at a\nglance what was done.\n\n## Three commands\n\n### `edit`: say what should be different\n\nAny number of wishes in one call, in any order. The picture is encoded once, however many there are.\n\n```bash\nffmpeg-skill edit talk.mp4 -o out.mp4 --from 0:15 --to 0:25 \\\n  --frame 9:16 --captions auto --logo logo.png --lufs -14\n```\n\n| You want | You add |\n|---|---|\n| a part of it, or without a part | `--from 0:10 --to 0:40` · `--last 5` · `--only 0:05-0:09,1:00-1:04` · `--cut 12-15` |\n| several clips in one | `edit a.mp4 b.mp4@5-12 -o out.mp4`, each melting into the next with `--crossfade 1` |\n| another shape, following a face (of several, the one that fills most of the picture) | `--frame 9:16` · `1:1` · `4:5`, or all of it with `--bars` or `--fit blur`; not a face but this: `--focus left` · `350,360`; from 4 s on something else: `--bars --focus right@4` · `all@4-6` |\n| it ready for a place | `--for tiktok` · `reels` · `shorts` · `x` · `linkedin` · `youtube` |\n| words on it | `--captions subs.srt` · `--captions auto` · `--title \"...\"` · `--text \"ANNA@1-4\"` · `--text-vertical` · `--logo logo.png --logo-size 10%` |\n| somebody out of a green screen | `--behind harbour.mp4`, or a photo |\n| other sound | `--lufs -14` · `--clean` (hum and noise out) · `--music song.mp3` · `--audio new.wav` · `--gain 6` · `--sound-delay 0.2` · `--mute` |\n| no pauses, no ums, another speed, fades | `--no-pauses` · `--no-ums` · `--trim` (silence at the ends) · `--speed 2` · `--fade 1` |\n| other light | `--brightness +10%` · `--contrast +10%` · `--saturation -20%` · `--grayscale` |\n| chapters and tags | `--chapters \"0:00 Intro, 0:20 Talk\"` · `--tag artist=Anna` · `--no-tags` |\n| a small file | `--max-mb 10` · `--smaller` · `--size 720p` |\n| something that is not a video | `-o clip.gif` · `-o sound.mp3` · `-o frame.jpg --at 4` · `-o talk.srt` (what is said) |\n\n`ffmpeg-skill edit --help` has all of them.\n\nTo find something in a long video, `ffmpeg-skill look talk.mp4 --strip` puts all of it into one picture and names the moments at\nwhich something changes. `look talk.mp4 --lines talk.srt` shows what is seen while each line is said, with the words under it.\n\nTo finish the captions in another editor, `ffmpeg-skill caption talk.mp4 --srt talk.srt --captions-only` writes them alone, on\nnothing (`.mov`, `.webm`) or on a green screen (`--captions-only green`). If you have the script that was read out, `caption\ntalk.mp4 --script talk.txt` spells them as it does and times them by the voice. Where one of the two\nsays \"not\" and the other does not, the captions follow the voice and the place is named. `--spoken-only` leaves out every word of the script that nobody said. `--write-words words.json` keeps the whole comparison, word by word.\n`ffmpeg-skill make short talk.mp4 --script talk.txt` does it for a short, and where a line was said twice only the last take stays.\n\nFor a song, `ffmpeg-skill caption song.mp4 --lyrics words.txt --karaoke` lights up its words **letter by letter as they are sung**\n(English word by word). The voice is taken out of the music for it, on your machine; `--animate beat` lets the letters swell with the music, and lines that\nmay be at a wrong time are named. `ffmpeg-skill setup lyrics` fetches the models once (445 MB). [How exact it is](docs/lyrics.md).\n\nBefore a video goes out, `ffmpeg-skill redact talk.mp4 --faces` covers every face and follows it, and writes a picture of what\nwas hidden to look over. `--list-faces` shows them with numbers, `--except 2` leaves that one. `--words \"Ann Example, 090\"`\nputs a beep over these words, and `--captions talk.srt` writes the subtitles again without them. A face from behind, in\nprofile or half covered, and a word the speech model hears as another one, can be missed: look and listen before you publish.\n\n### `make short`: a talk becomes a clip\n\nToo long for the place? It writes nothing, lists the sentences by number, and your agent picks the ones worth keeping:\n\n```\n$ ffmpeg-skill make short talk.mp4 --max-seconds 8\n1 (1.7 s) Hey, hello there.\n2 (1.6 s) Well, good morning.\n3 (1.5 s) Hope you're having a good day.\n4 (3.2 s) Artificial intelligence is changing how we work with video.\n5 (2.7 s) Today, we'll look at three practical examples.\n6 (5.4 s) The first thing that matters is looking closely at your footage.\nwithout its pauses this is 20.7 s and may be 8 s: name the sentences to keep\nffmpeg-skill make short talk.mp4 --keep NUMBERS\n```\n\nCaptions come from what is said, in the language it is said in. That needs a speech model on your machine, once:\n`ffmpeg-skill setup speech` (250 MB). Without one you still get the clip, and are told what is missing.\nWould you rather have whisper.cpp, faster-whisper or Parakeet listen? [One setting](docs/listeners.md) plugs any of them in.\n\n### `review`: do it by hand, or have the last word\n\n```bash\nffmpeg-skill review talk.mp4\n```\n\n<p><img src=\"brand/review.jpg\" alt=\"The editor in the browser: the words on the left with one struck out, the upright picture with its caption in the middle, captions, title, pauses, framing and loudness on the right, and the timeline below with the kept stretches outlined in yellow.\"></p>\n\nIt opens in your browser. Strike a word and the picture is cut there; type a title, drag the frame, pick a colour, and\nsee it at once. **Make it** writes the file with no agent and no tokens. For a review copy, add `--page --json` to `make "
+    },
+    "brief": {
+      "summary": "让 AI 助手用本地 FFmpeg 剪辑视频并检查成品。",
+      "problem": "减少手动编写视频剪辑命令的工作。",
+      "highlights": [
+        "可以剪掉讲话停顿并制作竖屏短片",
+        "可以为视频添加字幕、标题和标志",
+        "可以合并片段、调整音量并检查输出文件"
+      ],
+      "target_users": [
+        "视频创作者",
+        "AI 编程助手用户"
+      ],
+      "why_trending": "本周首次收录，总 Star 超过 2 万，项目近期有更新。",
+      "caveat": "自动字幕和去除语气词需要另行配置语音识别工具。",
+      "category": "视频剪辑",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "kajisho5/ffmpeg-skill",
+      "score": 95,
+      "category": "视频剪辑",
+      "reason": "通过智能体和本地 FFmpeg 剪辑视频",
+      "generated_by_ai": true,
+      "velocity_score": 73,
+      "freshness_score": 40,
+      "ranking_score": 71.8,
+      "direct_use": "创作者可通过 Claude Code 等智能体发出指令，在本机剪辑视频并检查结果。",
+      "evidence": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file."
+    }
+  },
+  {
+    "repository": {
+      "rank": 16,
+      "full_name": "Cloud2333/MBAACC-Story-All-In-One",
+      "url": "https://github.com/Cloud2333/MBAACC-Story-All-In-One",
+      "description": "Complete Melty Blood story collection, live 7-language (JP/EN/ZH/KO/RU/FR/ES) expansion, Custom Online rollback netplay, Gallery, Training tools & extra modes for Steam MELTY BLOOD Actress Again Current Code",
+      "language": "C++",
+      "total_stars": 22,
+      "forks": 0,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "game-mod",
+        "localization",
+        "mbaacc",
+        "melty-blood",
+        "multilingual",
+        "type-moon",
+        "visual-novel"
+      ],
+      "license_name": "",
+      "created_at": "2026-12-24T07:31:03Z",
+      "updated_at": "2027-01-01T17:54:41Z",
+      "pushed_at": "2027-01-02T06:43:53Z",
+      "open_issues": 0,
+      "homepage": "",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n![MBAACC Story All-in-One — VER. Hologram Summer, Night ON THE BLOOD LIAR](docs/images/banner.jpg)\n\n# MBAACC Story All-in-One\n\n### `VER. Hologram Summer, Night ON THE BLOOD LIAR`\n\n**Complete *Melty Blood* Story Collection, Live 7-Language Expansion (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`), Custom Online Rollback Netplay, Gallery & Extra Modes for Steam *MELTY BLOOD Actress Again Current Code***\n\n[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Русский](README.ru.md) | [Français](README.fr.md) | [Español](README.es.md)\n\n</div>\n\n> [!NOTE]\n> **100% AI Personal Project:** This is a personal project, not a community project. Everything here—including code and translations—was built 100% with AI. If you dislike AI-made projects, feel free to skip it. People who know nothing will just call it AI slop anyway, so it is much easier to tell them to get lost up front—that is why this notice is here.<br>\n> **100% AI 个人项目说明：** 本项目为个人项目，并非社区项目，全部代码与翻译均为 100% AI 制作。对 AI 反感者请直接忽略。反正什么都不懂的人只会说 AI 垃圾，还不如早点让这些人滚蛋更方便些，所以特地标注这些说明。<br>\n> **100% AI 個人プロジェクトについて：** 本プロジェクトはコミュニティプロジェクトではなく個人制作のプロジェクトであり、コードおよび翻訳を含め 100% AI で制作されています。AI 制作物に抵抗のある方はご遠慮ください。どうせ何もわかっていない人は「AIはゴミ」と言うだけなので、そういう人には最初からとっとと消えてもらった方が手っ取り早いため、わざわざこの注意書きを載せています。<br>\n> **100% AI 개인 프로젝트 안내:** 본 프로젝트는 커뮤니티 프로젝트가 아닌 개인 프로젝트이며, 코드와 번역을 포함한 모든 요소가 100% AI로 제작되었습니다. AI 제작물에 거부감이 있으신 분은 그대로 지나가 주세요. 어차피 아무것도 모르는 사람들은 AI 쓰레기라고만 할 테니, 그런 분들은 처음부터 꺼져 달라고 못 박아 두는 편이 훨씬 편해서 굳이 이 안내문을 적어 둡니다.<br>\n> **Личный проект, на 100% созданный с помощью ИИ:** Это личный, а не фанатско-сообщественный проект — весь код и все переводы на 100% сделаны с помощью ИИ. Если вам не нравятся проекты, сделанные с ИИ, просто проходите мимо. Те, кто ничего не понимает, всё равно назовут это ИИ-мусором, так что куда проще сразу послать их подальше — именно для этого здесь и висит это предупреждение.<br>\n> **Projet personnel 100 % IA :** Ceci est un projet personnel, pas un projet communautaire. Tout ici — le code comme les traductions — a été réalisé à 100 % avec l'IA. Si vous n'aimez pas les projets faits par IA, passez simplement votre chemin. Les gens qui n'y connaissent rien appelleront de toute façon ça de la bouillie IA, alors autant les envoyer balader dès le départ : c'est bien plus simple, et c'est exactement pour ça que cet avertissement est là.<br>\n> **Proyecto personal 100 % IA:** Este es un proyecto personal, no un proyecto comunitario. Todo aquí —incluido el código y las traducciones— fue creado al 100 % con IA. Si no te gustan los proyectos hechos con IA, pasa de largo sin más. Quienes no saben nada lo llamarán basura de IA de todas formas, así que resulta mucho más fácil mandarlos a paseo desde el principio; por eso está aquí este aviso.\n\n<div align=\"center\">\n\n![MBAACC Story All-in-One — Main Menu & Story Hub](docs/images/menu_story_hub.jpg)\n\n</div>\n\n---\n\n## Overview\n\n**MBAACC Story All-in-One (`VER. Hologram Summer, Night ON THE BLOOD LIAR`)** is a non-destructive `dinput8.dll` mod for the Steam release of *MELTY BLOOD Actress Again Current Code*.\n\nWhat started as a Chinese patch has grown far beyond its original folder name (`MBAACC_CN/`). Without modifying any stock Steam executable or `.p` archive, it brings the **entire *Melty Blood* story lineup** into MBAACC's in-game **Story** menu—original Visual Novel, *Re-ACT*, *Act Cadenza Ver.B*, PS2 *Actress Again* Boss Rush, MBAACC Arcade, Drama CDs & *Back Alley Radio*, and *Heroine12: Back Alley Satsuki — The Twelve Palaces of Heroines*—together with **instant 7-language switching (`Japanese` / `English` / `Simplified Chinese` / `Korean` / `Russian` / `French` / `Spanish`, defaulting to Japanese on first launch)**, **Custom Online** rollback netplay, a **Special / Gallery** museum, **Training Display** tools (Dual Input, Hitbox Viewer, Frame Meter), **System Voices**, **MBAC Ver.B seasonal date Easter eggs**, Borderless Fullscreen, and extra battle modes.\n\n> **Why is the runtime folder still `MBAACC_CN/`?** Kept solely for backward compatibility with existing installs and saves (`MBAACC_CN/Saves/`).\n\n---\n\n## Screenshots\n\n### Options — Live 7-Language Switching, System Voice & Borderless Fullscreen (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)\n![](docs/images/options_7lang.jpg)\n\n### Custom Online — Rollback Netplay Entry & Match Lobby\n![](docs/images/modes_custom_online.jpg)\n\n### Special & Gallery — Movies, Music, Artwork, Endings & Win Quote Player\n![](docs/images/modes_special_gallery.jpg)\n\n### Arcade Editions\n\n#### Re-ACT / Act Cadenza Ver.B / AA Boss Rush (`ZH` / `KO` / `RU`)\n![](docs/images/arcade_editions.jpg)\n\n#### Actress Again Boss Rush (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)\n![](docs/images/arcade_boss_rush.jpg)\n\n### Story & Extra Modes\n\n#### MELTY BLOOD Story — Original Visual Novel (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)\n![](docs/images/story_vn.jpg)\n\n#### Drama CD (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)\n![](docs/images/story_drama.jpg)\n\n#### Back-Alley Radio (`JP` / `EN` / `ZH` / `KO` / `RU`)\n![](docs/images/story_radio.jpg)\n\n#### Heroine12: Back Alley Satsuki — The Twelve Palaces of Heroines (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)\n![](docs/images/story_heroine12.jpg)\n\n### Battle & Survival Modes\n\n#### 2v2 Tag Battle, 2v2 Team Battle & VS Screen\n![](docs/images/modes_battle.jpg)\n\n#### Survival Mode\n![](docs/images/modes_survival.jpg)\n\n### Localized CG & Artwork Comparisons (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)\n\n#### Original Visual Novel — Localized Scene & Chapter Cards\n![](docs/images/cg_vn_localized.jpg)\n\n#### Heroine12 — Localized Character CGs & End Cards\n![](docs/images/cg_heroine12_localized.jpg)\n\n---\n\n## What's Included\n\n### 1. Live 7-Language Switching, System Voice & Display QOL\n- **7 Languages (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)**: Switch instantly in `OPTIONS → SELECT LANGUAGE` without restarting, with unified native `DBGFNT02` arcade typography for English/Japanese menus and natural bold-italic atlases across all localized UIs. Saved in `System\\_App.ini` (`[System] Language=0` JP, `1` EN, `2` ZH, `3` KO, `4` RU, `5` FR, `6` ES; **defaults to Japanese on first launch**). Original Japanese voices remain untouched.\n- **Borderless Fullscreen**: Available under `OPTIONS → SCREEN MODE` (`BORDERLESS` + `CHANGE SCREEN`), or press `Alt+Enter` to toggle (`System\\_App.ini` `Borderless=1/0`).\n- **System Voice (`OPTIONS → SYSTEM VOICE`)**: Full built-in character announcer roster plus hot-loadable custom voice packs placed under `MBAACC_CN\\Voices\\`.\n- **MBAC Ver.B Seasonal Date Easter Eggs**: Ported from *Act Cadenza Ver.B* PC onto the main menu, automatically avoiding menu text and the Information bar:\n  - **Christmas (Dec 24–25)**: Christmas illustration + authentic falling snow particles.\n  - **New Year (Jan 1–3)**: New Year illustration (including a `1/32` rare hidden variant) + top `迎春` fan ornament.\n  - **September Birthday (Sep 9–30)**: Special birthday illustration.\n\n### 2. Seven Complete Modes Under `STORY`\n1. **MELTY BLOOD Story (Original Visual Novel + Re-ACT Story)** — Full 59-chapter visual novel (6,728 nodes, branching choices, 20 bad endings, 8 endings, 29 integrated native battles) with 20 manual + 2 auto saves, read-skip, backlog, auto-play, and 7-language localized CGs/cards.\n2. **MELTY BLOOD Re-ACT Arcade** — All 19 routes and 18 voiced endings with synchronized 7-language subtitles.\n3. **MELTY BLOOD Act Cadenza Ver.B Arcade** — All 26 routes, restored EX bosses (`damien`, `g_chaos`), 17 variant stages, authentic BGM, and OP movies.\n4. **Actress Again Boss Rush** — PS2 Boss Rush (2 routes / 8 battles + hidden challenger *Archetype: Earth*), 7-language cutscenes, and persistent clear progress.\n5. **MBAACC Original Arcade** — Stock Steam Japanese & English preserved alongside full Simplified Chinese, Korean, Russian, French, and Spanish scripts, move lists, and bitmap font banks.\n6. **Drama CDs & Back Alley Radio** — Both official Drama CDs (*Back Alley Pyramid Night*, 10 tracks; *Ladies in the Water*, 9 tracks) and 2 HD-sourced *Back Alley Radio* broadcasts with 7-language subtitles & scrolling comments. *(MP4 video playback requires Windows Media Feature Pack.)*\n7. **Heroine12: *Back Alley Satsuki: The Twelve Palaces of Heroines*** — All 13 episodes with 7-language dialogue, localized artwork, RPG battles, preview subtitles, backlog, and save support.\n\n### 3. Custom Online, Special / Gallery, Training Tools & Extra Battle Modes\n- **Custom Online (`CUSTOM ONLINE`, Protocol `MCN1 1.7`)**: Room-code / Steam-invite lobby supporting **1v1**, **2v2 Tag**, **2v2 Team**, and **2v1 Giant Boss Raid** (Boss `2x HP`), up to **4 spectators**, selectable **Rollback / Delay** netcode with 60Hz logic catch-up, and **Auto (P2P + Relay) / Direct P2P / Steam Relay** routing with live Latency HUD.\n- **Special & Gallery (`GALLERY`)**: Cross-era archive combining opening/special movies across 5 *Melty Blood* titles, a **248-track Music Player** (with background playback across menus), **2,000+ CG / ending / character artwork** gallery, **391 story scenes**, and a **Win Quote Player** covering 2,602 entries across all 7 languages.\n- **Training Display (`Pause Menu → TRAINING DISPLAY`)**:\n  - **Dual Input (`DUAL INPUT`)**: Native-style 1P & 2P directional/button history with frame durations docked cleanly above the Frame Meter.\n  - **Hitbox Viewer (`HITBOX VIEWER`)**: Real-time collision (white), hurtbox (green), hitbox (red), throw, clash, and projectile box overlays.\n  - **Frame Meter (`FRAME METER`)**: Live Startup (`S`), Active (`A`), Recovery (`R`), Total (`T`), and Advantage (`ADV`) timeline bar for 1P & 2P.\n- **Survival Mode & Giant Attack**: PS2-style 1-round endurance mode with HP/Circuit carryover + Top 10 rankings, plus **Giant Attack** boss rush scoring mode.\n- **2v2 Tag Battle & 2v2 Team Battle**: Customizable tag bindings, partner HUD, and local replays (`v3`); 4-fighter simultaneous 2v2 Team Battle with crisp persistent character outlines, 496 localized 7-language team names, and local replays.\n- **Eclipse Style, 3 Playable Giant Bosses & Multi-Era Extras**: Playable Eclipse (`E`) style plus **G-Akiha**, **Black G666**, and **Dust of Osiris** in local VS, Tag, and Team modes; merged 3-era VS win quotes, 19 special pre-battle intro variants, and 6-track random Character Select BGM rotation.\n\n---\n\n## Player Installation (Ready-to-Play Release)\n\nYou do **not** need Python or Visual Studio to play.\n\n1. Download **`MBAACC_CN_Steam.zip`** from the [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) page.\n2. Completely exit the game. In Steam, right-click *MELTY BLOOD Actress Again Current Code* → **Manage → Browse local files** to open the folder containing `MBAA.exe`.\n3. **First-time install**: Back up any existing third-party `dinput8.dll` outside the game folder.\n4. **Upgrading from an older version**: Move the old `dinput8.dll` and the entire old `MBAACC_CN` folder outside the game folder—**keep your `MBAACC_CN\\Saves` folder** (and `MBAACC_CN\\Voices` / `Replays` if any)!\n5. Extract `MBAACC_CN_Steam.zip` directly beside `MBAA.exe`:\n   ```text\n   <Steam Game Folder>\\\n   ├── MBAA.exe\n   ├── dinput8.dll\n   └── MBAACC_CN\\\n       ├── active.json\n       ├── releases\\<rev>\\\n       ├── licenses\\\n       └── 玩家说明.txt\n   ```\n6. If upgrading, copy your backed-up `Saves` folder into `MBAACC_CN\\Saves` before launching.\n7. Launch normally from Steam (first launch defaults to Japanese; switch anytime in `OPTIONS → SELECT LANGUAGE`).\n\n- **Saves & Logs**: Saved under `MBAACC_CN\\Saves\\`; runtime logs (`MBAACC_CN\\hook.log`, etc.) auto-rotate and expire after 7 days with a strict size cap.\n- **Disable / Uninstall**: Exit the game and remove `dinput8.dll` (and optionally `MBAACC_CN\\`). None of the 11 stock Steam files are ever modified.\n\n---\n\n## Standalone Localization Editor (`MBAACC_Localization_Tool.zip`)\n\nFor translators, proofr"
+    },
+    "brief": {
+      "summary": "《月姬格斗》Steam版的剧情与功能扩展模组。",
+      "problem": "将系列剧情、语言选项和额外玩法集中到游戏中。",
+      "highlights": [
+        "可以在游戏内体验原版视觉小说和系列街机剧情",
+        "可以即时切换简中等七种语言，无需重启",
+        "可以使用联网对战和训练显示工具"
+      ],
+      "target_users": [
+        "月姬格斗玩家",
+        "格斗游戏爱好者"
+      ],
+      "why_trending": "本周首次收录，已有22颗Star，近期有代码推送。",
+      "caveat": "作者称代码和翻译均由AI制作；部分内容不支持全部七种语言。",
+      "category": "ACG 资源 / Mod",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "Cloud2333/MBAACC-Story-All-In-One",
+      "score": 85,
+      "category": "ACG 资源 / Mod",
+      "reason": "为月姬格斗游戏提供剧情与多语言扩展",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 100,
+      "ranking_score": 57.5,
+      "direct_use": "玩家可为 Steam 版游戏使用剧情合集、多语言扩展和联机等功能。",
+      "evidence": "Complete Melty Blood story collection, live 7-language (JP/EN/ZH/KO/RU/FR/ES) expansion, Custom Online rollback netplay, Gallery, Training tools & extra modes for Steam MELTY BLOOD Actress Again Current Code"
+    }
+  },
+  {
+    "repository": {
+      "rank": 13,
+      "full_name": "thalismind/comfyui-pixel-art-nodes",
+      "url": "https://github.com/thalismind/comfyui-pixel-art-nodes",
+      "description": "ComfyUI nodes for the Solstice 32 px pixel-art sprite model: sampler, tilesets, region grid, outpaint, blend, palettes.",
+      "language": "Python",
+      "total_stars": 31,
+      "forks": 3,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "comfyui",
+        "comfyui-nodes",
+        "custom-nodes",
+        "diffusion",
+        "game-assets",
+        "gamedev",
+        "onnx",
+        "palette",
+        "pixel-art",
+        "sprite-generation",
+        "sprites",
+        "text-to-image",
+        "tileset",
+        "wang-tiles"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-12-03T17:38:51Z",
+      "updated_at": "2026-12-30T09:25:00Z",
+      "pushed_at": "2027-01-02T06:44:33Z",
+      "open_issues": 0,
+      "homepage": "https://huggingface.co/ThalisAI/solstice-80m-pixel-art",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<img src=\"images/logo.png\" alt=\"Solstice logo: a gold pixel-art sun\" width=\"128\" align=\"right\">\n\n# Pixel Art Nodes for ComfyUI\n\n[![Get the Solstice 62M model on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Solstice%2062M-FFD21E?logo=huggingface)](https://huggingface.co/ThalisAI/solstice-62m-pixel-art)\n[![Get the Solstice Prism 60M text encoder on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Prism%2060M-FFD21E?logo=huggingface)](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b)\n[![Get the Solstice Prism 140M text encoder on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Prism%20140M-FFD21E?logo=huggingface)](https://huggingface.co/ThalisAI/solstice-prism-140m-t5gemma2b)\n[![Get the Solstice Tileset LoRA on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tileset%20LoRA-FFD21E?logo=huggingface)](https://huggingface.co/ThalisAI/solstice-tileset-lora)\n[![Browse all LoRAs for Solstice 62M on Hugging Face](https://img.shields.io/badge/Hugging%20Face-All%20LoRAs-FFD21E?logo=huggingface)](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art)\n[![Try the Solstice WebGPU demo on Hugging Face Spaces](https://img.shields.io/badge/Spaces-Try%20WebGPU%20demo-579ACA?logo=huggingface)](https://huggingface.co/spaces/ThalisAI/solstice-62m-webgpu)\n[![Join the Thalis AI Discord](https://img.shields.io/badge/Discord-Join%20Thalis%20AI-5865F2?logo=discord&logoColor=white)](https://discord.gg/jnnJCNwfhY)\n\nGenerate native 32×32 transparent pixel-art sprites in ComfyUI with [Solstice 62M](https://huggingface.co/ThalisAI/solstice-62m-pixel-art) or [Nyx Image 36M](https://huggingface.co/Bhoidy/nyx-image-36m). No VAE or KSampler is needed. The pack downloads the models for you, loads LoRAs, draws 16-tile terrain sets and includes sprite cleanup nodes.\n\nSolstice runs in 0.6 to 2.2 GB of GPU memory with the Solstice Prism 60M text encoder (the example workflows' measured peaks), and its LoRAs can be trained on a 4 GB card ([4 GB cards](https://huggingface.co/ThalisAI/solstice-62m-pixel-art#4-gb-cards)).\n\n## Install\n\n- **ComfyUI Manager:** search for **Pixel Art Nodes** (publisher `thalisai`) and install it. The pack is listed in the [Comfy registry](https://registry.comfy.org) as `comfyui-pixel-art-nodes`.\n- **comfy-cli:** run `comfy node install comfyui-pixel-art-nodes`.\n- **By hand:** clone this repo into `ComfyUI/custom_nodes/comfyui-pixel-art-nodes`. Then, using **ComfyUI's Python**, run `python -m pip install -r requirements.txt`:\n\n  ```sh\n  cd ComfyUI/custom_nodes\n  git clone https://github.com/thalismind/comfyui-pixel-art-nodes\n  cd comfyui-pixel-art-nodes\n  python -m pip install -r requirements.txt\n  ```\n\nFor ONNX, also install **one** of `onnxruntime` (CPU) or `onnxruntime-gpu` (NVIDIA CUDA), version 1.18 or newer (the exports are ONNX IR version 10). The `onnxruntime-gpu` build must match the CUDA version of ComfyUI's PyTorch: for example, `onnxruntime-gpu` 1.32 needs CUDA 13, and with a CUDA 12.8 PyTorch `onnxruntime-gpu==1.23.2` works. Restart ComfyUI.\n\n## Example workflows\n\nEvery example is in ComfyUI's Templates browser (Templates, then Extensions, then comfyui-pixel-art-nodes), or drag an example PNG onto the canvas to load its workflow. The images are the verified outputs, enlarged with nearest-neighbour sampling.\n\nThe Solstice examples use Solstice 62M 1.0 (d62-1224) with the ungated Solstice Prism 60M text encoder, so they need no Hugging Face login.\n\n| Solstice, Prism 60M | Solstice, T5Gemma-2b fp8 | Solstice ONNX int8, Prism 60M | Nyx |\n|:---:|:---:|:---:|:---:|\n| [![Solstice 1.0 Turbo 20-step with the Solstice Prism 60M text encoder: golden crown sprite with embedded workflow](example_workflows/prism.png)](example_workflows/prism.png) | [![Solstice 1.0 Turbo 20-step with the T5Gemma-2b fp8 text encoder (ungated): golden crown sprite with embedded workflow](example_workflows/solstice.png)](example_workflows/solstice.png) | [![Solstice 1.0 ONNX int8 with the Solstice Prism 60M text encoder: golden crown sprite with embedded workflow](example_workflows/onnx.png)](example_workflows/onnx.png) | [![Nyx native: golden crown sprite with embedded workflow](example_workflows/nyx.png)](example_workflows/nyx.png)  |\n| **VRAM: 1 GB** | **VRAM: 4 GB** | **VRAM: 1 GB** | **VRAM: 1 GB** |\n\n| LoRA | LoRA strength: none, 0.5, 1.0 | Tileset, sheet mode | Tileset, compose mode |\n|:---:|:---:|:---:|:---:|\n| [![Solstice Turbo 20-step with the Spectral LoRA: a spectral apple sprite with embedded workflow](example_workflows/lora.png)](example_workflows/lora.png) | [![Gold LoRA strength: one red mushroom drawn with no LoRA, then with the Gold LoRA at strength 0.5 and 1.0, with embedded workflow](example_workflows/lora-gold.png)](example_workflows/lora-gold.png) | [![Tileset sheet mode: grey cobblestones on green moss, the wrap-around sheet and its 16 Wang tiles, with embedded workflow](example_workflows/tileset.png)](example_workflows/tileset.png) | [![Tileset compose mode: grey cobblestones on green moss, the wrap-around sheet and its 16 Wang tiles, with embedded workflow](example_workflows/tileset-compose.png)](example_workflows/tileset-compose.png) |\n\n- **Solstice + Prism 60M, Solstice + T5Gemma-2b fp8, ONNX, Nyx:** one golden crown with each text encoder, the ONNX weights and the Nyx model, with the workflow's measured peak VRAM. Details: [example_workflows/README.md#basic-sprites](example_workflows/README.md#basic-sprites)\n- **LoRA:** the d62-1224 Turbo 20-step model with the [Spectral LoRA](https://huggingface.co/ThalisAI/solstice-spectral-lora) (trigger `spectral style`). Details: [example_workflows/README.md#lora](example_workflows/README.md#lora)\n- **LoRA strength:** one prompt and seed drawn three times: without a LoRA, and with the [Gold LoRA](https://huggingface.co/ThalisAI/solstice-gold-lora) (trigger `solid gold`) at strength 0.5 and 1.0. Details: [example_workflows/README.md#lora-strength](example_workflows/README.md#lora-strength)\n- **Tileset:** the **Pixel Art Tileset Sampler** draws 16 terrain tiles from two material names, with the [Solstice Tileset LoRA](https://huggingface.co/ThalisAI/solstice-tileset-lora), in sheet, compose or plain mode. Details: [example_workflows/README.md#tileset](example_workflows/README.md#tileset)\n\n| Region grid, jungle trees | Region grid, seasons village | Region grid, tall figure | Outpaint | Prompt blend |\n|:---:|:---:|:---:|:---:|:---:|\n| [![Region Grid Sampler: a 64x64 clump of jungle trees, crown cells over trunk cells, with embedded workflow](example_workflows/jungle-trees.png)](example_workflows/jungle-trees.png) | [![Region Grid Sampler: a 64x64 village of stone cottages, flowers top left, green bushes top right, orange leaves bottom left, snow bottom right, with embedded workflow](example_workflows/seasons-village.png)](example_workflows/seasons-village.png) | [![Region Grid Sampler: a 32x64 knight in steel plate armour, head and torso cell over a legs cell, with embedded workflow](example_workflows/knight-tall.png)](example_workflows/knight-tall.png) | [![Outpaint: a 32x32 stone cottage extended to 96x32 with a green tree on each side, with embedded workflow](example_workflows/outpaint-cottage.png)](example_workflows/outpaint-cottage.png) | [![Prompt Blend: eight frames of one tree from summer leaves through orange autumn leaves to bare snowy branches, with embedded workflow](example_workflows/seasons-gradient.png)](example_workflows/seasons-gradient.png) |\n\n- **Region grid:** the **Pixel Art Region Grid Sampler** draws a canvas of 32×32 cells, each with its own prompt, as one connected piece. Details: [example_workflows/README.md#region-grid](example_workflows/README.md#region-grid)\n- **Outpaint:** **Pixel Art Outpaint** puts a sprite on a larger canvas and draws the new area around it, leaving the sprite's pixels unchanged. Details: [example_workflows/README.md#outpaint](example_workflows/README.md#outpaint)\n- **Prompt blend:** **Pixel Art Prompt Blend** interpolates two prompts over a row of frames drawn from one seed's noise, so the layout stays while the prompt changes. Details: [example_workflows/README.md#prompt-blend](example_workflows/README.md#prompt-blend)\n\n| Palette: none, PICO-8, Game Boy, from a reference image | Edit: before, after | Edit with the Gradients LoRA: before, after |\n|:---:|:---:|:---:|\n| [![Pixel Art Palette: one treasure chest drawn four times from the same seed, with no palette, the PICO-8 palette, the Game Boy palette and the colours of a reference image, with embedded workflow](example_workflows/palette.png)](example_workflows/palette.png) | [![Pixel Art Edit: a knight in blue armour, then the same knight with a red cape, with embedded workflow](example_workflows/edit.png)](example_workflows/edit.png) | [![Pixel Art Edit with the Gradients LoRA: a steel sword, then the same sword with a banded red to yellow blade, with embedded workflow](example_workflows/edit-gradients.png)](example_workflows/edit-gradients.png) |\n\n- **Palette:** **Pixel Art Palette** makes a palette from a preset, a `#rrggbb` list or a reference image, and guides or snaps the samplers to it. Lospec palettes by name: install [Pixel Art Lospec Palettes](https://github.com/thalismind/comfyui-pixel-art-lospec) (a separate pack, because it fetches from lospec.com) and connect its `hex` to `custom_hex`. Details: [example_workflows/README.md#palette](example_workflows/README.md#palette)\n- **Edit:** **Pixel Art Edit** redraws an existing 32×32 sprite with a new prompt; what the prompt does not change stays almost pixel for pixel. The second example edits with the [Gradients LoRA](https://huggingface.co/ThalisAI/solstice-gradients-lora). Details: [example_workflows/README.md#edit](example_workflows/README.md#edit)\n\n| Shape first: top 4 of 32 | Equipment swap and extraction |\n|:---:|:---:|\n| [![Shape first: four round wooden shields with iron rims, front view, the best 4 of 32 drawn into a circle silhouette with symmetry and reranked, with embedded workflow](example_workflows/shape-first.png)](example_workflows/shape-first.png) | [![Equipment swap: a knight with a sword; the same knight with a battle axe; his helmet alone; the knight bareheaded; the helmet layered back on, with embedded workflow](example_workflows/equipment-swap.png)](example_workflows/equipment-swap.png) |\n\n- **Shape first:** **Pixel Art Structure Guide** (a circle silhouette) and **Symmetry Guide** steer 32 sprites from Turbo 8-step, and **Pixel Art Reranker** keeps the best 4: round wooden shields with iron rims. Details: [example_workflows/README.md#shape-first](example_workflows/README.md#shape-first)\n- **Equipment swap:** **Pixel Art Item Mask** finds an item from a changed caption, **Pixel Art Inpaint** redraws only those pixels (a sword becomes a battle axe, the rest of the knight unchanged), **Pixel Art Item Extract** lifts the helmet off as its own sprite and **Pixel Art Paper Doll** layers it back on the bareheaded knight. Recolours and weapon swaps are reliable; headgear swaps are weak, held weapons cannot be removed and worn clothing is never removed. Details: [example_workflows/README.md#equipment-swap](example_workflows/README.md#equipment-swap)\n\n| Recolour: source, then four seeds |\n|:---:|\n| [![Recolour: a green dragon and four red versions of it with the same outline and shading; below, a hand-drawn white and red rocket and four purple versions, with embedded workflow](example_workflows/recolour.png)](example_workflows/recolour.png) |\n\n- **Recolour:** **Pixel Art Shading Guide** keeps a finished sprite's outline and shading while a prompt gives it a new colour, for a sprite drawn in the workflow or your own PNG. Details: [example_workflows/README.md#recolour](example_workflows/README.md#recolour)\n\n| Retexture: source, then four seeds |\n|:---:|\n| [![Retexture: a green dragon and four versions of it made of pale blue ice; below, a hand-drawn white and red rocket and four gold versions"
+    },
+    "brief": {
+      "summary": "一组在 ComfyUI 中制作像素画精灵和地形的节点。",
+      "problem": "帮助用户生成和扩展像素画素材，制作地形图块。",
+      "highlights": [
+        "可以生成 32×32 的透明像素画精灵",
+        "可以用两种材质生成 16 块地形图块",
+        "可以保留原图像素，向四周扩展画面"
+      ],
+      "target_users": [
+        "游戏开发者",
+        "像素画创作者"
+      ],
+      "why_trending": "本周首次收录，共有 31 星，近期有代码推送。",
+      "caveat": "ONNX 模式需另装运行库，GPU 版本须匹配 CUDA。",
+      "category": "AI 绘画 / 漫画",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "thalismind/comfyui-pixel-art-nodes",
+      "score": 88,
+      "category": "AI 绘画 / 漫画",
+      "reason": "像素精灵模型的 ComfyUI 节点",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 85,
+      "ranking_score": 56.8,
+      "direct_use": "游戏美术可在 ComfyUI 中使用像素艺术模型制作精灵及图块。",
+      "evidence": "ComfyUI nodes for the Solstice 32 px pixel-art sprite model: sampler, tilesets, region grid, outpaint, blend, palettes."
+    }
+  },
+  {
+    "repository": {
+      "rank": 14,
+      "full_name": "jeffstudio-dev/Jeff-FX-forge",
+      "url": "https://github.com/jeffstudio-dev/Jeff-FX-forge",
+      "description": "Open-source pixel-art battle VFX in plain JavaScript: 31 effects (wuxia & ninja, heavy firepower, fireworks). Tune them live in the browser and export sprite sheets. 中文说明见 README_CN.",
+      "language": "JavaScript",
+      "total_stars": 130,
+      "forks": 25,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "gamedev",
+        "javascript",
+        "particles",
+        "pixel-art",
+        "sprite-sheet",
+        "vfx"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-10-21T20:56:21Z",
+      "updated_at": "2027-01-01T15:00:03Z",
+      "pushed_at": "2027-01-02T06:44:18Z",
+      "open_issues": 0,
+      "homepage": "https://jeffstudio-dev.github.io/Jeff-FX-forge/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/brand/logo-reverse.svg\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"./docs/brand/logo.svg\">\n  <img alt=\"Jeff FX logo\" src=\"./docs/brand/logo.svg\" width=\"96\" height=\"96\">\n</picture>\n\n# Jeff FX\n\n**Open-source pixel-art battle effects in plain JavaScript.**<br>\n37 effects (wuxia & ninja moves, heavy firepower, fireworks, magic, robots) and a pixel mage in two sizes with 18 animations. Tune them live in the browser and export sprite sheets for any engine.\n\n<a href=\"#support\"><img src=\"https://img.shields.io/badge/%E2%98%95%20Support%20the%20author-d9f45f?style=for-the-badge\" alt=\"☕ Support the author\" height=\"32\"></a>\n\n**English** | [中文](README_CN.md)\n\n[![Showcase](https://img.shields.io/badge/Showcase-live%20tuning-d9f45f)](https://jeffstudio-dev.github.io/Jeff-FX-forge/) [![China mirror](https://img.shields.io/badge/China%20mirror-jeffstudio.work-24231f)](https://jeffstudio.work/) <a href=\"#community\"><img src=\"https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white\" alt=\"WeChat group\" height=\"20\"></a> <a href=\"#community\"><img src=\"https://img.shields.io/badge/QQ%20group%202-679543950-12B7F5?logo=tencentqq&logoColor=white\" alt=\"QQ group 2 679543950\" height=\"20\"></a>\n\n[![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)\n[![Version 2.3.0](https://img.shields.io/badge/version-2.3.0-d9f45f)](CHANGELOG.md)\n[![Check](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml/badge.svg)](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml)\n[![JavaScript, no dependencies](https://img.shields.io/badge/JavaScript-no%20dependencies-f7df1e?logo=javascript&logoColor=black)](src/index.js)\n[![Godot version on the godot branch](https://img.shields.io/badge/Godot%204-godot%20branch-478cbf?logo=godotengine&logoColor=white)](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)\n\n<img src=\"./docs/readme/cover.webp\" width=\"100%\" alt=\"Five effects playing at once: Soaring Dragon, Blaze Grenade, Heart firework, the demo hero using Lightning Lunge on a straw target, Bullet Storm Gatling\">\n\n[**▶ See all 39 in the showcase**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**China mirror**](https://jeffstudio.work/)\n\n</div>\n\n## What it is\n\nDragons, thrown blades, lightning, grenades, a gatling gun, fireworks, little robots: every effect is drawn frame by frame by code.\nEvery parameter can be changed, and **the same seed always draws the same pixels**.\n\nThese are not stock images or video clips. Each effect is a preset made of plain data: canvas, timing, palettes, and a\nfew layers of modules (particles, light, shock rings, dragon, thrown weapons…) with their parameters. The renderer draws\nRGBA pixels from the preset, so you can tune an effect in the browser and export a sprite sheet, or render it live in your\nown game.\n\n**An effect is a stack of layers**\n\n<img src=\"./docs/readme/layers.webp\" width=\"100%\" alt=\"Soaring Dragon taken apart into three groups of layers, then the whole effect\">\n\n<sub>Soaring Dragon's 12 layers in three groups: <b>summoning circle · aura · gathering qi · rising air</b> (4 layers) + <b>the dragon</b> (1 layer) + <b>ground light · shockwave · aftershock · dust wave · rubble · sparks · golden mist</b> (7 layers) = the whole Soaring Dragon. Every layer can be switched off, recoloured, retimed and tuned on its own.</sub>\n\n## What's new\n\n> [!IMPORTANT]\n> ### 🧙 2027-01-01 · 2.3 The first character: Lili the mage\n> Drawn separately at two sizes: Lili (pixel), 57 pixels tall, about the demo hero's height, so the library's effects fit\n> her as they are, and Lili (hd-2d), 112 pixels tall for close-ups. Nine actions each: idle, walk, run, jump, staff strike, cast, hurt, knocked down\n> and cheer, all on one canvas with one origin between the feet, so switching actions never makes her jump.\n> In the showcase each size is one card that plays every action in turn; open it to pick actions and export them together.\n> She stands in the training room, a 2.5D backdrop that scrolls with her steps. Recolor robe, hat, hair and gem one by one;\n> tune the body bounce, hair and hem sway, staff angle and blinking.\n\n- **2026-12-11 · 2.2 Robots.** Four original little robots: Boxy and Bean walk on stubby legs, Buzz hovers under a rotor,\n  Beep hovers on two jets. Small 3D models rendered into full-color hard pixels, so they really turn.\n  [How they're made](docs/robots.md).\n\n- **2026-11-30 · 2.1 Demo hero and straw target.** The shuriken, darts, Lightning Lunge and Wind Blade Orb are played by\n  a demo hero on a straw target that rocks, flashes and sheds straw.\n\n- **2026-11-29 · 2.0 Plain JavaScript.** No dependencies, runs in browsers and Node. All 31 effects match the renderer\n  they were ported from pixel for pixel, and CI checks every frame on every commit.\n- **The Godot plugin (1.x)** lives on the [`godot` branch](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot);\n  the v1.1 release is unchanged.\n- Full history in [CHANGELOG.md](CHANGELOG.md).\n\n## Quick start\n\nNothing to install. Open the [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/) (or the\n[China mirror](https://jeffstudio.work/)) and click any effect.\n\n| You want to | Do this |\n|---|---|\n| Look around and tweak | Open an effect in the showcase: parameters, palettes, seed, 0.25×–1× speed, 1–4× zoom |\n| Use it in Godot / Unity / GameMaker / Phaser | \"Export\" in the showcase, or `node tools/render.mjs <id>`: transparent PNG + Aseprite-style JSON |\n| Render it live in a web game | `import { makeJob } from \".../src/index.js\"` and read RGBA pixels frame by frame ([below](#in-javascript)) |\n| Send your settings to someone | \"Copy share link\" puts the parameters in the URL |\n| Make your own variant | `get(id)` gives you the preset; change layers and parameters, then pass it to `makeJob` |\n\nTo export from the command line:\n\n```bash\ngit clone https://github.com/jeffstudio-dev/Jeff-FX-forge.git\ncd Jeff-FX-forge\nnode tools/render.mjs --list\nnode tools/render.mjs grenade_frost --seed 7\n```\n\n## Effect library\n\n39 entries in six categories (37 effects and 2 characters with nine actions each); search, filter and tune all of them in the\n[showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/). The id under each one goes straight into `makeJob` or\n`tools/render.mjs`.\n\n<table>\n<tr>\n<td align=\"center\" colspan=\"2\"><b>Figures</b> · Lili the mage<br><img src=\"./docs/readme/fx/figures.webp\" width=\"100%\" alt=\"Lili, a pixel mage: Lili (hd-2d) idles, walks, runs and casts in the top row, Lili (pixel) jumps, strikes, cheers and falls below\"><br><sub>Lili (pixel) <code>lili_*</code> 57 px tall · Lili (hd-2d) <code>lili_big_*</code> 112 px tall: nine actions each, recolorable, with tunable motion; flip horizontally to face left</sub></td>\n</tr>\n<tr>\n<td align=\"center\" colspan=\"2\"><b>Robots</b> · Boxy, Bean, Buzz, Beep<br><img src=\"./docs/readme/fx/robots.webp\" width=\"100%\" alt=\"Four little robots: an ivory wind-up box and a copper-domed wind-up robot walking, a coral rotor egg and a screen-faced jet ball hovering\"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>: four original full-color 3D pixel robots that really turn; <a href=\"docs/robots.md\">how they're made</a></sub></td>\n</tr>\n<tr>\n<td align=\"center\" width=\"50%\"><b>Wuxia & Ninja</b> · Twin Dragons<br><img src=\"./docs/readme/fx/double_dragon.webp\" width=\"100%\" alt=\"Twin Dragons: a gold and a silver dragon rise in a double helix and strike down\"><br><sub><code>double_dragon</code>: a gold and a silver dragon spiral up together and crash down side by side</sub></td>\n<td align=\"center\" width=\"50%\"><b>Wuxia & Ninja</b> · Dragon Claw<br><img src=\"./docs/readme/fx/dragon_claw.webp\" width=\"100%\" alt=\"Dragon Claw: a golden claw forms and grips the target\"><br><sub><code>dragon_claw</code>: a golden claw shoots out, grips the target and bursts into light</sub></td>\n</tr>\n<tr>\n<td align=\"center\" width=\"50%\"><b>Wuxia & Ninja</b> · Wind Blade Orb<br><img src=\"./docs/readme/fx/wind_blade_orb.webp\" width=\"100%\" alt=\"Wind Blade Orb: the demo hero charges a wind orb and fires it at the straw target\"><br><sub><code>wind_blade_orb</code>: wind pours into the palm, spins into an orb and bursts on impact</sub></td>\n<td align=\"center\" width=\"50%\"><b>Wuxia & Ninja</b> · Taiji Formation<br><img src=\"./docs/readme/fx/taiji_formation.webp\" width=\"100%\" alt=\"Taiji Formation: a jade taiji circle unfolds on the ground\"><br><sub><code>taiji_formation</code>: a jade taiji circle unfolds, taiji and trigrams turning in opposite directions</sub></td>\n</tr>\n<tr>\n<td align=\"center\" width=\"50%\"><b>Heavy Firepower</b> · Frost Grenade<br><img src=\"./docs/readme/fx/grenade_frost.webp\" width=\"100%\" alt=\"Frost Grenade: a white ice flower bursts, frost fog turns from cyan to deep blue\"><br><sub><code>grenade_frost</code>: a white ice flower, then frost fog from cyan to deep blue</sub></td>\n<td align=\"center\" width=\"50%\"><b>Heavy Firepower</b> · Thunder Grenade<br><img src=\"./docs/readme/fx/grenade_thunder.webp\" width=\"100%\" alt=\"Thunder Grenade: a white-hot ball with sixteen forked bolts\"><br><sub><code>grenade_thunder</code>: a white-hot ball and sixteen forked bolts</sub></td>\n</tr>\n<tr>\n<td align=\"center\" width=\"50%\"><b>Fireworks</b> · Willow<br><img src=\"./docs/readme/fx/firework_willow.webp\" width=\"100%\" alt=\"Willow firework: long golden trails drooping slowly\"><br><sub><code>firework_willow</code>: long golden trails drooping like willow branches</sub></td>\n<td align=\"center\" width=\"50%\"><b>Fireworks</b> · Saturn<br><img src=\"./docs/readme/fx/firework_saturn.webp\" width=\"100%\" alt=\"Saturn firework: a purple ball inside a flat golden ring\"><br><sub><code>firework_saturn</code>: a purple ball inside a flattened golden ring</sub></td>\n</tr>\n</table>\n\n<details>\n<summary><b>All ids: 37 effects, 2 characters × 9 actions</b></summary>\n\n| Category | Effects |\n|---|---|\n| Figures (2) | Lili (pixel), 57 px tall: Idle `lili_idle` · Walk `lili_walk` · Run `lili_run` · Jump `lili_jump` · Staff Strike `lili_attack` · Cast `lili_cast` · Hurt `lili_hurt` · Knocked Down `lili_down` · Cheer `lili_cheer`; Lili (hd-2d), 112 px tall: `lili_big_` instead of `lili_` |\n| Robots (4) | Boxy `robot_boxy` · Bean `robot_bean` · Buzz `robot_buzz` · Beep `robot_beep` |\n| Magic (2) | Bipolar Void `bipolar_void` · Angel Guard `angel_guard` |\n| Wuxia & Ninja (11) | Soaring Dragon `flying_dragon` · Twin Dragons `double_dragon` · Dragon Claw `dragon_claw` · Kunai `kunai` · Triple Shuriken `shuriken` · Lightning Shuriken `shuriken_lightning` · Dart `feibiao` · Dart Volley `feibiao_volley` · Lightning Lunge `lightning_lunge` · Wind Blade Orb `wind_blade_orb` · Taiji Formation `taiji_formation` |\n| Heavy Firepower (4) | Bullet Storm Gatling `gatling_storm` · Blaze Grenade `grenade_blaze` · Frost Grenade `grenade_frost` · Thunder Grenade `grenade_thunder` |\n| Fireworks (16) | Sphere `firework_sphere` · Willow `firework_willow` · Palm `firework_palm` · Ring `firework_ring` · Saturn `firework_saturn` · Crossette `firework_crossette` · Multi-break `firework_multibreak` · Crackle `firework_crackle` · Strobe `firework_strobe` · Heart `firework_heart` · Star `firework_star` · Smiley `firework_smile` · Text `firework_text` · Ground Fountain `firework_fountain` · Fan Volley `firework_fan` · Waterfall `firework_waterfall` |\n\n`node tools/render.mjs --list` prints them too.\n\n</details>\n\n## Showcase: live tuning\n\nClick any effect to open the tuning dialog: a live preview on the left, the global and per-layer parameters on the\nright, redrawn as you change them.\n\n<img src=\"./docs/readme/tuning-en.webp\" width=\"100%\" alt=\"The showcase tuning dialog: a live Lightning Lunge preview o"
+    },
+    "brief": {
+      "summary": "Jeff FX 是开源像素风战斗特效工具，可在浏览器中调整并导出素材。",
+      "problem": "帮助游戏开发者制作和调整像素风战斗特效与角色动画。",
+      "highlights": [
+        "可以在浏览器调整武侠、烟花等特效的颜色和参数",
+        "可以导出透明图片和动画数据，用于游戏引擎",
+        "可以调整像素法师的颜色和动作并导出"
+      ],
+      "target_users": [
+        "游戏开发者",
+        "像素美术创作者"
+      ],
+      "why_trending": "本周首次收录，已有130星，近期有代码更新。",
+      "caveat": "项目简介与 README 中的特效数量不一致。",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "jeffstudio-dev/Jeff-FX-forge",
+      "score": 85,
+      "category": "游戏开发",
+      "reason": "浏览器调节像素战斗特效并导出精灵表",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 70,
+      "ranking_score": 53.0,
+      "direct_use": "游戏开发者可在浏览器中调整像素战斗特效并导出精灵表。",
+      "evidence": "Tune them live in the browser and export sprite sheets."
+    }
+  },
+  {
+    "repository": {
+      "rank": 3,
+      "full_name": "loopx-project/loopx",
+      "url": "https://github.com/loopx-project/loopx",
+      "description": "The control plane for 24/7 always-on agents. Turn long-horizon goals into verifiable results across Codex, Claude Code, and custom runtimes—from local SQLite to team scale.",
+      "language": "Python",
+      "total_stars": 6921,
+      "forks": 662,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agent-control-plane",
+        "agent-harness",
+        "agentic-software",
+        "ai-agents",
+        "always-on-agents",
+        "auto-research",
+        "autonomous-agents",
+        "claude-code",
+        "codex",
+        "context-engineering",
+        "dsh-plugin",
+        "local-first",
+        "long-horizon-agents",
+        "multi-agent",
+        "rsi"
+      ],
+      "license_name": "Apache-2.0",
+      "created_at": "2026-05-31T14:58:56Z",
+      "updated_at": "2027-01-02T06:42:26Z",
+      "pushed_at": "2027-01-02T06:51:41Z",
+      "open_issues": 576,
+      "homepage": "https://loopx-project.github.io/loopx/",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n\n<h1 align=\"center\">LoopX 2.0</h1>\n\n<a href=\"https://trendshift.io/repositories/102379\"><img src=\"https://trendshift.io/api/badge/repositories/102379\" alt=\"LoopX — #1 on GitHub Trending, tracked by Trendshift\" width=\"220\" height=\"48\"></a>\n\n**Start with one goal. Keep long-running agent work verifiable.**\n\nFollow Codex, Claude Code and other agents in **[LoopX Workbench](#follow-a-goal-in-workbench)** *(experimental)*. Open a goal to see what changed, which actions need your approval and how the agent verified the result.<br>\n<sub>An open, harness-neutral control plane for 24/7 always-on agents across Codex, Claude Code, DeepSeek Harness and other runtimes—scaling from local SQLite workflows to multi-agent teams.</sub>\n\n[![Release](https://img.shields.io/github/v/release/loopx-project/loopx?color=brightgreen)](https://github.com/loopx-project/loopx/releases/latest) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![TypeScript core](https://img.shields.io/badge/core-TypeScript-3178C6?logo=typescript&logoColor=white)](docs/architecture/rfcs/typescript-control-plane-migration-v0.md) [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)\n\n[![Local-first state](https://img.shields.io/badge/local--first-state-brightgreen.svg)](docs/public-private-boundary.md) [![Loop Agents](https://img.shields.io/badge/status-loop%20agents%20supported-brightgreen.svg)](docs/product/release-readiness.md) [![GitHub contributors](https://img.shields.io/github/contributors-anon/loopx-project/loopx?color=blue)](https://github.com/loopx-project/loopx/graphs/contributors) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/XmGgQyCFZd) [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/loopx-project/loopx)\n\n[Get started](#quick-start) · [Why LoopX](#why-loopx) · [24/7 Always-On](#always-on-agents) · [See it in action](#see-loopx-in-action) · [Evidence](#evidence) · [Contribute](#contributing) · [Website](https://loopx-project.github.io/loopx/) · [Docs](https://loopx-project.github.io/loopx/docs/) · [Blog](https://loopx-project.github.io/loopx/blog/) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)\n\n</div>\n\nhttps://github.com/user-attachments/assets/6d459488-4834-40ef-90bc-d6649c4f0ef1\n\n<p align=\"center\"><sub><b>60-second overview</b> — one sentence sets a long-horizon goal across Codex, Claude Code, Gemini &amp; DeepSeek; LoopX keeps Todos, replanning, human sign-off, and 3% first-read session recovery verifiable across 200+ hour runs (community film by <a href=\"https://x.com/lemomo_ai\">@lemomo_ai</a> · <a href=\"#see-loopx-in-action\">more product recordings below</a>).</sub></p>\n\n---\n\n<a id=\"quick-start\"></a>\n\n## Start with one goal\n\n**Already have the desktop app?** Open **LoopX.app**. It starts in [Workbench](docs/guides/getting-started.md#open-workbench) *(experimental)*. Select an existing goal and open its main conversation to review the latest work or add a requirement. [See an example](#follow-a-goal-in-workbench).\n\n**Start in your existing agent.** Install LoopX and its skills with Python 3.11+ and\nNode.js 24.21.0+ (Node.js 24 LTS).\n\n```bash\npython3 -m pip install --upgrade loopx && loopx workflow-skills --install\n```\n\n[Install options and upgrades](docs/guides/installing-loopx.md)\n\nRestart your agent, open your project and describe the outcome you want.\n\n```text\n$loopx speed up this project's slowest workflow; compare approaches and verify the gains\n```\n\nIn Claude Code, use `/loopx <complex task>`. See [host setup](#start-from-your-agent) for other runtimes or [try a guided task](#try-loopx).\n\n**Open Workbench from the CLI (experimental).** LoopX Workbench is currently **experimental** and still has rough edges under active iteration; CLI and native Agent host workflows remain the stable baseline. If you installed LoopX with pip on macOS or Linux, [install Workbench separately](apps/workbench/docs/install-agent.md#用-loopx-cli-管理-workbench) with `--no-service`. Run `loopx workbench start --with-core`, open the private sign-in link it prints and select the goal you just started.\n\n**Who runs the next turn?** You can follow either path in Workbench or work entirely from your host or CLI.\n\n| What you want | How it works |\n| --- | --- |\n| Keep the session you already use | **Attached · LoopX Quota.** Your host runs the loop. Its plugin or heartbeat checks `loopx quota should-run` before continuing. [Connect an existing session](docs/integrations/attached-agent-session-broker.md). |\n| Have LoopX supervise the work | **Managed · LoopX Turn.** LoopX starts a configured runtime, checks the result and records the outcome. [Try one bounded turn](docs/product/runtimes/codex-cli/loopx-turn-codex-cli-quickstart.md). |\n\nBoth paths use the same Goal, Todos, quota rules and evidence. Opening Workbench does not change who runs a session. For an idle local Codex App or Antigravity session explicitly bound in Core, you can [hand control to LoopX](apps/workbench/docs/install-agent.md#将已挂接的-agent-交给-loopx-托管) from the session menu.\n\n## 📰 News\n\n<!-- Curate major product/architecture releases, research findings, consequential\n     engineering lessons and substantive community milestones. Each needs a public\n     source and a distinct reader takeaway; version bumps or PR merges alone are\n     not news. Keep both languages aligned, newest first, using verified publication\n     dates (UTC). -->\n\n- **2026-12-21 · [Hand off unfinished work in LoopX 2.4.4](https://github.com/loopx-project/loopx/releases/tag/v2.4.4)** — If a model reaches its limit during a regression run, open the member in Workbench. Check which tasks and permissions will carry over, switch executors and follow the next run from the same goal. [Handoff guide](docs/product/releases/v2.4.4.md#agent-handoff)\n- **2026-12-15 · 🖥️ LoopX Workbench (Experimental)** — An experimental open-source workspace for conversations, tasks and approvals across agents. In a goal’s main conversation, add a requirement, review a proposed action and follow the task to its delivery report. [Managed conversations open at the latest message](https://github.com/loopx-project/loopx/pull/11386) and [switching executors keeps your draft](https://github.com/loopx-project/loopx/pull/11383). [Add Workbench to a CLI-only install](docs/product/releases/v2.4.3.md#install-and-update) · [Start Workbench](apps/workbench/README.md#统一启动命令) · [2.4.2](https://github.com/loopx-project/loopx/releases/tag/v2.4.2) → [2.4.3](https://github.com/loopx-project/loopx/releases/tag/v2.4.3)\n- **2026-12-07 · 🌳 [Verify Tree connects user goals to tests](docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.md)** — What if LoopX deducts quota but the reply gets lost? [See the test](https://github.com/loopx-project/loopx/blob/c995763a0876e1a33d8169069a21b89535b38a7c/tests/verify_tree/test_nextgen_quota_settlement_tree.py#L631-L650) that retries the same request and checks that the turn counts only once.\n- **2026-11-01 · 📘 [Progressive context delivery for 24/7 agents](https://loopx-project.github.io/loopx/blog/context-delivery/)** — Compaction-cycle structured deltas and progressive views cut control-plane bytes across 213 model-facing wakes (`32.5%` single-layer progressive view; `3.0%` body / `5.0%` CLI stacked first-read entry across 112 in-cycle continuations) while preserving lossless baseline recovery.\n- **2026-10-25 · 🤝 [Long-horizon agent research: collaborators welcome](https://loopx-project.github.io/loopx/blog/edgebench-feedback-and-memory/)** — Exploring **breakthroughs in long-horizon outcomes under equal budgets**, through feedback, replanning and reproducible evaluation on EdgeBench and real-world tasks. Academic labs and industry teams are welcome to collaborate, comparing outcomes and total cost. [Discuss collaboration](https://github.com/loopx-project/loopx/discussions).\n- **2026-10-20 · 🚀 [LoopX 2.0](https://github.com/loopx-project/loopx/releases/tag/v2.0.0)** — A shared TypeScript state layer and long-horizon research workbench. [Migration guide](docs/product/releases/v2.0.0.md) · [Engineering story](https://loopx-project.github.io/loopx/blog/typescript-control-plane-refactor/).\n- **2026-10-14 · 🤖 [Agentic software](https://loopx-project.github.io/loopx/blog/semantic-software-development/)** — Connecting goals, evidence and human feedback to engineering delivery.\n- **2026-10-02 · 🧠 [Long-horizon bootstrapping & RSI](https://loopx-project.github.io/loopx/blog/long-horizon-rsi/)** — Four months of developing LoopX with LoopX: public project history and a design perspective on system-level self-improvement.\n- **2026-09-18 · 🧪 [LoopX × LHTB](https://loopx-project.github.io/loopx/benchmarks/lhtb/)** — A 46-task, same-model study provides empirical support for **trading more compute for better outcomes**: LoopX 1.0.3 Heartbeat continued runs reach mean reward 17.3% above Plain Codex and 10.6% above native Goal.\n- **2026-09-06 · 🎉 [LoopX 1.0](https://github.com/loopx-project/loopx/releases/tag/v1.0.0)** — A Personal Agent Workspace to follow agent work, act on decisions, and inspect delivered results across sessions. [Workspace guide](https://github.com/loopx-project/loopx/blob/v1.0.0/docs/guides/personal-workspace-user-guide.md).\n- **2026-08-02 · ⏱️ [200+ hour trajectories shared on X](https://x.com/huangruiteng/status/2083904257494024425)** — Early owner-run examples spanning 200+ elapsed hours drew broad attention on X, showing work across execution, waits, human decisions and recovery. [Trajectories and limits](#open-source-issue-fix).\n\n[All releases](https://github.com/loopx-project/loopx/releases)\n\n<a id=\"how-it-works\"></a>\n\n## Why LoopX\n\nYesterday you asked an agent to speed up the tests. Today it says “done.” What changed? Do the tests still cover the same cases? How much faster are they? [Check the result in Workbench](#follow-a-goal-in-workbench).\n\nAn agent can finish a task in one session. Long-running work is harder:\nobjectives change, owner decisions appear, evidence goes stale, and agents\nhand work to peers. A timer can keep a loop running without making it useful.\n\n- **Continue without starting over.** Keep the Goal, accepted requirements,\n  decisions and evidence across sessions and restarts.\n- **[Coordinate without dropping context.](https://loopx-project.github.io/loopx/blog/agent-facing-kanban/#walkthrough)** Connect delegated work, dependent\n  artifacts, review and returned results while keeping responsibility explicit.\n- **Judge progress by what changed.** Inspect deliverables, supporting and\n  refuting evidence, costs and the next decision—not just activity.\n\nYour Agent runtime supplies the model and tools. LoopX’s durable state layer\npreserves goals, acceptance, decisions, ownership and evidence across sessions\nand runtimes for engineering, research and operations. Agents and people use\nthose facts to reassess what to do next. Human authorization still governs\nprotected actions.\n\n<a id=\"learn-loopx\"></a>\n\n| What you want to do | Start here |\n| --- | --- |\n| Keep a coding or research agent working across sessions | [Install and start](#quick-start) |\n| Manage personal projects, schedules and decisions in one place | [Personal Agent Workspace](#meet-the-personal-agent-workspace) |\n| Wire up a 24/7 always-on agent without hand-rolling infra | [24/7 Always-On Agent Control Plane](#always-on-agents) |\n| Let agents collaborate and deliver verifiable results | [Agent collaboration guide](docs/product/use-cases/cross-runtime/README.md) |\n\nLoopX keeps the durable work state in one compact layer:\n\n<picture>\n  <source media=\"(max-width: 640px)\" srcset=\"docs/assets/harness-neutral.en.mobile.svg\">\n  <img src=\"docs/assets/harness-neutral.en.svg\" alt=\"Your harness runs the turn. LoopX carries the work.\" width=\"1200\">\n</picture>\n\nAgent runtimes execute the w"
+    },
+    "brief": {
+      "summary": "LoopX 是用于管理长期运行 AI 智能体任务的开源工具。",
+      "problem": "帮助跟踪长期任务进展、审批操作并核验结果。",
+      "highlights": [
+        "可以用 Codex 或 Claude Code 执行长期目标",
+        "可以查看任务变化、待审批操作和验证结果",
+        "可以在模型达到限额后切换执行器继续任务"
+      ],
+      "target_users": [
+        "AI 智能体开发者",
+        "自动化团队"
+      ],
+      "why_trending": "项目已有 6921 个 Star，近期仍有代码更新，本周首次收录。",
+      "caveat": "Workbench 仍处于实验阶段，可能存在不完善之处。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "loopx-project/loopx",
+      "score": 90,
+      "category": "Harness / Jev",
+      "reason": "持续运行智能体的控制平面",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0,
+      "direct_use": "开发者可跨多种运行时管理持续运行的智能体并追踪长期目标。",
+      "evidence": "The control plane for 24/7 always-on agents. Turn long-horizon goals into verifiable results across Codex, Claude Code, and custom runtimes"
+    }
+  },
+  {
+    "repository": {
+      "rank": 15,
+      "full_name": "vstaln/gray",
+      "url": "https://github.com/vstaln/gray",
+      "description": "Gray is an open-source (MIT) AI agent harness shipped as one static Rust binary. Bash-only tools, resumable JSONL sessions, a self-compacting context window, skills, plugins and cron. Works with any OpenAI-compatible provider using your own API keys.",
+      "language": "Rust",
+      "total_stars": 32,
+      "forks": 6,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "agent-harness",
+        "ai-agent",
+        "always-on",
+        "anthropic",
+        "bot",
+        "cli",
+        "coding-agent",
+        "daemon",
+        "gray",
+        "llm",
+        "openai-compatible",
+        "openrouter",
+        "rust",
+        "self-hosted",
+        "terminal-agent",
+        "tui"
+      ],
+      "license_name": "MIT",
+      "created_at": "2026-08-24T06:05:16Z",
+      "updated_at": "2026-12-26T15:44:47Z",
+      "pushed_at": "2027-01-02T06:44:12Z",
+      "open_issues": 65,
+      "homepage": "https://gray.alignment.id",
+      "archived": false,
+      "default_branch": "main",
+      "readme": "<div align=\"center\">\n  <img alt=\"Gray logo\" src=\"assets/logo-dark.svg\" width=\"120\" height=\"120\" />\n  <h1>gray</h1>\n  <p>A terminal coding agent. One Rust binary, your choice of model.</p>\n  <p><img alt=\"Gray building HorseTinder in the terminal\" src=\"assets/gray-demo.gif\" width=\"100%\" /></p>\n  <p><a href=\"https://gray.alignment.id\">Website</a> · <a href=\"CHANGELOG.md\">Changelog</a> · <a href=\"https://github.com/vstaln/gray/releases\">Releases</a></p>\n</div>\n\n## Get started\n\n**Linux and macOS**\n\n```sh\ncurl -fsSL https://gray.alignment.id/install.sh | sh\ngray\n```\n\n**Native Windows 10/11 x64** (Git for Windows supplies the shell). In PowerShell:\n\n```powershell\nirm https://gray.alignment.id/install.ps1 | iex\n```\n\nFor an offline install, keep `dist/install.ps1`, `dist/install-native.ps1` and the zip together and run `.\\dist\\install.ps1 -ArchivePath .\\gray-stable-x86_64-windows.zip -Sha256 <digest>`. Beta and WSL installs are covered in the [Windows guide](docs/windows.md).\n\nTo build from source, run `cargo build --release -p gray` in this repo.\n\n**Desktop app, Linux x86_64** (glibc 2.39 or newer, such as Ubuntu 24.04 or Debian 13). This installs the app and the matching `gray` for your user:\n\n```sh\ncurl -fLO https://gray.alignment.id/dl/gray-gui-stable-x86_64-linux.tar.gz\nmkdir gray-desktop && tar -xzf gray-gui-stable-x86_64-linux.tar.gz -C gray-desktop\ngray-desktop/install.sh\n```\n\n`gray update` keeps it current, and `~/.local/lib/gray-gui/install.sh --remove` takes it off.\n\n**Desktop app, Windows 10/11 x64.** Download the [Windows desktop zip](https://gray.alignment.id/dl/gray-gui-stable-x86_64-windows.zip) and extract it. In PowerShell, open the extracted folder and run `.\\install.ps1`. This installs both the app and the CLI for your user. Open Gray from the Start menu. Git for Windows supplies the shell.\n\n**Desktop app, macOS** (11 or newer). Download [the Apple silicon zip](https://gray.alignment.id/dl/gray-gui-stable-aarch64-darwin.zip) or [the Intel zip](https://gray.alignment.id/dl/gray-gui-stable-x86_64-darwin.zip), unzip it and move `Gray.app` to Applications. The app is not signed or notarized by Apple, so macOS blocks it the first time. Try to open it, then choose Open Anyway under System Settings > Privacy & Security, or run `xattr -dr com.apple.quarantine /Applications/Gray.app`. `gray update` does not update it; download the new zip instead. If a link is missing, that release has no macOS app.\n\nIn Gray, type `/models` to pick a provider and model. Use Claude, an OpenAI-compatible endpoint, or a local model through Ollama.\n\n## Everyday commands\n\n| Command | What it does |\n| --- | --- |\n| `/models` | Switch provider, model, or effort. |\n| `/sessions` | Reopen a saved conversation. |\n| `gray -c` | Continue the most recent session in this directory. |\n| `gray -p \"summarize this repo\"` | Run one prompt and exit. Add `--json` for JSONL. |\n| `gray plugin` | Manage plugins for skills, memory, and scheduled jobs. |\n\nType `/` at the start of a new input to see available commands. Tab inserts the selected completion. To mention a slash command as text, put it in backticks.\n\n## Benchmarks\n\nGray keeps its core harness minimal: a single Rust binary, a one-line default prompt, and a single `bash` tool in bare mode. That avoids first-request prompt bloat and unnecessary tool overhead while staying competitive with heavier harnesses on some coding and desktop tasks.\n\n| Benchmark | Model & effort | Gray | Baseline / peers | Notes |\n| --- | --- | --- | --- | --- |\n| **Terminal-Bench 4.1** (matched coding tasks, excl. infra errors) | Opus 5.6 (low) | **12/20** (11/19 excl. safety refusal, **$8.17**) | Claude Code **12/20** (12/19, **$8.64**) | Tied overall at lower normalized cost; **7.82x–8.18x** speedup on `kv-live-surgery` vs Claude Code's 5.71x. |\n| **Terminal-Bench 4.1** (matched coding tasks) | Sonnet 5.6 (medium) | **2/5** (`gray-vs-cc`), **1/3** (`normal-gray`) | Claude Code **1/5**, **0/3** | Solved `photonic-waveguide-routing` in **10.7m–24.3m** ($1.02) where Claude Code timed out at 150m; passed `music-harmony` in **1.1m / 3 tool calls / $0.14**. |\n| **DeepSWE** (8 shared tasks × 3 reps) | GLM-5.3-Flash (high) | **13/24** (**225.9M** input tokens) | Claude Code **18/24** (**319.3M** input tokens) | December 27, before the current default prompt. On 8 other tasks that prompt took Gray from **16/24** to **21/24** with 9% fewer input tokens; Claude Code did not run on those. |\n| **Desktop Computer Use** (3 GTK GUI tasks on X11) | Sonnet 5.5 1M (high) | **10.1s** total (**4.9s / 2.6s / 2.7s**) | Claude Code (scrot/xdotool) **58.0s** total (**18.6s / 17.2s / 22.2s**) | **5.7x faster** end-to-end by reading native accessibility trees via the Desktop plugin instead of screenshot-and-click loops. |\n\nWhy this matters in practice:\n\n- **Lower prompt and cache overhead:** A short system prompt and minimal default tool surface keep context tight, reduce per-turn token spend, and preserve prompt cache hits.\n- **Native speed when extending:** Plugins like Desktop, Recall, Subagents, and Voice run as local binaries instead of stuffing hundreds of MCP schemas into every request.\n- **Model freedom:** Run the same lightweight harness across Claude, OpenAI/Codex, Gemini/Antigravity, Devin, OpenRouter, or local models via Ollama without rewriting your workflow.\n\n[Plugins](docs/plugins.md) · [Themes and keybindings](docs/customization.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)\n\n**Safety:** Gray runs model-generated shell commands with your user privileges and no built-in sandbox. Use a container or VM for untrusted work.\n\n[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)\n\n*This project is generated with significant AI assistance.*\n"
+    },
+    "brief": {
+      "summary": "Gray 是一款用 Rust 编写的开源终端编程助手。",
+      "problem": "帮助用户在终端中使用不同模型处理编程任务，并保存工作会话。",
+      "highlights": [
+        "可以连接兼容 OpenAI 的服务或本地模型",
+        "可以恢复保存的对话，继续未完成的工作",
+        "可以通过插件使用技能和定时任务"
+      ],
+      "target_users": [
+        "终端开发者",
+        "AI 编程工具使用者"
+      ],
+      "why_trending": "本周首次收录，共有 32 星，近期有代码更新。",
+      "caveat": "执行模型生成的命令时使用当前用户权限，且没有内置沙箱。",
+      "category": "Harness / Jev",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "vstaln/gray",
+      "score": 90,
+      "category": "Harness / Jev",
+      "reason": "提供会话、上下文及插件的智能体运行框架",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 40,
+      "ranking_score": 51.0,
+      "direct_use": "开发者可用单个可执行文件运行支持会话恢复和技能插件的智能体。",
+      "evidence": "Gray is an open-source (MIT) AI agent harness shipped as one static Rust binary. Bash-only tools, resumable JSONL sessions, a self-compacting context window, skills, plugins and cron."
+    }
+  },
+  {
+    "repository": {
+      "rank": 18,
+      "full_name": "Redot-Engine/redot-engine",
+      "url": "https://github.com/Redot-Engine/redot-engine",
+      "description": "Redot Engine – Multi-platform 2D and 3D game engine",
+      "language": "C++",
+      "total_stars": 6222,
+      "forks": 365,
+      "stars_today": 0,
+      "source": "radar",
+      "history_label": "本周首次收录",
+      "star_gain": 0
+    },
+    "details": {
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source",
+        "redot",
+        "redotengine"
+      ],
+      "license_name": "MIT",
+      "created_at": "2017-10-13T14:42:13Z",
+      "updated_at": "2027-01-01T17:02:23Z",
+      "pushed_at": "2027-01-02T06:39:20Z",
+      "open_issues": 91,
+      "homepage": "https://redotengine.org",
+      "archived": false,
+      "default_branch": "master",
+      "readme": "# Redot Engine\n\n<p align=\"center\">\n  <a href=\"https://redotengine.org/\">\n    <img src=\"logo_outlined.png\" width=\"400\" alt=\"Redot Engine logo\">\n  </a>\n</p>\n\n[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Redot-Engine/redot-engine)\n\n## 2D and 3D cross-platform game engine\n\n**[Redot Engine](https://redotengine.org) is a feature-packed, cross-platform\ngame engine to create 2D and 3D games from a unified interface.** It provides a\ncomprehensive set of common tools, so that\nusers can focus on making games without having to reinvent the wheel. Games can\nbe exported with one click to a number of platforms, including the major desktop\nplatforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as\nWeb-based platforms and consoles.\n\n## Free, open source and community-driven\n\nRedot is a completely free and open source fork of Godot under the very permissive MIT license.\nNo strings attached, no royalties, nothing. The users' games are theirs, down\nto the last line of engine code. Redot's development is fully independent and truly\ncommunity-driven, empowering users to help shape their engine to match their\nexpectations.\n\nBefore being open sourced in [February 2014](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac),\nGodot had been developed by [Juan Linietsky](https://github.com/reduz) and\n[Ariel Manzur](https://github.com/punto-) (both still maintaining Godot)\nfor several years as an in-house engine, used to publish several work-for-hire\ntitles.\n\nRedot was forked from Godot in [September 2024](https://github.com/Redot-Engine/redot-engine/commit/a12e9de5dd831e1ce0c839f0420b278ef0a6aa5b),\nintending to improve upon Godot in order to fulfill its potential and contribute to the shared\ncodebase of both through a more genuinely community-driven model than Godot.\n\n[Kaetram - 2D Pixel Cross-Platform MMORPG by Keros](https://kaetram.com)\n<p align=\"center\">\n\t<img src=\"screenshot.jpg\" width=\"900\" alt=\"Redot Engine screenshot!\">\n</p>\n\n## Getting the engine\n\n### Binary downloads\n\nOfficial binaries for the Redot editor and the export templates can be found\n[on the Redot website](https://redotengine.org/download) and on the [GitHub page](https://github.com/Redot-Engine/redot-engine).\n\n### Compiling from source\n\n[See the official docs](https://docs.redotengine.org/en/Contributing/Development/compiling/getting_source)\nfor compilation instructions for every supported platform.\n\n#### Using Nix (recommended)\n\nIf you have the Nix package manager installed, you can build and run the editor in one command:\n\n```bash\nnix run .\n```\n\nThis will automatically install all build dependencies and compile Redot if the binary doesn't exist.\n\nDetailed Nix usage, including passing SCons build flags through `nix run`, forwarding runtime arguments, and manual `nix develop` workflows, is documented in the `Nix usage guide` at `doc/nix.md`.\n\n\n## Community and contributing\n\nRedot is not only an engine but an ever-growing community of users and engine\ndevelopers. Please visit our [Discord server](https://discord.gg/redot)!\n\nTo get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).\nThis document also includes guidelines for reporting bugs.\n\nFollow [Redot on X/Twitter](https://x.com/Redot_Engine)!\n## Documentation and demos\n\nThe class reference is accessible from the Redot editor.\n\n## AI Integration - Model Context Protocol (MCP)\n\nRedot supports AI integration using MCP. See the [setup instructions](doc/mcp-integration.md).\n"
+    },
+    "brief": {
+      "summary": "Redot 是一款跨平台的开源 2D 和 3D 游戏引擎。",
+      "problem": "帮助开发者使用统一界面和常用工具制作游戏，并导出到多个平台。",
+      "highlights": [
+        "可以在统一界面中制作 2D 和 3D 游戏",
+        "可以一键导出游戏到桌面、移动端和网页等平台",
+        "可以通过 MCP 集成 AI"
+      ],
+      "target_users": [
+        "游戏开发者",
+        "开源引擎贡献者"
+      ],
+      "why_trending": "项目获 6222 个 Star，近期有代码推送，本周首次被雷达收录。",
+      "caveat": "具体主机平台及其导出要求，资料中未说明。",
+      "category": "游戏开发",
+      "generated_by_ai": true,
+      "prompt_version": "use-cases-v5-openai"
+    },
+    "interest": {
+      "repository": "Redot-Engine/redot-engine",
+      "score": 90,
+      "category": "游戏开发",
+      "reason": "多平台二维和三维游戏引擎",
+      "generated_by_ai": true,
+      "velocity_score": 0,
+      "freshness_score": 20,
+      "ranking_score": 48.0,
+      "direct_use": "游戏开发者可使用多平台二维和三维游戏引擎。",
+      "evidence": "Redot Engine – Multi-platform 2D and 3D game engine"
+    }
+  }
+]
